@@ -36,7 +36,7 @@
       "id": "clients",
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
-      "count": 4,
+      "count": 5,
       "piindexUrl": "https://piindex.dev/?category=clients"
     },
     {
@@ -276,7 +276,7 @@
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
       "kind": "clients",
-      "count": 4,
+      "count": 5,
       "piindexUrl": "https://piindex.dev/?category=clients-sdks",
       "guideUrl": null
     },
@@ -6821,6 +6821,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=Pace",
       "directoryUrl": "https://piindex.dev/?q=Pace",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-gpui-373f689f",
+      "name": "Pi GPUI",
+      "kind": "clients",
+      "kindName": "Clients & SDKs",
+      "kindNameZh": "客户端与 SDK",
+      "descriptions": {
+        "en": [
+          "Native desktop app for the Pi coding agent, written in Rust with GPUI (no Electron or webview), for macOS (Apple silicon) and Linux (beta). Runs your installed Pi over RPC, one process per open session: session tree with forks, extension questions answered inline, plugins in any language. The pi-gpui package adds /gpui to move a terminal session into the app. brew install --cask bytesbay/tap/pi-gpui ·"
+        ],
+        "zh": [
+          "Pi 编程助手的原生桌面应用，用 Rust 和 GPUI 编写（没有 Electron 或 webview），支持 macOS（Apple Silicon）和 Linux（beta）。通过 RPC 运行你已安装的 Pi，每个打开的会话一个进程：带分叉的会话树、扩展提问直接在对话中回答、任意语言的插件。pi-gpui 包提供 /gpui，把终端会话转到应用里。brew install --cask bytesbay/tap/pi-gpui ·"
+        ]
+      },
+      "categories": [
+        "clients-sdks"
+      ],
+      "searchText": " Pi GPUI Native desktop app for the Pi coding agent, written in Rust with GPUI (no Electron or webview), for macOS (Apple silicon) and Linux (beta). Runs your installed Pi over RPC, one process per open session: session tree with forks, extension questions answered inline, plugins in any language. The pi-gpui package adds /gpui to move a terminal session into the app. brew install --cask bytesbay/tap/pi-gpui · Pi 编程助手的原生桌面应用，用 Rust 和 GPUI 编写（没有 Electron 或 webview），支持 macOS（Apple Silicon）和 Linux（beta）。通过 RPC 运行你已安装的 Pi，每个打开的会话一个进程：带分叉的会话树、扩展提问直接在对话中回答、任意语言的插件。pi-gpui 包提供 /gpui，把终端会话转到应用里。brew install --cask bytesbay/tap/pi-gpui · Clients & SDKs clients pi install npm:pi-gpui 客户端与 SDK",
+      "projectUrl": "https://github.com/bytesbay/pi-gpui",
+      "repoUrl": "https://github.com/bytesbay/pi-gpui",
+      "npmPackage": "pi-gpui",
+      "npmUrl": "https://www.npmjs.com/package/pi-gpui",
+      "install": "pi install npm:pi-gpui",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Pi+GPUI",
+      "directoryUrl": "https://piindex.dev/?q=Pi+GPUI",
       "guideUrl": null,
       "guides": []
     },
