@@ -82,6 +82,7 @@ Web 搜索和内容获取 Package，让 Pi 能够访问互联网信息。
 - [@code-yeongyu/pi-websearch](https://github.com/code-yeongyu/pi-websearch) - Provider-backed Web 搜索，带配置门控和 TUI 状态。`pi install git:github.com/code-yeongyu/pi-websearch`
 - [webfox](https://github.com/mavam/webfox) - 多服务商联网搜索、网页提取、带来源回答与深度研究，提供 CLI、库与 Pi 扩展；webfox/durable 入口可将同一套工具装进 Pi Durable 宿主。`pi install npm:webfox`
 - [@keenable/pi-search](https://pi.dev/packages/@keenable/pi-search) - Keenable 联网搜索与网页抓取（返回干净 Markdown），注册为原生工具 `keenable_search`、`keenable_fetch`；默认无需 API Key（公共额度按 IP 限流），设置 `KEENABLE_API_KEY` 可解除每小时上限。`pi install npm:@keenable/pi-search`
+- [youtube-transcript-skills](https://github.com/tubeagentkit/youtube-transcript-skills) - 获取 YouTube 视频字幕/文字稿（视频可用的字幕语言，可选时间戳），并可搜索视频与频道的 Agent 技能，基于 GetYouTubeTranscript API；需要付费的 GetYouTubeTranscript API Key（注册赠送 100 免费积分）。`pi install git:github.com/tubeagentkit/youtube-transcript-skills`
 
 ---
 
@@ -132,6 +133,9 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [pi-tidy](https://github.com/Andy8647/pi-tidy) - 工具调用折叠：一次回复的多个调用压成一行，点开看单条；编辑 diff 并排显示且限制高度，失败行和后台任务不会被折进去。`pi install npm:pi-tidy`
 - [pi-ghostty-tab](https://github.com/Andy8647/pi-ghostty-tab) - 把 Ghostty 标签页标题当状态提示用：spinner、任务摘要，跑完 / 失败 / 等待回答时换图标，标签页不在前台时发系统通知。`pi install npm:pi-ghostty-tab`
 - [pi-webman](https://github.com/steelburn/pi-webman) - 浏览器里的 Pi 驾驶舱：实时对话流、token 通量、上下文压力、模型核心、思考档位、工具负载、活动日志，以及 `/` 命令补全与键盘驱动的指令面板；本地回环 Web UI，零运行时依赖。`pi install npm:pi-webman`
+- [@spinejit/pi-compact-tree](https://github.com/GhabiX/pi-compact-tree) - Pi 终端 UI 的紧凑执行树扩展：将工具调用折叠为单行摘要、思考过程收敛为标题，配套无边框输入区、单行状态栏与主题。作者：[GhabiX](https://github.com/GhabiX)。Apache-2.0。`pi install npm:@spinejit/pi-compact-tree`
+- [@spinejit/pi-btw-cached](https://github.com/GhabiX/pi-btw-cached) - 复用提示词缓存前缀的 `/btw` 旁路提问命令：在主会话运行期间基于同一缓存前缀提问，不调用工具、不写入会话历史。作者：[GhabiX](https://github.com/GhabiX)。Apache-2.0。`pi install npm:@spinejit/pi-btw-cached`
+- [pi-slate](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-slate) - 可自定义的 Pi 终端工作台，提供会话侧栏、内联语法高亮差异，并支持在兼容终端中预览图片。作者：[GaganSD](https://github.com/GaganSD)。MIT。`pi install npm:pi-slate`
 
 ---
 
@@ -153,6 +157,8 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [pi-vetter](https://github.com/jesset/pi-vetter) - npm 插件安装/更新前的供应链风险评估：通过 `/vet`、`/vet-install` 主动检查 OSV 漏洞、发布来源、静态模式与版本差异，报告 ALLOW/ASK/DENY；未发现风险不代表安全。`pi install npm:pi-vetter`
 - [pi-verdict](https://github.com/jesset/pi-verdict) - 实验性工具调用权限控制：规则优先，结合会话上下文的模型分类器处理不确定操作，支持 allow/ask/deny；模型调用会增加延迟和成本，不替代系统级沙箱。`pi install npm:pi-verdict`
 - [cc-safety-net](https://github.com/kenryu42/cc-safety-net) - 在工具调用执行前拦截破坏性 Git 与文件系统命令，例如 `git reset --hard` 和 `rm -rf`，并阻止访问 SSH 密钥、`.env` 文件等机密。按命令的实际行为判断，`bash -c` 中的命令同样会被检查；本身不是沙箱。`pi install npm:cc-safety-net`
+- [pi-github-app-auth](https://github.com/tonyputi/pi-github-app-auth) - 为 Pi Agent 的 `bash` 工具中的 `git` 和 `gh` 命令提供独立的 GitHub App 身份与短期安装令牌，不更改个人终端凭据。作者：[tonyputi](https://github.com/tonyputi)。`pi install npm:pi-github-app-auth`
+- [claude-bulkhead](https://github.com/dooly6276/claude-bulkhead) - Pi 扩展（`pi/extension.js`，同一套检查也作为 Claude Code、Codex 插件提供），在 Pi 执行 bash 命令前读取命令文本，拦截无法撤销的命令并给出原因和安全写法，例如变量可能为空的 `rm -rf $D/`、`rsync --delete`，以及 `pkill -f node` 误伤其他会话。无依赖，只检查命令文本，不检查脚本内部的删除，也不是沙箱。作者：[dooly6276](https://github.com/dooly6276)。`pi install npm:claude-bulkhead`
 
 ---
 
@@ -199,9 +205,13 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - 🔥 [context-mode](https://pi.dev/packages/context-mode) - MCP 插件，节省 98% 上下文窗口，支持沙箱代码执行、FTS5 知识库。`pi install npm:context-mode`
 - [pi-trim](https://github.com/zhexusun10/pi-trim) - 在内存中移除系统消息中可识别的 Pi 身份介绍与文档样板，保留工具和项目指令。使用 `/pi-trim status` 与 `/pi-trim diff` 检查变化。作者：[zhexusun10](https://github.com/zhexusun10)。`pi install npm:pi-trim`
 - [pi-context-prune](https://github.com/championswimmer/pi-context-prune) - 总结已完成的工具调用批次，从 LLM 上下文中修剪原始输出。5 种修剪模式。`pi install npm:pi-context-prune`
+- [pi-context-kit](https://github.com/HugoLopes45/pi-context-kit) - 超过压缩阈值时，将过期的文件读取和旧的工具输出替换为单行提示，在后台准备交接摘要，并可用 `recall` 找回原文。MIT。`pi install npm:pi-context-kit`
+- [pi-protokoll](https://github.com/sebion7125/pi-protokoll) - 替代 Pi 的压缩，面向长会话：模型在每轮末尾写一段简短协议（结果、决定、文件、待办、规则），压缩时摘要主要由代码按层级拼装（最近几轮原文、较早轮次为用户消息加协议、最早的只保留索引），每层有固定 token 预算；较早轮次可通过查询工具找回。为本地模型设计；“事后模式”不在系统提示中加入指令。作者：[sebion7125](https://github.com/sebion7125)。MIT。`pi install npm:pi-protokoll`
 - [pi-cache-graph](https://github.com/championswimmer/pi-cache-graph) - Provider 前缀缓存命中/未命中的实时图形显示。`pi install npm:pi-cache-graph`
 - [pi-lean-ctx](https://pi.dev/packages/pi-lean-ctx) - 通过 lean-ctx CLI 路由命令以节省 token。`pi install npm:pi-lean-ctx`
 - [@hypabolic/pi-hypa](https://github.com/Hypabolic/Hypa) - 本地确定性压缩嘈杂命令输出（git / docker / kubectl 等），再进上下文。`pi install npm:@hypabolic/pi-hypa`
+- [@spinejit/pi-spinejit](https://github.com/GhabiX/spine-plugin) - 面向长会话的子任务树上下文管理扩展：通过 `spine_open`、`spine_close`、`spine_next` 与 `spine_spawn` 维护持久化 SpineTree，在保持活跃工作与前缀缓存不变的同时将已闭合子任务折叠为提交结论，并提供交互式 `/spine-tree` 浏览器。作者：[GhabiX](https://github.com/GhabiX)。Apache-2.0。`pi install npm:@spinejit/pi-spinejit`
+- [pi-compaction-recall](https://github.com/shttty/compaction-recall) - 不替换宿主压缩逻辑，让模型在压缩后按当前分支原话检索（`history_recall`、`history_grep`、`history_expand`）并补全细节。基于 Node worker 内的内存 SQLite FTS5，支持英文词干、中日文双字索引、点号串精确匹配及 jieba 中文边界自动提示，每条用户消息只查一次、原地回放不破坏提示词缓存，支持 Pi 与 OMP。作者：[shttty](https://github.com/shttty)。MIT。`pi install npm:pi-compaction-recall`
 
 ### Loop Engineering
 
@@ -234,6 +244,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [@narumitw/pi-goal](https://github.com/narumiruna/pi-extensions) - `/goal` 模式，保持代理工作直到任务完成。`pi install npm:@narumitw/pi-goal`
 - [@juicesharp/rpiv-workflow](https://pi.dev/packages/@juicesharp/rpiv-workflow) - 将技能链入类型化的多阶段管道，`/wf` 命令。`pi install npm:@juicesharp/rpiv-workflow`
 - [goal](https://github.com/mitsuhiko/agent-stuff) - 持久目标追踪，带状态控制和模型工具。`pi install git:github.com/mitsuhiko/agent-stuff`
+- [@mrq/pi-goal](https://github.com/mrq1911/pi-goal) - `/goal` 模式：模型每次要停下时，由同一模型以审查者身份只凭对话中的证据判断目标是否达成，未达成则带着缺失项继续；不增加系统提示词和工具。`pi install npm:@mrq/pi-goal`
 - [@narumitw/pi-sync](https://github.com/narumiruna/pi-extensions) - 通过 Git、WebDAV、Cloudflare R2 或 S3 同步 Pi 设置、技能、主题和扩展。`pi install npm:@narumitw/pi-sync`
 - [pi-agent-flow](https://pi.dev/packages/pi-agent-flow) - Agent 工作流编排工具。`pi install npm:pi-agent-flow`
 - [@gonrocca/zero-pi](https://pi.dev/packages/@gonrocca/zero-pi) - 规范驱动开发工作流（探索→计划→构建→验证）。`pi install npm:@gonrocca/zero-pi`
@@ -256,6 +267,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 不阻塞主对话的后台进程与长任务。
 
 - [@aliou/pi-processes](https://github.com/aliou/pi-processes) - 不阻塞会话的后台进程：dev server、test watcher、日志，带 `/ps` 面板。`pi install npm:@aliou/pi-processes`
+- [@spinejit/pi-background-job](https://github.com/GhabiX/pi-background-job) - 后台进程与标准输出监控扩展（`background_job` 与 `monitor` 工具），进程退出或命中过滤的新日志行会自动唤醒智能体，无需轮询等待。作者：[GhabiX](https://github.com/GhabiX)。Apache-2.0。`pi install npm:@spinejit/pi-background-job`
 
 ---
 
@@ -267,6 +279,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - 🔥 [pi-agent-browser-native](https://github.com/fitchmultz/pi-agent-browser-native) - 将 agent-browser 作为原生工具暴露，紧凑页面快照、交互式引用、截图。`pi install npm:pi-agent-browser-native`
 - [@narumitw/pi-chrome-devtools](https://github.com/narumiruna/pi-extensions) - 原生 Chrome DevTools Protocol 工具。`pi install npm:@narumitw/pi-chrome-devtools`
 - [betterwright](https://github.com/BetterWright/betterwright) - 持久、策略守卫的 Playwright：网络策略、凭证保险库、证明截图。`pi install npm:betterwright`
+- [pi-lightpanda](https://github.com/tonyputi/pi-lightpanda) - 基于 Lightpanda 的 Pi 无头浏览器工具，支持 CDP 导航、页面交互与结构化提取。不支持图形渲染或截图。作者：[tonyputi](https://github.com/tonyputi)。`pi install npm:pi-lightpanda`
 
 ---
 
@@ -303,6 +316,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - [pi-claude-marketplace](https://github.com/acolomba/pi-claude-marketplace) - 从 Claude plugin marketplace 安装 commands / skills / agents / 部分 hooks / MCP。`pi install npm:pi-claude-marketplace`
 - [antiburn](https://github.com/antiburn/antiburn) - 本地桌面应用（macOS、Windows、Linux），读取 Pi 会话并检查常见的 token 浪费原因：会话过深、subagent 使用高价模型、缓存失效，以及未使用的 MCP、skill 和工具。也支持 Claude Code、Codex、Cursor 等 agent 的会话。独立应用，不是 Pi Package。
 - [pi-attachments (qddfxp)](https://github.com/qddfxp/pi-attachments) - 把拖入或粘贴的文件路径变成真正的附件：图片直接内联（缩放交给 Pi 内核），其他文件列进消息末尾的 `[Attached files]` 块按需读取；支持剪贴板文件、超长粘贴自动折叠、`/attach` 选择器与 `/attachments` 队列。正文只在整条消息全是路径时才改写，粘贴日志不会被抠走路径。`pi install npm:pi-attachments`
+- [@spinejit/pi-timeout-policy](https://github.com/GhabiX/pi-timeout-policy) - Pi 前台工具（`bash`、`grep`、`find`）统一超时策略扩展：未显式指定时默认 60 秒、前台上限 2 小时，并为 `grep` 与 `find` 补齐超时控制。作者：[GhabiX](https://github.com/GhabiX)。Apache-2.0。`pi install npm:@spinejit/pi-timeout-policy`
 
 ---
 
@@ -418,6 +432,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 
 > pi-fabric（Subagents）、webfox（Web Access & Search）与 pi-durabletask-mcp（MCP Adapter）同样基于 Pi Durable，收录在 Packages 下。
 
+- [Elflodge](https://github.com/elflodge/elflodge) - 开源 Pi 批处理平台：在自己的机器上并行运行数百个无人值守的沙箱 Agent，无需租用大批托管沙箱。一个任务 API 即可提交整批任务并获取结构化结果。Pi Durable 日志支持重启续跑。用 Docker 启动：`npx elflodge stack start`
 - [pi-pocket](https://github.com/TannerMidd/pi-pocket) - 自托管、移动优先的多人 Pi Web 应用：共享实时会话、中途引导与排队、分叉到 git worktree、定时任务与审批。所有会话由一个 Pi Durable harness 存进同一个 SQLite 文件。从 Git 仓库安装。
 - [oppi](https://github.com/duh17/oppi) - iPhone、iPad Pi 客户端，配合自托管服务端使用。Durable 会话为实验功能：先在服务端开启 experimental.serverDurable，再在 App 的实验设置中打开。`npm install -g oppi-server`
 - [pi-imessage](https://github.com/daya0576/pi-imessage) - macOS 自托管 iMessage 机器人：每个聊天一个 Durable 会话，支持定时任务、记忆与小型 Web 界面。npm 版 0.0.43 早于 Pi Durable 迁移，Durable 版本需从源码构建。
