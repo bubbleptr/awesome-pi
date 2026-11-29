@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 143,
+      "count": 144,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -29,7 +29,7 @@
       "id": "durable",
       "name": "Built on Pi Durable",
       "nameZh": "基于 Pi Durable",
-      "count": 13,
+      "count": 14,
       "piindexUrl": "https://piindex.dev/?category=durable"
     },
     {
@@ -96,7 +96,7 @@
       "name": "Security & Permission",
       "nameZh": "安全与权限",
       "kind": "packages",
-      "count": 15,
+      "count": 16,
       "piindexUrl": "https://piindex.dev/?category=security-permission",
       "guideUrl": null
     },
@@ -267,7 +267,7 @@
       "name": "Built on Pi Durable",
       "nameZh": "基于 Pi Durable",
       "kind": "durable",
-      "count": 13,
+      "count": 14,
       "piindexUrl": "https://piindex.dev/?category=built-on-pi-durable",
       "guideUrl": null
     },
@@ -2216,6 +2216,37 @@
       "weeklyTrendPercent": 2127,
       "piindexUrl": "https://piindex.dev/?q=pi-github-app-auth",
       "directoryUrl": "https://piindex.dev/?q=pi-github-app-auth",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "claude-bulkhead-e04b5b76",
+      "name": "claude-bulkhead",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Pi extension (pi/extension.js, the same guards also ship as a Claude Code and Codex plugin) that reads the bash command text before Pi runs it and blocks commands that cannot be undone, with the reason and the safe form, for example rm -rf $D/ and rsync --delete when the variable can be empty, or pkill -f node hitting other sessions. No dependencies. It only sees command text, not deletes inside a script, and is not a sandbox. By dooly6276."
+        ],
+        "zh": [
+          "Pi 扩展（pi/extension.js，同一套检查也作为 Claude Code、Codex 插件提供），在 Pi 执行 bash 命令前读取命令文本，拦截无法撤销的命令并给出原因和安全写法，例如变量可能为空的 rm -rf $D/、rsync --delete，以及 pkill -f node 误伤其他会话。无依赖，只检查命令文本，不检查脚本内部的删除，也不是沙箱。作者：dooly6276。"
+        ]
+      },
+      "categories": [
+        "security-permission"
+      ],
+      "searchText": " claude-bulkhead Pi extension (pi/extension.js, the same guards also ship as a Claude Code and Codex plugin) that reads the bash command text before Pi runs it and blocks commands that cannot be undone, with the reason and the safe form, for example rm -rf $D/ and rsync --delete when the variable can be empty, or pkill -f node hitting other sessions. No dependencies. It only sees command text, not deletes inside a script, and is not a sandbox. By dooly6276. Pi 扩展（pi/extension.js，同一套检查也作为 Claude Code、Codex 插件提供），在 Pi 执行 bash 命令前读取命令文本，拦截无法撤销的命令并给出原因和安全写法，例如变量可能为空的 rm -rf $D/、rsync --delete，以及 pkill -f node 误伤其他会话。无依赖，只检查命令文本，不检查脚本内部的删除，也不是沙箱。作者：dooly6276。 Security & Permission packages pi install npm:claude-bulkhead 安全与权限",
+      "projectUrl": "https://github.com/dooly6276/claude-bulkhead",
+      "repoUrl": "https://github.com/dooly6276/claude-bulkhead",
+      "npmPackage": "claude-bulkhead",
+      "npmUrl": "https://www.npmjs.com/package/claude-bulkhead",
+      "install": "pi install npm:claude-bulkhead",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=claude-bulkhead",
+      "directoryUrl": "https://piindex.dev/?q=claude-bulkhead",
       "guideUrl": null,
       "guides": []
     },
@@ -6152,6 +6183,37 @@
       "weeklyTrendPercent": -33,
       "piindexUrl": "https://piindex.dev/?q=pi-ide-context",
       "directoryUrl": "https://piindex.dev/?q=pi-ide-context",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "elflodge-e5e7fe50",
+      "name": "Elflodge",
+      "kind": "durable",
+      "kindName": "Built on Pi Durable",
+      "kindNameZh": "基于 Pi Durable",
+      "descriptions": {
+        "en": [
+          "Open-source Pi batch platform. Run hundreds of sandboxed agents unattended on your own machine without renting a fleet of hosted sandboxes. Submit batches and collect structured results through one job API. Pi Durable journals let jobs resume after a restart. Start with Docker: npx elflodge stack start."
+        ],
+        "zh": [
+          "开源 Pi 批处理平台：在自己的机器上并行运行数百个无人值守的沙箱 Agent，无需租用大批托管沙箱。一个任务 API 即可提交整批任务并获取结构化结果。Pi Durable 日志支持重启续跑。用 Docker 启动：npx elflodge stack start"
+        ]
+      },
+      "categories": [
+        "built-on-pi-durable"
+      ],
+      "searchText": " Elflodge Open-source Pi batch platform. Run hundreds of sandboxed agents unattended on your own machine without renting a fleet of hosted sandboxes. Submit batches and collect structured results through one job API. Pi Durable journals let jobs resume after a restart. Start with Docker: npx elflodge stack start. 开源 Pi 批处理平台：在自己的机器上并行运行数百个无人值守的沙箱 Agent，无需租用大批托管沙箱。一个任务 API 即可提交整批任务并获取结构化结果。Pi Durable 日志支持重启续跑。用 Docker 启动：npx elflodge stack start Built on Pi Durable durable  基于 Pi Durable",
+      "projectUrl": "https://github.com/elflodge/elflodge",
+      "repoUrl": "https://github.com/elflodge/elflodge",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Elflodge",
+      "directoryUrl": "https://piindex.dev/?q=Elflodge",
       "guideUrl": null,
       "guides": []
     },
