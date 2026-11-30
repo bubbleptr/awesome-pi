@@ -155,6 +155,152 @@ describe('directory interactions', () => {
     callbacks.forEach(callback => callback());
     expect(win.document.querySelector('#copy-status')!.textContent).toBe('');
   });
+
+  test('sorts resource DOM nodes from URL and select control, preserving sort across language and history', () => {
+    const win = new Window({ url: 'https://example.com/?sort=stars' });
+    windows.push(win);
+    win.document.body.innerHTML = `
+      <main data-directory data-interactions data-locale="en" data-surface="home" data-total="3">
+        <nav class="kind-tabs">
+          <a data-category="all" data-kind-tab="all" href="/">All</a>
+          <a data-category="packages" data-kind-tab="packages" href="?category=packages">Packages</a>
+          <a data-category="durable" data-kind-tab="durable" href="?category=durable">Durable</a>
+        </nav>
+        <input id="search" type="search"><button id="clear-search">Clear</button>
+        <select id="sort-select"><option value="default">Featured</option><option value="stars">Stars</option><option value="downloads">Downloads</option><option value="trend">Trend</option></select>
+        <select id="mobile-category"><option value="all">All</option><option value="packages">Packages</option><option value="web-access-search">Web</option><option value="durable">Durable</option></select>
+        <div class="directory-layout" data-sidebar-state="visible">
+          <aside data-sidebar>
+            <div data-sidebar-group="packages"><a data-category="web-access-search" href="?category=web-access-search">Web</a></div>
+            <div data-sidebar-group="themes"><a data-category="dark-themes" href="?category=dark-themes">Dark</a></div>
+          </aside>
+          <div>
+            <h2 id="results-heading">All resources</h2><span id="result-count"></span>
+            <p id="empty-state" hidden><button data-reset>Reset</button></p>
+            <div class="resource-list">
+              <article id="r1" data-resource data-kind="packages" data-categories="web-access-search" data-search="alpha" data-stars="10" data-downloads="300" data-trend="5"></article>
+              <article id="r2" data-resource data-kind="durable" data-categories="built-on-pi-durable" data-search="beta" data-stars="250" data-downloads="100"></article>
+              <article id="r3" data-resource data-kind="packages" data-categories="web-access-search" data-search="gamma" data-downloads="900" data-trend="80"></article>
+            </div>
+          </div>
+        </div>
+        <a data-language href="/zh/">中文</a>
+      </main>`;
+    initializeDirectory(win.document as unknown as Document, win as unknown as globalThis.Window);
+    const listIds = () => [...win.document.querySelectorAll('.resource-list [data-resource]')].map(el => el.id);
+    expect(listIds()).toEqual(['r2', 'r1', 'r3']);
+    expect(win.document.querySelector<HTMLSelectElement>('#sort-select')!.value).toBe('stars');
+    expect(win.document.querySelector<HTMLAnchorElement>('[data-language]')!.href).toBe('https://example.com/zh/?sort=stars');
+
+    const sortSelect = win.document.querySelector<HTMLSelectElement>('#sort-select')!;
+    sortSelect.value = 'downloads';
+    sortSelect.dispatchEvent(new win.Event('change'));
+    expect(listIds()).toEqual(['r3', 'r1', 'r2']);
+    expect(win.location.search).toBe('?sort=downloads');
+
+    win.history.replaceState(null, '', '/?sort=trend');
+    win.dispatchEvent(new win.PopStateEvent('popstate'));
+    expect(listIds()).toEqual(['r3', 'r1', 'r2']);
+    expect(sortSelect.value).toBe('trend');
+  });
+
+  test('highlights parent kind tab, scopes contextual sidebar, and maps legacy leaf category aliases', () => {
+    const win = new Window({ url: 'https://example.com/' });
+    windows.push(win);
+    win.document.body.innerHTML = `
+      <main data-directory data-interactions data-locale="en" data-surface="home" data-total="3">
+        <nav class="kind-tabs">
+          <a data-category="all" data-kind-tab="all" href="/">All</a>
+          <a data-category="packages" data-kind-tab="packages" href="?category=packages">Packages</a>
+          <a data-category="themes" data-kind-tab="themes" href="?category=themes">Themes</a>
+          <a data-category="durable" data-kind-tab="durable" href="?category=durable">Durable</a>
+        </nav>
+        <input id="search" type="search"><button id="clear-search">Clear</button>
+        <select id="mobile-category"><option value="all">All</option><option value="packages">Packages</option><option value="web-access-search">Web</option><option value="themes">Themes</option><option value="durable">Durable</option></select>
+        <div class="directory-layout" data-sidebar-state="visible">
+          <aside data-sidebar>
+            <div data-sidebar-group="packages"><a data-category="web-access-search" href="?category=web-access-search">Web</a></div>
+            <div data-sidebar-group="themes"><a data-category="dark-themes" href="?category=dark-themes">Dark</a></div>
+          </aside>
+          <div>
+            <h2 id="results-heading">All resources</h2><span id="result-count"></span>
+            <p id="empty-state" hidden><button data-reset>Reset</button></p>
+            <div class="resource-list">
+              <article id="r1" data-resource data-kind="packages" data-categories="web-access-search" data-search="alpha"></article>
+              <article id="r2" data-resource data-kind="themes" data-categories="dark-themes" data-search="beta"></article>
+              <article id="r3" data-resource data-kind="durable" data-categories="built-on-pi-durable" data-search="gamma"></article>
+            </div>
+          </div>
+        </div>
+        <a data-language href="/zh/">中文</a>
+      </main>`;
+    initializeDirectory(win.document as unknown as Document, win as unknown as globalThis.Window);
+    const sidebar = win.document.querySelector<HTMLElement>('aside[data-sidebar]')!;
+    const layout = win.document.querySelector<HTMLElement>('.directory-layout')!;
+    const pkgTab = win.document.querySelector<HTMLAnchorElement>('[data-kind-tab="packages"]')!;
+    const durableTab = win.document.querySelector<HTMLAnchorElement>('[data-kind-tab="durable"]')!;
+
+    win.document.querySelector<HTMLAnchorElement>('[data-category="web-access-search"]')!.click();
+    expect(pkgTab.getAttribute('data-parent-active')).toBe('true');
+    expect(win.document.querySelector<HTMLElement>('[data-sidebar-group="packages"]')!.hidden).toBe(false);
+    expect(win.document.querySelector<HTMLElement>('[data-sidebar-group="themes"]')!.hidden).toBe(true);
+    expect(sidebar.hidden).toBe(false);
+    expect(layout.hidden).toBe(false);
+    expect(layout.dataset.sidebarState).toBe('visible');
+
+    durableTab.click();
+    expect(sidebar.hidden).toBe(true);
+    expect(layout.hidden).toBe(false);
+    expect(layout.dataset.sidebarState).toBe('hidden');
+    expect(pkgTab.hasAttribute('data-parent-active')).toBe(false);
+
+    win.history.replaceState(null, '', '/?category=built-on-pi-durable');
+    win.dispatchEvent(new win.PopStateEvent('popstate'));
+    expect(win.document.querySelectorAll('[data-resource]:not([hidden])').length).toBe(1);
+    expect(durableTab.getAttribute('aria-current')).toBe('true');
+    expect(win.document.querySelector<HTMLSelectElement>('#mobile-category')!.value).toBe('durable');
+    expect(sidebar.hidden).toBe(true);
+    expect(layout.hidden).toBe(false);
+
+    win.document.querySelector<HTMLAnchorElement>('[data-kind-tab="all"]')!.click();
+    expect(sidebar.hidden).toBe(false);
+    expect(layout.hidden).toBe(false);
+    expect(layout.dataset.sidebarState).toBe('visible');
+    expect(win.document.querySelector<HTMLElement>('[data-sidebar-group="themes"]')!.hidden).toBe(false);
+  });
+
+  test('focuses search on slash or Cmd/Ctrl+K without hijacking input typing, and handles Escape', () => {
+    const win = setup();
+    const input = win.document.querySelector<HTMLInputElement>('#search')!;
+    const otherInput = win.document.createElement('input');
+    win.document.body.appendChild(otherInput);
+
+    otherInput.focus();
+    const inInputSlash = new win.KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true });
+    otherInput.dispatchEvent(inInputSlash);
+    expect(inInputSlash.defaultPrevented).toBe(false);
+    expect(win.document.activeElement).toBe(otherInput);
+
+    win.document.body.focus();
+    const globalSlash = new win.KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true });
+    win.document.dispatchEvent(globalSlash);
+    expect(globalSlash.defaultPrevented).toBe(true);
+    expect(win.document.activeElement).toBe(input);
+
+    input.value = 'brave';
+    input.dispatchEvent(new win.Event('input'));
+    input.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    expect(input.value).toBe('');
+    expect(win.document.activeElement).toBe(input);
+
+    input.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    expect(win.document.activeElement).not.toBe(input);
+
+    const cmdK = new win.KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true, cancelable: true });
+    win.document.dispatchEvent(cmdK);
+    expect(cmdK.defaultPrevented).toBe(true);
+    expect(win.document.activeElement).toBe(input);
+  });
 });
 
 describe('content page interactions', () => {

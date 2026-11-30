@@ -2,6 +2,7 @@
 import Analytics from './Analytics.astro';
 import JsonLd from './JsonLd.astro';
 import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
 import { slug as resourceSlug, type Locale } from '../lib/catalog';
 import { getEditorial, repoDestination, reviewedResource } from '../lib/editorial';
 import { createPublishedCatalog, getPublishedRoute, getPublishedSlugs, packagePath, resolvePublishedResource, routePath, type RouteKind } from '../lib/published-routes';
@@ -71,17 +72,7 @@ const schema = editorialGraph({
   </head>
   <body>
     <a class="skip-link" href="#content">{t.skip}</a>
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href={base} aria-label="Pi Index"><span class="brand-mark" aria-hidden="true">π</span><span><span class="brand-muted">pi</span>index</span></a>
-        <nav class="header-links" aria-label={zh ? '主要导航' : 'Main navigation'}>
-          <a href={`${base}talks/`}>{locale === 'zh' ? '播客' : 'Talks'}</a>
-          <a href={base}>{zh ? '资源目录' : 'Directory'}</a>
-          <a class="language-link" data-language href={routePath(kind, slug, zh ? 'en' : 'zh')} lang={zh ? 'en' : 'zh-CN'}><Icon name="globe" size={16} />{zh ? 'English' : '中文'}</a>
-          <a class="github-link" href={repository} aria-label="GitHub"><Icon name="github" size={17} /></a>
-        </nav>
-      </div>
-    </header>
+    <SiteHeader locale={locale} active="guides" languageHref={routePath(kind, slug, zh ? 'en' : 'zh')} />
     <main id="content" class="page-shell editorial" data-interactions data-locale={locale} data-surface={surface}>
       <header class="editorial-intro">
         <nav class="breadcrumbs" aria-label={zh ? '面包屑导航' : 'Breadcrumb'}><a href={base}>Pi Index</a><span aria-hidden="true">/</span><span>{label}</span></nav>

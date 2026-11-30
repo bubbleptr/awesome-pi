@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { createCatalog, parseReadme } from '../src/lib/catalog';
 import { createPublishedCatalog } from '../src/lib/published-routes';
-import { filterResources, readFilters, writeFilters } from '../src/lib/filter';
+import { filterResources, readFilters, sortResources, writeFilters } from '../src/lib/filter';
 
 const entry = (name: string, description: string, command = `pi install npm:${name}`) =>
   `- [${name}](https://github.com/example/collection) - ${description}${command ? ` \`${command}\`` : ''}`;
@@ -134,9 +134,26 @@ describe('directory search and shareable filters', () => {
     expect(filterResources(resources, { q: '', category: 'utilities' })).toHaveLength(0);
   });
   test('round-trips Unicode and scoped names, ignores invalid categories, and omits defaults', () => {
-    const filters = { q: '@scope/search 中文', category: 'web-access-search' };
+    const filters = { q: '@scope/search 中文', category: 'web-access-search', sort: 'default' as const };
     expect(readFilters(writeFilters(filters), ['web-access-search'])).toEqual(filters);
-    expect(readFilters('?category=unknown&q=%20Pi%20', [])).toEqual({ q: 'Pi', category: 'all' });
-    expect(writeFilters({ q: '', category: 'all' })).toBe('');
+    expect(readFilters('?category=unknown&q=%20Pi%20&sort=invalid', [])).toEqual({ q: 'Pi', category: 'all', sort: 'default' });
+    expect(writeFilters({ q: '', category: 'all', sort: 'default' })).toBe('');
+    expect(readFilters('?sort=stars', []).sort).toBe('stars');
+    expect(readFilters(writeFilters({ q: 'pi', category: 'packages', sort: 'downloads' }), []).sort).toBe('downloads');
+    expect(writeFilters({ q: '', category: 'all', sort: 'trend' })).toBe('?sort=trend');
+  });
+
+  test('sorts resources deterministically by stars, downloads, and trend with null values last', () => {
+    const items = [
+      { id: 'a', index: 0, stars: 10, downloads: null, trend: null },
+      { id: 'b', index: 1, stars: null, downloads: 500, trend: 20 },
+      { id: 'c', index: 2, stars: 50, downloads: 200, trend: 50 },
+      { id: 'd', index: 3, stars: 50, downloads: 800, trend: null },
+      { id: 'e', index: 4, stars: 10, downloads: 800, trend: -10 },
+    ];
+    expect(sortResources(items, 'default').map(item => item.id)).toEqual(['a', 'b', 'c', 'd', 'e']);
+    expect(sortResources(items, 'stars').map(item => item.id)).toEqual(['c', 'd', 'a', 'e', 'b']);
+    expect(sortResources(items, 'downloads').map(item => item.id)).toEqual(['d', 'e', 'b', 'c', 'a']);
+    expect(sortResources(items, 'trend').map(item => item.id)).toEqual(['c', 'b', 'e', 'd', 'a']);
   });
 });
