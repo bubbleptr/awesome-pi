@@ -83,6 +83,7 @@ Web 搜索和内容获取 Package，让 Pi 能够访问互联网信息。
 - [webfox](https://github.com/mavam/webfox) - 多服务商联网搜索、网页提取、带来源回答与深度研究，提供 CLI、库与 Pi 扩展；webfox/durable 入口可将同一套工具装进 Pi Durable 宿主。`pi install npm:webfox`
 - [@keenable/pi-search](https://pi.dev/packages/@keenable/pi-search) - Keenable 联网搜索与网页抓取（返回干净 Markdown），注册为原生工具 `keenable_search`、`keenable_fetch`；默认无需 API Key（公共额度按 IP 限流），设置 `KEENABLE_API_KEY` 可解除每小时上限。`pi install npm:@keenable/pi-search`
 - [youtube-transcript-skills](https://github.com/tubeagentkit/youtube-transcript-skills) - 获取 YouTube 视频字幕/文字稿（视频可用的字幕语言，可选时间戳），并可搜索视频与频道的 Agent 技能，基于 GetYouTubeTranscript API；需要付费的 GetYouTubeTranscript API Key（注册赠送 100 免费积分）。`pi install git:github.com/tubeagentkit/youtube-transcript-skills`
+- [@gagansd/pi-web-search](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-web-search) - 统一的网页与代码搜索工具，支持读取链接、返回带来源引用的结果以及按需重排；默认无需 API Key。作者：[GaganSD](https://github.com/GaganSD)。MIT。`pi install npm:@gagansd/pi-web-search`
 
 ---
 
