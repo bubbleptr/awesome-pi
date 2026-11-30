@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 146,
+      "count": 149,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -60,7 +60,7 @@
       "name": "Web Access & Search",
       "nameZh": "网页与搜索",
       "kind": "packages",
-      "count": 11,
+      "count": 12,
       "piindexUrl": "https://piindex.dev/?category=web-access-search",
       "guideUrl": "https://piindex.dev/categories/web-access-search/"
     },
@@ -78,7 +78,7 @@
       "name": "Subagents",
       "nameZh": "子代理",
       "kind": "packages",
-      "count": 9,
+      "count": 10,
       "piindexUrl": "https://piindex.dev/?category=subagents",
       "guideUrl": "https://piindex.dev/categories/subagents/"
     },
@@ -195,7 +195,7 @@
       "name": "Utilities",
       "nameZh": "实用工具",
       "kind": "packages",
-      "count": 18,
+      "count": 19,
       "piindexUrl": "https://piindex.dev/?category=utilities",
       "guideUrl": null
     },
@@ -777,6 +777,37 @@
       "guides": []
     },
     {
+      "id": "gagansd-pi-web-search-6099938b",
+      "name": "@gagansd/pi-web-search",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "One tool for web and code search and URL reading, with citations and optional result ranking. No API keys needed by default. By GaganSD. MIT."
+        ],
+        "zh": [
+          "统一的网页与代码搜索工具，支持读取链接、返回带来源引用的结果以及按需重排；默认无需 API Key。作者：GaganSD。MIT。"
+        ]
+      },
+      "categories": [
+        "web-access-search"
+      ],
+      "searchText": " @gagansd/pi-web-search One tool for web and code search and URL reading, with citations and optional result ranking. No API keys needed by default. By GaganSD. MIT. 统一的网页与代码搜索工具，支持读取链接、返回带来源引用的结果以及按需重排；默认无需 API Key。作者：GaganSD。MIT。 Web Access & Search packages pi install npm:@gagansd/pi-web-search 网页与搜索",
+      "projectUrl": "https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-web-search",
+      "repoUrl": "https://github.com/GaganSD/coding-agent-toolkit",
+      "npmPackage": "@gagansd/pi-web-search",
+      "npmUrl": "https://www.npmjs.com/package/@gagansd/pi-web-search",
+      "install": "pi install npm:@gagansd/pi-web-search",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-web-search",
+      "directoryUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-web-search",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
       "id": "pi-mcp-adapter-b78c4aff",
       "name": "pi-mcp-adapter",
       "kind": "packages",
@@ -1148,6 +1179,37 @@
       "weeklyTrendPercent": 9,
       "piindexUrl": "https://piindex.dev/?q=%40quintinshaw%2Fpi-dynamic-workflows",
       "directoryUrl": "https://piindex.dev/?q=%40quintinshaw%2Fpi-dynamic-workflows",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "gagansd-pi-subagents-1d90eae3",
+      "name": "@gagansd/pi-subagents",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Lightweight subagent extension that runs parallel tasks in separate native Pi sessions, with read-only and edit modes and batched reports. By GaganSD. MIT."
+        ],
+        "zh": [
+          "轻量级子代理扩展，在独立的原生 Pi 会话中并行执行任务，支持只读与可编辑模式，完成后统一返回报告。作者：GaganSD。MIT。"
+        ]
+      },
+      "categories": [
+        "subagents"
+      ],
+      "searchText": " @gagansd/pi-subagents Lightweight subagent extension that runs parallel tasks in separate native Pi sessions, with read-only and edit modes and batched reports. By GaganSD. MIT. 轻量级子代理扩展，在独立的原生 Pi 会话中并行执行任务，支持只读与可编辑模式，完成后统一返回报告。作者：GaganSD。MIT。 Subagents packages pi install npm:@gagansd/pi-subagents 子代理",
+      "projectUrl": "https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-subagents",
+      "repoUrl": "https://github.com/GaganSD/coding-agent-toolkit",
+      "npmPackage": "@gagansd/pi-subagents",
+      "npmUrl": "https://www.npmjs.com/package/@gagansd/pi-subagents",
+      "install": "pi install npm:@gagansd/pi-subagents",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-subagents",
+      "directoryUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-subagents",
       "guideUrl": null,
       "guides": []
     },
@@ -4438,6 +4500,37 @@
       "weeklyTrendPercent": -6,
       "piindexUrl": "https://piindex.dev/?q=pi-ask-user",
       "directoryUrl": "https://piindex.dev/?q=pi-ask-user",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "gagansd-pi-ask-fe243dfb",
+      "name": "@gagansd/pi-ask",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Interactive ask_user terminal forms with single-select, multi-select, and free-text answers. Questions can wait in the background while the agent keeps working. By GaganSD. MIT."
+        ],
+        "zh": [
+          "交互式 ask_user 终端表单，支持单选、多选和自由输入；可在后台等待回答，不阻塞代理继续工作。作者：GaganSD。MIT。"
+        ]
+      },
+      "categories": [
+        "utilities"
+      ],
+      "searchText": " @gagansd/pi-ask Interactive ask_user terminal forms with single-select, multi-select, and free-text answers. Questions can wait in the background while the agent keeps working. By GaganSD. MIT. 交互式 ask_user 终端表单，支持单选、多选和自由输入；可在后台等待回答，不阻塞代理继续工作。作者：GaganSD。MIT。 Utilities packages pi install npm:@gagansd/pi-ask 实用工具",
+      "projectUrl": "https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-ask",
+      "repoUrl": "https://github.com/GaganSD/coding-agent-toolkit",
+      "npmPackage": "@gagansd/pi-ask",
+      "npmUrl": "https://www.npmjs.com/package/@gagansd/pi-ask",
+      "install": "pi install npm:@gagansd/pi-ask",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-ask",
+      "directoryUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-ask",
       "guideUrl": null,
       "guides": []
     },
