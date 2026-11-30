@@ -7,11 +7,20 @@ import { initializeDirectory } from '../src/scripts/directory';
 import { loadPublishedCatalog as loadCatalog, getPublishedSlugs, packagePath, publishedRoutes, resolvePublishedResource, routePath, type RouteKind } from '../src/lib/published-routes';
 import { getEditorial } from '../src/lib/editorial';
 
+// Static HTML checks must not fetch external iframes, stylesheets, or scripts over the network;
+// in-flight loads race with happyDOM.abort() and throw unhandled errors between tests.
+const offlineSettings = {
+  disableIframePageLoading: true,
+  disableCSSFileLoading: true,
+  disableJavaScriptFileLoading: true,
+};
+const createWindow = (url?: string) => new Window(url ? { url, settings: offlineSettings } : { settings: offlineSettings });
+
 
 describe('generated static pages', () => {
   for (const [locale, path] of [['en', '../dist/index.html'], ['zh', '../dist/zh/index.html']] as const) {
     test(`${locale} includes exactly one pageview tracker`, () => {
-      const win = new Window();
+      const win = createWindow();
       try {
         win.document.write(readFileSync(new URL(path, import.meta.url), 'utf8'));
         const trackers = win.document.querySelectorAll('script[data-domain]');
@@ -23,7 +32,7 @@ describe('generated static pages', () => {
 
     test(`${locale} contains the full directory and accessible controls before JavaScript runs`, () => {
       const html = readFileSync(new URL(path, import.meta.url), 'utf8');
-      const win = new Window();
+      const win = createWindow();
       win.document.write(html);
       expect(win.document.documentElement.lang).toBe(locale === 'zh' ? 'zh-CN' : 'en');
       expect(win.document.title).toContain('Pi Index');
@@ -90,7 +99,7 @@ describe('published editorial pages', () => {
   for (const kind of kinds) for (const slug of getPublishedSlugs(kind)) for (const locale of ['en', 'zh'] as const) {
     const path = routePath(kind, slug, locale);
     test(`${path} is an indexable translated page with working conversion controls`, () => {
-      const win = new Window();
+      const win = createWindow();
       try {
         const html = readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
         win.document.write(html);
@@ -129,7 +138,7 @@ describe('published editorial pages', () => {
   }
 
   test.each(['en', 'zh'] as const)('%s directory exposes published guides independently from filtering', locale => {
-    const win = new Window();
+    const win = createWindow();
     try {
       win.document.write(readFileSync(new URL(`../dist/${locale === 'zh' ? 'zh/' : ''}index.html`, import.meta.url), 'utf8'));
       for (const slug of getPublishedSlugs('topics')) expect(win.document.querySelector(`.topic-link[href="${routePath('topics', slug, locale)}"]`)).not.toBeNull();
@@ -154,7 +163,7 @@ describe('published editorial pages', () => {
   });
 
   test.each(['en', 'zh'] as const)('%s home bento features the Pi Durable topic', locale => {
-    const win = new Window();
+    const win = createWindow();
     try {
       win.document.write(readFileSync(new URL(`../dist/${locale === 'zh' ? 'zh/' : ''}index.html`, import.meta.url), 'utf8'));
       const featured = win.document.querySelector('.guide-card--featured');
@@ -166,7 +175,7 @@ describe('published editorial pages', () => {
   });
 
   test.each(['en', 'zh'] as const)('%s Bento tracks only guide activation and preserves native navigation and filters', locale => {
-    const win = new Window({ url: `https://example.com/${locale === 'zh' ? 'zh/' : ''}?q=Brave&category=web-access-search` });
+    const win = createWindow(`https://example.com/${locale === 'zh' ? 'zh/' : ''}?q=Brave&category=web-access-search`);
     try {
       win.document.write(readFileSync(new URL(`../dist/${locale === 'zh' ? 'zh/' : ''}index.html`, import.meta.url), 'utf8'));
       const events: Array<{ name: string; props: Record<string, string> }> = [];
@@ -199,7 +208,7 @@ describe('published editorial pages', () => {
   test('all generated internal links and fragment targets exist', () => {
     const dist = new URL('../dist/', import.meta.url);
     for (const filename of readdirSync(dist, { recursive: true }).filter(file => String(file).endsWith('.html'))) {
-      const win = new Window();
+      const win = createWindow();
       try {
         win.document.write(readFileSync(new URL(String(filename), dist), 'utf8'));
         const current = new URL(String(filename).replace(/index\.html$/, ''), 'https://piindex.dev/');
@@ -227,13 +236,10 @@ describe('published editorial pages', () => {
 
 describe('conversation pages', () => {
   const slugs = ['pi-durable', 'changing-models', 'agent-frustrations', 'slippery-slop', 'harness-and-workflow'];
-  // happy-dom would otherwise fetch the YouTube embed page over the network and keep
-  // loading its stylesheets after abort(), failing the run with errors between tests.
-  const offline = { settings: { disableIframePageLoading: true } };
   for (const locale of ['en', 'zh']) {
     const base = locale === 'zh' ? '/zh/talks/' : '/talks/';
     test(`${base} lists all five conversations`, () => {
-      const win = new Window();
+      const win = createWindow();
       try {
         win.document.write(readFileSync(new URL(`../dist${base}index.html`, import.meta.url), 'utf8'));
         expect(win.document.querySelectorAll('.talk-card')).toHaveLength(5);
@@ -241,13 +247,13 @@ describe('conversation pages', () => {
       } finally { win.happyDOM.abort(); }
     });
     test(`${base} pages suppress the Referer header only on direct twimg video pages`, () => {
-      const indexWin = new Window(offline);
+      const indexWin = createWindow();
       try {
         indexWin.document.write(readFileSync(new URL(`../dist${base}index.html`, import.meta.url), 'utf8'));
         expect(indexWin.document.querySelector('meta[name="referrer"]')).toBeNull();
       } finally { indexWin.happyDOM.abort(); }
       for (const slug of slugs) {
-        const win = new Window(offline);
+        const win = createWindow();
         try {
           win.document.write(readFileSync(new URL(`../dist${base}${slug}/index.html`, import.meta.url), 'utf8'));
           const data = JSON.parse(readFileSync(new URL(`../src/data/talks/${slug}.json`, import.meta.url), 'utf8'));
@@ -257,7 +263,7 @@ describe('conversation pages', () => {
       }
     });
     for (const slug of slugs) test(`${base}${slug}/ serves captions and summaries without client rendering`, () => {
-      const win = new Window(offline);
+      const win = createWindow();
       try {
         win.document.write(readFileSync(new URL(`../dist${base}${slug}/index.html`, import.meta.url), 'utf8'));
         expect(win.document.querySelectorAll('h1')).toHaveLength(1);
@@ -300,7 +306,7 @@ describe('conversation pages', () => {
   test('structured data and the new pages are present in both languages', () => {
     const dist = new URL('../dist/', import.meta.url);
     const page = (file: string) => {
-      const win = new Window();
+      const win = createWindow();
       win.document.write(readFileSync(new URL(file, dist), 'utf8'));
       const scripts = win.document.querySelectorAll('script[type="application/ld+json"]');
       expect(scripts).toHaveLength(1);
@@ -356,7 +362,7 @@ describe('conversation pages', () => {
 
   test.each(['en', 'zh'] as const)('%s guides index page lists every active topic, category, and package guide', locale => {
     const base = locale === 'zh' ? '/zh' : '';
-    const win = new Window();
+    const win = createWindow();
     try {
       const html = readFileSync(new URL(`../dist${base}/guides/index.html`, import.meta.url), 'utf8');
       win.document.write(html);
@@ -379,7 +385,7 @@ describe('conversation pages', () => {
   });
 
   test('non-talk pages keep the default referrer policy', () => {
-    const win = new Window();
+    const win = createWindow();
     try {
       win.document.write(readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'));
       expect(win.document.querySelector('meta[name="referrer"]')).toBeNull();
@@ -390,7 +396,7 @@ describe('conversation pages', () => {
     const dist = new URL('../dist/', import.meta.url);
     const htmlFiles = readdirSync(dist, { recursive: true }).map(String).filter(file => file.endsWith('.html'));
     for (const file of htmlFiles) {
-      const win = new Window({ settings: { disableIframePageLoading: true } });
+      const win = createWindow();
       try {
         win.document.write(readFileSync(new URL(file, dist), 'utf8'));
         expect(win.document.querySelector('meta[property="og:site_name"]')?.getAttribute('content'), file).toBe('Pi Index');
@@ -412,7 +418,7 @@ describe('conversation pages', () => {
     for (const locale of ['en', 'zh'] as const) {
       const homeHtml = readFileSync(new URL(locale === 'zh' ? 'zh/index.html' : 'index.html', dist), 'utf8');
       expect(Buffer.byteLength(homeHtml, 'utf8')).toBeLessThan(450 * 1024);
-      const win = new Window();
+      const win = createWindow();
       try {
         win.document.write(homeHtml);
         expect(win.document.querySelectorAll('.description-preview')).toHaveLength(0);
@@ -428,7 +434,7 @@ describe('conversation pages', () => {
     for (const locale of ['en', 'zh'] as const) {
       const base = locale === 'zh' ? '/zh' : '';
       const prefix = locale === 'zh' ? 'zh/' : '';
-      const talkWin = new Window({ settings: { disableIframePageLoading: true } });
+      const talkWin = createWindow();
       try {
         talkWin.document.write(readFileSync(new URL(`${prefix}talks/pi-durable/index.html`, dist), 'utf8'));
         expect(talkWin.document.querySelector('main[data-interactions]')).not.toBeNull();
@@ -437,7 +443,7 @@ describe('conversation pages', () => {
       } finally { talkWin.happyDOM.abort(); }
 
       for (const slug of getPublishedSlugs('packages')) {
-        const pkgWin = new Window();
+        const pkgWin = createWindow();
         try {
           pkgWin.document.write(readFileSync(new URL(`${prefix}packages/${slug}/index.html`, dist), 'utf8'));
           const quickInstall = pkgWin.document.querySelector('.editorial-intro .quick-install');
@@ -449,7 +455,7 @@ describe('conversation pages', () => {
       }
 
       for (const slug of getPublishedSlugs('categories')) {
-        const catWin = new Window();
+        const catWin = createWindow();
         try {
           catWin.document.write(readFileSync(new URL(`${prefix}categories/${slug}/index.html`, dist), 'utf8'));
           expect(catWin.document.querySelector(`.editorial-resource-links a.resource-tag[href="${base}/categories/${slug}/"]`)).not.toBeNull();
@@ -469,7 +475,7 @@ describe('conversation pages', () => {
     expect(sitemapXml).not.toContain('catalog.json');
 
     const notFoundHtml = readFileSync(new URL('404.html', dist), 'utf8');
-    const notFoundWin = new Window();
+    const notFoundWin = createWindow();
     try {
       notFoundWin.document.write(notFoundHtml);
       expect(notFoundWin.document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex, follow');
