@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T10:53:38.143Z",
+  "generatedAt": "2026-11-30T11:42:57.066Z",
   "github": {
     "a5c-ai/babysitter-pi": {
       "stars": 5
@@ -17,13 +17,13 @@
       "stars": 0
     },
     "alexshpunt/pi-agent-ide": {
-      "stars": 15
+      "stars": 17
     },
     "aliou/pi-guardrails": {
-      "stars": 313
+      "stars": 315
     },
     "aliou/pi-processes": {
-      "stars": 109
+      "stars": 111
     },
     "anasalqoyyum/pi-durable-subagents": {
       "stars": 1
@@ -32,73 +32,76 @@
       "stars": 0
     },
     "Andy8647/pi-ide-context": {
-      "stars": 11
+      "stars": 12
     },
     "Andy8647/pi-starline": {
-      "stars": 26
+      "stars": 31
     },
     "Andy8647/pi-tidy": {
-      "stars": 82
+      "stars": 92
     },
     "antiburn/antiburn": {
-      "stars": 223
+      "stars": 224
     },
     "apmantza/pi-lens": {
-      "stars": 537
+      "stars": 545
     },
     "backnotprop/plannotator": {
-      "stars": 14559
+      "stars": 15789
     },
     "baphuongna/pi-crew": {
-      "stars": 57
+      "stars": 59
     },
     "BareTread/pi-forge": {
       "stars": 3
     },
     "BetterWright/betterwright": {
-      "stars": 355
+      "stars": 357
     },
     "botiverse/antiproton": {
-      "stars": 33
+      "stars": 34
     },
     "bubbleptr/pace": {
       "stars": 21
     },
+    "bytesbay/pi-gpui": {
+      "stars": 213
+    },
     "can1357/oh-my-pi": {
-      "stars": 39707
+      "stars": 40203
     },
     "carderne/pi-sandbox": {
       "stars": 312
     },
     "cavaldos/pitago": {
-      "stars": 34
+      "stars": 37
     },
     "championswimmer/pi-cache-graph": {
-      "stars": 37
+      "stars": 38
     },
     "championswimmer/pi-context-prune": {
       "stars": 253
     },
     "chandra447/pi-hermes-memory": {
-      "stars": 537
+      "stars": 542
     },
     "cheenulabs/pi-agent-python-sdk": {
-      "stars": 21
+      "stars": 24
     },
     "chengyayu/pi-code-render": {
       "stars": 5
     },
     "cloudflare/agents": {
-      "stars": 6036
+      "stars": 6189
     },
     "code-yeongyu/pi-ast-grep": {
-      "stars": 24
+      "stars": 25
     },
     "code-yeongyu/pi-lsp-client": {
       "stars": 19
     },
     "code-yeongyu/pi-rules": {
-      "stars": 17
+      "stars": 18
     },
     "code-yeongyu/pi-webfetch": {
       "stars": 9
@@ -107,13 +110,13 @@
       "stars": 16
     },
     "code-yeongyu/senpi": {
-      "stars": 525
+      "stars": 530
     },
     "codella/pi-packages": {
       "stars": 1
     },
     "cosmyo/ha-pi-durable": {
-      "stars": 11
+      "stars": 12
     },
     "CryptoLibertus/pi-peer": {
       "stars": 9
@@ -125,10 +128,10 @@
       "stars": 46
     },
     "dbachelder/pi-btw": {
-      "stars": 227
+      "stars": 229
     },
     "DevMortimer/pi-warden": {
-      "stars": 197
+      "stars": 200
     },
     "dingdinglz/pi-worktree": {
       "stars": 1
@@ -137,34 +140,43 @@
       "stars": 0
     },
     "dmtrKovalenko/fff": {
-      "stars": 11249
+      "stars": 11291
+    },
+    "dooly6276/claude-bulkhead": {
+      "stars": 36
     },
     "duh17/oppi": {
-      "stars": 41
+      "stars": 42
     },
     "edlsh/pi-ask-user": {
-      "stars": 188
+      "stars": 194
+    },
+    "elflodge/elflodge": {
+      "stars": 11
     },
     "ElieMessieCode/pi-code-theme": {
       "stars": 0
     },
     "ExaDev/agent-comms": {
-      "stars": 40
+      "stars": 41
     },
     "ferologics/pi-system-theme": {
       "stars": 5
     },
     "fitchmultz/pi-agent-browser-native": {
-      "stars": 259
+      "stars": 262
+    },
+    "GaganSD/coding-agent-toolkit": {
+      "stars": 79
     },
     "geminixiang/mikan": {
-      "stars": 11
+      "stars": 10
     },
     "Gentleman-Programming/engram": {
-      "stars": 8273
+      "stars": 8357
     },
     "Gentleman-Programming/gentle-shell": {
-      "stars": 2897
+      "stars": 3078
     },
     "GhabiX/pi-background-job": {
       "stars": 0
@@ -197,7 +209,7 @@
       "stars": 49
     },
     "hasit/pi-community-themes": {
-      "stars": 34
+      "stars": 33
     },
     "HazAT/pi-interactive-subagents": {
       "stars": 729
@@ -221,10 +233,10 @@
       "stars": 1
     },
     "jayshah5696/pi-agent-extensions": {
-      "stars": 78
+      "stars": 79
     },
     "jayzeng/pi-memory": {
-      "stars": 224
+      "stars": 233
     },
     "jesset/pi-verdict": {
       "stars": 14
@@ -233,19 +245,19 @@
       "stars": 2
     },
     "jmfederico/pi-web": {
-      "stars": 958
+      "stars": 969
     },
     "jonjonrankin/pi-caveman": {
       "stars": 112
     },
     "juicesharp/rpiv-mono": {
-      "stars": 970
+      "stars": 978
     },
     "KamilPostrozny/pi-jev-code": {
       "stars": 0
     },
     "kenryu42/cc-safety-net": {
-      "stars": 2094
+      "stars": 2130
     },
     "kylebrodeur/pi-agent-bus": {
       "stars": 2
@@ -254,22 +266,22 @@
       "stars": 17
     },
     "llblab/pi-telegram": {
-      "stars": 155
+      "stars": 158
     },
     "m-rui001/pi-mate-companion": {
       "stars": 1
     },
     "markacianfrani/pi-theme-flexoki": {
-      "stars": 2
+      "stars": 3
     },
     "marv1nnnnn/pi-workstation": {
       "stars": 16
     },
     "MasuRii/pi-permission-system": {
-      "stars": 175
+      "stars": 176
     },
     "MattDevy/pi-extensions": {
-      "stars": 159
+      "stars": 162
     },
     "mavam/pi-terminal-theme": {
       "stars": 12
@@ -290,34 +302,37 @@
       "stars": 2
     },
     "mitsuhiko/agent-stuff": {
-      "stars": 3225
+      "stars": 3233
     },
     "mjasnikovs/pi-task": {
-      "stars": 148
+      "stars": 150
     },
     "mksglu/context-mode": {
-      "stars": 34412
+      "stars": 34612
     },
     "monotykamary/pi-fabric": {
-      "stars": 340
+      "stars": 346
+    },
+    "mrq1911/pi-goal": {
+      "stars": 1
     },
     "narumiruna/pi-extensions": {
-      "stars": 797
+      "stars": 816
     },
     "nicobailon/pi-interactive-shell": {
-      "stars": 610
+      "stars": 611
     },
     "nicobailon/pi-mcp-adapter": {
-      "stars": 1667
+      "stars": 1670
     },
     "nicobailon/pi-powerline-footer": {
-      "stars": 478
+      "stars": 484
     },
     "nicobailon/pi-subagents": {
-      "stars": 4246
+      "stars": 4290
     },
     "nicobailon/pi-web-access": {
-      "stars": 1843
+      "stars": 1861
     },
     "Nyarlathoteppppp/pi-durabletask-mcp": {
       "stars": 21
@@ -332,10 +347,10 @@
       "stars": 215
     },
     "powerfooI/roamgate": {
-      "stars": 329
+      "stars": 328
     },
     "prateekmedia/pi-hooks": {
-      "stars": 97
+      "stars": 96
     },
     "qddfxp/pi-attachments": {
       "stars": 2
@@ -344,13 +359,13 @@
       "stars": 3
     },
     "QuintinShaw/pi-dynamic-workflows": {
-      "stars": 595
+      "stars": 605
     },
     "qybaihe/mu": {
-      "stars": 616
+      "stars": 626
     },
     "rivet-dev/agents": {
-      "stars": 1653
+      "stars": 1665
     },
     "robzolkos/pi-theme-synthwave-84": {
       "stars": 4
@@ -359,7 +374,7 @@
       "stars": 38
     },
     "samfoy/pi-memory": {
-      "stars": 90
+      "stars": 89
     },
     "samfoy/pi-rose-pine": {
       "stars": 2
@@ -368,7 +383,7 @@
       "stars": 1
     },
     "sebion7125/pi-protokoll": {
-      "stars": 9
+      "stars": 14
     },
     "sfgartland/better-pi-voice": {
       "stars": 0
@@ -379,6 +394,9 @@
     "sherif-fanous/pi-theme-sync": {
       "stars": 1
     },
+    "shttty/compaction-recall": {
+      "stars": 1
+    },
     "smoosex/pi-themes": {
       "stars": 1
     },
@@ -386,25 +404,25 @@
       "stars": 141
     },
     "steelburn/pi-webman": {
-      "stars": 3
+      "stars": 2
     },
     "svkozak/pi-acp": {
-      "stars": 788
+      "stars": 800
     },
     "TannerMidd/pi-pocket": {
-      "stars": 877
+      "stars": 920
     },
     "TaterDoge/pi-packages": {
       "stars": 5
     },
     "TheoOliveira/pi-jev": {
-      "stars": 73
+      "stars": 74
     },
     "Thinkscape/agent-smart-fetch": {
       "stars": 63
     },
     "thruwire/foreman": {
-      "stars": 833
+      "stars": 841
     },
     "tianrendong/pi-chrome": {
       "stars": 63
@@ -413,19 +431,19 @@
       "stars": 0
     },
     "tintinweb/pi-subagents": {
-      "stars": 1494
+      "stars": 1510
     },
     "tintinweb/pi-tasks": {
-      "stars": 249
+      "stars": 250
     },
     "tmdgusya/roach-pi": {
-      "stars": 274
+      "stars": 273
     },
     "tomsej/pi-ext": {
       "stars": 80
     },
     "tonyputi/pi-github-app-auth": {
-      "stars": 0
+      "stars": 1
     },
     "tonyputi/pi-lightpanda": {
       "stars": 0
@@ -440,19 +458,19 @@
       "stars": 9
     },
     "victor-software-house/pi-curated-themes": {
-      "stars": 15
+      "stars": 16
     },
     "vigolium/piolium": {
-      "stars": 152
+      "stars": 153
     },
     "win4r/pi-jev-router": {
       "stars": 13
     },
     "y0usaf/pi-jev": {
-      "stars": 167
+      "stars": 170
     },
     "yvgude/lean-ctx": {
-      "stars": 3959
+      "stars": 3968
     },
     "yylo-dev/yylo": {
       "stars": 69
@@ -467,313 +485,313 @@
       "stars": 1
     },
     "zirkelc/agent-journal": {
-      "stars": 8
+      "stars": 10
     }
   },
   "npm": {
     "@a5c-ai/babysitter-pi": {
-      "weekly": 642,
-      "trend": 435,
+      "weekly": 674,
+      "trend": 5,
       "repo": "a5c-ai/babysitter-pi"
     },
     "@aliou/pi-guardrails": {
-      "weekly": 1501,
-      "trend": -11,
-      "repo": null
-    },
-    "@aliou/pi-processes": {
-      "weekly": 1694,
-      "trend": 42,
-      "repo": null
-    },
-    "@baretread/pi-forge": {
-      "weekly": 45,
-      "trend": 73,
-      "repo": "BareTread/pi-forge"
-    },
-    "@codella/pi-theme-candy": {
-      "weekly": 9,
-      "trend": -18,
-      "repo": null
-    },
-    "@codella/pi-theme-christmas": {
-      "weekly": 11,
-      "trend": 38,
-      "repo": "codella/pi-packages"
-    },
-    "@codella/pi-theme-cyberpunk": {
-      "weekly": 17,
-      "trend": 89,
-      "repo": null
-    },
-    "@codella/pi-theme-grayscale": {
-      "weekly": 8,
-      "trend": 0,
-      "repo": "codella/pi-packages"
-    },
-    "@cryptolibertus/pi-peer": {
-      "weekly": 58,
-      "trend": 241,
-      "repo": "CryptoLibertus/pi-peer"
-    },
-    "@dinglz/pi-worktree": {
-      "weekly": 4,
-      "trend": -64,
-      "repo": null
-    },
-    "@eliemessiecode/pi-code-theme": {
-      "weekly": 16,
-      "trend": -38,
-      "repo": null
-    },
-    "@ff-labs/pi-fff": {
-      "weekly": 5057,
-      "trend": -11,
-      "repo": "dmtrKovalenko/fff"
-    },
-    "@geminixiang/mikan": {
-      "weekly": 33,
-      "trend": -96,
-      "repo": null
-    },
-    "@gintasz/pi-neuralyzer": {
-      "weekly": 38,
-      "trend": 9,
-      "repo": null
-    },
-    "@gonrocca/zero-pi": {
-      "weekly": 53,
-      "trend": -81,
-      "repo": "gonzalonicolasr/zero-pi"
-    },
-    "@gotgenes/pi-permission-system": {
-      "weekly": 15917,
-      "trend": 66,
-      "repo": null
-    },
-    "@gotgenes/pi-subagents": {
-      "weekly": 3669,
-      "trend": -12,
-      "repo": "gotgenes/pi-packages"
-    },
-    "@gravewhisper/pi-theme-monokai-classic": {
-      "weekly": 17,
-      "trend": 55,
-      "repo": null
-    },
-    "@hypabolic/pi-hypa": {
-      "weekly": 625,
-      "trend": -9,
-      "repo": null
-    },
-    "@ifi/oh-pi-themes": {
-      "weekly": 88,
-      "trend": 49,
-      "repo": "ifiokjr/oh-pi"
-    },
-    "@javiportillo/pi-hackerman": {
-      "weekly": 13,
-      "trend": 86,
-      "repo": null
-    },
-    "@jmfederico/pi-web": {
-      "weekly": 2730,
-      "trend": -8,
-      "repo": null
-    },
-    "@juicesharp/rpiv-advisor": {
-      "weekly": 1791,
-      "trend": 13,
-      "repo": null
-    },
-    "@juicesharp/rpiv-ask-user-question": {
-      "weekly": 37097,
-      "trend": -3,
-      "repo": null
-    },
-    "@juicesharp/rpiv-btw": {
-      "weekly": 1477,
-      "trend": 24,
-      "repo": null
-    },
-    "@juicesharp/rpiv-i18n": {
-      "weekly": 16318,
-      "trend": -47,
-      "repo": "juicesharp/rpiv-mono"
-    },
-    "@juicesharp/rpiv-pi": {
-      "weekly": 873,
-      "trend": -14,
-      "repo": null
-    },
-    "@juicesharp/rpiv-todo": {
-      "weekly": 10746,
+      "weekly": 1041,
       "trend": -31,
       "repo": null
     },
-    "@juicesharp/rpiv-voice": {
-      "weekly": 259,
-      "trend": -20,
+    "@aliou/pi-processes": {
+      "weekly": 2012,
+      "trend": 19,
       "repo": null
     },
-    "@juicesharp/rpiv-web-tools": {
-      "weekly": 1460,
-      "trend": -5,
+    "@baretread/pi-forge": {
+      "weekly": 53,
+      "trend": 18,
+      "repo": "BareTread/pi-forge"
+    },
+    "@codella/pi-theme-candy": {
+      "weekly": 24,
+      "trend": 167,
       "repo": null
     },
-    "@juicesharp/rpiv-workflow": {
-      "weekly": 739,
-      "trend": -59,
-      "repo": "juicesharp/rpiv-mono"
+    "@codella/pi-theme-christmas": {
+      "weekly": 22,
+      "trend": 100,
+      "repo": "codella/pi-packages"
     },
-    "@keenable/pi-search": {
-      "weekly": 60,
-      "trend": -43,
-      "repo": "keenableai/keenable-integrations"
-    },
-    "@llblab/pi-telegram": {
-      "weekly": 3234,
-      "trend": 8,
-      "repo": "llblab/pi-telegram"
-    },
-    "@m-rui/pi-mate-companion": {
-      "weekly": 19,
-      "trend": -46,
-      "repo": null
-    },
-    "@m64/pi-remembra-theme": {
-      "weekly": 11,
-      "trend": 22,
-      "repo": "m64/pi-remembra-theme"
-    },
-    "@matyah00/openpi": {
-      "weekly": 17,
-      "trend": 183,
-      "repo": null
-    },
-    "@mjasnikovs/pi-task": {
-      "weekly": 227,
-      "trend": -58,
-      "repo": null
-    },
-    "@narumitw/pi-accounts": {
-      "weekly": 503,
-      "trend": -44,
-      "repo": null
-    },
-    "@narumitw/pi-caffeinate": {
-      "weekly": 662,
-      "trend": -15,
-      "repo": null
-    },
-    "@narumitw/pi-chrome-devtools": {
-      "weekly": 613,
-      "trend": 16,
-      "repo": null
-    },
-    "@narumitw/pi-firecrawl": {
-      "weekly": 2866,
-      "trend": 94,
-      "repo": null
-    },
-    "@narumitw/pi-goal": {
-      "weekly": 6230,
-      "trend": -38,
-      "repo": null
-    },
-    "@narumitw/pi-lsp": {
-      "weekly": 1760,
-      "trend": -10,
-      "repo": null
-    },
-    "@narumitw/pi-plan-mode": {
-      "weekly": 10492,
-      "trend": -5,
-      "repo": null
-    },
-    "@narumitw/pi-retry": {
-      "weekly": 54,
-      "trend": 20,
-      "repo": null
-    },
-    "@narumitw/pi-statusline": {
-      "weekly": 1196,
-      "trend": -36,
-      "repo": null
-    },
-    "@narumitw/pi-subagents": {
-      "weekly": 1486,
+    "@codella/pi-theme-cyberpunk": {
+      "weekly": 25,
       "trend": 47,
       "repo": null
     },
-    "@narumitw/pi-sync": {
-      "weekly": 2281,
+    "@codella/pi-theme-grayscale": {
+      "weekly": 21,
+      "trend": 163,
+      "repo": "codella/pi-packages"
+    },
+    "@cryptolibertus/pi-peer": {
+      "weekly": 75,
+      "trend": 29,
+      "repo": "CryptoLibertus/pi-peer"
+    },
+    "@dinglz/pi-worktree": {
+      "weekly": 26,
+      "trend": 550,
+      "repo": null
+    },
+    "@eliemessiecode/pi-code-theme": {
+      "weekly": 27,
+      "trend": 69,
+      "repo": null
+    },
+    "@ff-labs/pi-fff": {
+      "weekly": 5266,
+      "trend": 4,
+      "repo": "dmtrKovalenko/fff"
+    },
+    "@geminixiang/mikan": {
+      "weekly": 322,
+      "trend": 876,
+      "repo": null
+    },
+    "@gintasz/pi-neuralyzer": {
+      "weekly": 62,
+      "trend": 63,
+      "repo": null
+    },
+    "@gonrocca/zero-pi": {
+      "weekly": 235,
+      "trend": 343,
+      "repo": "gonzalonicolasr/zero-pi"
+    },
+    "@gotgenes/pi-permission-system": {
+      "weekly": 18438,
+      "trend": 16,
+      "repo": null
+    },
+    "@gotgenes/pi-subagents": {
+      "weekly": 7617,
+      "trend": 108,
+      "repo": "gotgenes/pi-packages"
+    },
+    "@gravewhisper/pi-theme-monokai-classic": {
+      "weekly": 24,
+      "trend": 41,
+      "repo": null
+    },
+    "@hypabolic/pi-hypa": {
+      "weekly": 381,
+      "trend": -39,
+      "repo": null
+    },
+    "@ifi/oh-pi-themes": {
+      "weekly": 142,
+      "trend": 61,
+      "repo": "ifiokjr/oh-pi"
+    },
+    "@javiportillo/pi-hackerman": {
+      "weekly": 27,
+      "trend": 108,
+      "repo": null
+    },
+    "@jmfederico/pi-web": {
+      "weekly": 3486,
+      "trend": 28,
+      "repo": null
+    },
+    "@juicesharp/rpiv-advisor": {
+      "weekly": 3614,
+      "trend": 102,
+      "repo": null
+    },
+    "@juicesharp/rpiv-ask-user-question": {
+      "weekly": 62572,
+      "trend": 69,
+      "repo": null
+    },
+    "@juicesharp/rpiv-btw": {
+      "weekly": 2185,
+      "trend": 48,
+      "repo": null
+    },
+    "@juicesharp/rpiv-i18n": {
+      "weekly": 10136,
+      "trend": -38,
+      "repo": "juicesharp/rpiv-mono"
+    },
+    "@juicesharp/rpiv-pi": {
+      "weekly": 1452,
+      "trend": 66,
+      "repo": null
+    },
+    "@juicesharp/rpiv-todo": {
+      "weekly": 32707,
+      "trend": 204,
+      "repo": null
+    },
+    "@juicesharp/rpiv-voice": {
+      "weekly": 846,
+      "trend": 227,
+      "repo": null
+    },
+    "@juicesharp/rpiv-web-tools": {
+      "weekly": 2496,
       "trend": 71,
       "repo": null
     },
+    "@juicesharp/rpiv-workflow": {
+      "weekly": 1149,
+      "trend": 55,
+      "repo": "juicesharp/rpiv-mono"
+    },
+    "@keenable/pi-search": {
+      "weekly": 54,
+      "trend": -10,
+      "repo": "keenableai/keenable-integrations"
+    },
+    "@llblab/pi-telegram": {
+      "weekly": 5262,
+      "trend": 63,
+      "repo": "llblab/pi-telegram"
+    },
+    "@m-rui/pi-mate-companion": {
+      "weekly": 32,
+      "trend": 68,
+      "repo": null
+    },
+    "@m64/pi-remembra-theme": {
+      "weekly": 23,
+      "trend": 109,
+      "repo": "m64/pi-remembra-theme"
+    },
+    "@matyah00/openpi": {
+      "weekly": 25,
+      "trend": 47,
+      "repo": null
+    },
+    "@mjasnikovs/pi-task": {
+      "weekly": 627,
+      "trend": 176,
+      "repo": null
+    },
+    "@narumitw/pi-accounts": {
+      "weekly": 1212,
+      "trend": 141,
+      "repo": null
+    },
+    "@narumitw/pi-caffeinate": {
+      "weekly": 1513,
+      "trend": 129,
+      "repo": null
+    },
+    "@narumitw/pi-chrome-devtools": {
+      "weekly": 1460,
+      "trend": 138,
+      "repo": null
+    },
+    "@narumitw/pi-firecrawl": {
+      "weekly": 2768,
+      "trend": -3,
+      "repo": null
+    },
+    "@narumitw/pi-goal": {
+      "weekly": 11641,
+      "trend": 87,
+      "repo": null
+    },
+    "@narumitw/pi-lsp": {
+      "weekly": 2336,
+      "trend": 33,
+      "repo": null
+    },
+    "@narumitw/pi-plan-mode": {
+      "weekly": 12941,
+      "trend": 23,
+      "repo": null
+    },
+    "@narumitw/pi-retry": {
+      "weekly": 121,
+      "trend": 124,
+      "repo": null
+    },
+    "@narumitw/pi-statusline": {
+      "weekly": 2071,
+      "trend": 73,
+      "repo": null
+    },
+    "@narumitw/pi-subagents": {
+      "weekly": 1462,
+      "trend": -2,
+      "repo": null
+    },
+    "@narumitw/pi-sync": {
+      "weekly": 3633,
+      "trend": 59,
+      "repo": null
+    },
     "@narumitw/pi-usage": {
-      "weekly": 3509,
-      "trend": -24,
+      "weekly": 5947,
+      "trend": 69,
       "repo": null
     },
     "@narumitw/pi-worktree": {
-      "weekly": 425,
-      "trend": -30,
+      "weekly": 1186,
+      "trend": 179,
       "repo": null
     },
     "@netzlabor/pi-durable-postgres": {
-      "weekly": 319,
-      "trend": -10,
+      "weekly": 237,
+      "trend": -26,
       "repo": null
     },
     "@nitra/cursor": {
-      "weekly": 1186,
-      "trend": 93,
+      "weekly": 446,
+      "trend": -62,
       "repo": "n/cursor"
     },
     "@ogulcancelik/pi-ghostty-theme-sync": {
-      "weekly": 17,
-      "trend": 70,
+      "weekly": 32,
+      "trend": 88,
       "repo": null
     },
     "@ollama/pi-web-search": {
-      "weekly": 2844,
-      "trend": -9,
+      "weekly": 2953,
+      "trend": 4,
       "repo": null
     },
     "@plannotator/pi-extension": {
-      "weekly": 20206,
-      "trend": -7,
+      "weekly": 20591,
+      "trend": 2,
       "repo": "backnotprop/plannotator"
     },
     "@quintinshaw/pi-dynamic-workflows": {
-      "weekly": 21565,
-      "trend": 9,
+      "weekly": 18184,
+      "trend": -16,
       "repo": null
     },
     "@ravan08/pi-langfuse": {
-      "weekly": 26,
-      "trend": 100,
+      "weekly": 63,
+      "trend": 142,
       "repo": null
     },
     "@samfp/pi-memory": {
-      "weekly": 218,
-      "trend": -17,
+      "weekly": 655,
+      "trend": 200,
       "repo": "samfoy/pi-memory"
     },
     "@sfgartland/better-pi-voice": {
-      "weekly": 70,
-      "trend": 43,
+      "weekly": 31,
+      "trend": -56,
       "repo": null
     },
     "@sherif-fanous/pi-catppuccin": {
-      "weekly": 122,
-      "trend": -23,
+      "weekly": 142,
+      "trend": 16,
       "repo": null
     },
     "@sherif-fanous/pi-theme-sync": {
-      "weekly": 25,
-      "trend": 400,
+      "weekly": 24,
+      "trend": -4,
       "repo": null
     },
     "@smoose/pi-themes": {
@@ -782,68 +800,68 @@
       "repo": null
     },
     "@spences10/pi-themes": {
-      "weekly": 447,
-      "trend": -59,
+      "weekly": 458,
+      "trend": 2,
       "repo": null
     },
     "@spinejit/pi-background-job": {
-      "weekly": 21,
-      "trend": 40,
+      "weekly": 39,
+      "trend": 86,
       "repo": null
     },
     "@spinejit/pi-btw-cached": {
-      "weekly": 17,
-      "trend": 55,
+      "weekly": 32,
+      "trend": 88,
       "repo": null
     },
     "@spinejit/pi-compact-tree": {
-      "weekly": 23,
-      "trend": -90,
+      "weekly": 40,
+      "trend": 74,
       "repo": null
     },
     "@spinejit/pi-spinejit": {
-      "weekly": 245,
-      "trend": -67,
+      "weekly": 288,
+      "trend": 18,
       "repo": null
     },
     "@spinejit/pi-timeout-policy": {
-      "weekly": 17,
-      "trend": 0,
+      "weekly": 24,
+      "trend": 41,
       "repo": null
     },
     "@taterdoge/pi-ayu": {
-      "weekly": 11,
-      "trend": 38,
+      "weekly": 22,
+      "trend": 100,
       "repo": "TaterDoge/pi-packages"
     },
     "@thruwire/foreman-pi": {
-      "weekly": 15,
-      "trend": 7,
+      "weekly": 19,
+      "trend": 27,
       "repo": null
     },
     "@tintinweb/pi-subagents": {
-      "weekly": 22814,
-      "trend": -4,
+      "weekly": 60185,
+      "trend": 164,
       "repo": null
     },
     "@tintinweb/pi-tasks": {
-      "weekly": 1509,
-      "trend": 20,
+      "weekly": 2044,
+      "trend": 35,
       "repo": null
     },
     "@victor-software-house/pi-curated-themes": {
-      "weekly": 217,
-      "trend": 12,
+      "weekly": 532,
+      "trend": 145,
       "repo": null
     },
     "@vigolium/piolium": {
-      "weekly": 475,
-      "trend": -16,
+      "weekly": 669,
+      "trend": 41,
       "repo": "vigolium/piolium"
     },
     "@y0usaf/pi-jev": {
-      "weekly": 30,
-      "trend": 36,
+      "weekly": 25,
+      "trend": -17,
       "repo": null
     },
     "agent-comms": {
@@ -852,18 +870,23 @@
       "repo": "ExaDev/agent-comms"
     },
     "agents": {
-      "weekly": 3364241,
-      "trend": -1,
+      "weekly": 3055195,
+      "trend": -9,
       "repo": null
     },
     "betterwright": {
-      "weekly": 12268,
-      "trend": 78,
+      "weekly": 10683,
+      "trend": -13,
       "repo": null
     },
     "cc-safety-net": {
-      "weekly": 48159,
-      "trend": 2,
+      "weekly": 43916,
+      "trend": -9,
+      "repo": null
+    },
+    "claude-bulkhead": {
+      "weekly": 333,
+      "trend": -36,
       "repo": null
     },
     "context-mode": {
@@ -872,18 +895,18 @@
       "repo": "mksglu/context-mode"
     },
     "gentle-engram": {
-      "weekly": 4935,
-      "trend": -45,
+      "weekly": 3163,
+      "trend": -36,
       "repo": "Gentleman-Programming/engram"
     },
     "gentle-pi": {
-      "weekly": 12049,
-      "trend": -10,
+      "weekly": 11739,
+      "trend": -3,
       "repo": "Gentleman-Programming/gentle-shell"
     },
     "mu-agent": {
-      "weekly": 423,
-      "trend": -51,
+      "weekly": 282,
+      "trend": -33,
       "repo": null
     },
     "my-pi-themes": {
@@ -892,358 +915,373 @@
       "repo": null
     },
     "oppi-server": {
-      "weekly": 44,
-      "trend": -85,
+      "weekly": 278,
+      "trend": 532,
       "repo": null
     },
     "pi-acp": {
-      "weekly": 368064,
-      "trend": -28,
+      "weekly": 121569,
+      "trend": -67,
       "repo": null
     },
     "pi-agent-browser-native": {
-      "weekly": 10686,
-      "trend": -13,
+      "weekly": 16445,
+      "trend": 54,
       "repo": null
     },
     "pi-agent-bus": {
-      "weekly": 17,
-      "trend": 113,
+      "weekly": 21,
+      "trend": 24,
       "repo": null
     },
     "pi-agent-flow": {
-      "weekly": 228,
-      "trend": 375,
+      "weekly": 58,
+      "trend": -75,
       "repo": "tuanhung303/pi-agent-flow"
     },
     "pi-agent-ide": {
-      "weekly": 805,
-      "trend": -10,
+      "weekly": 2350,
+      "trend": 192,
       "repo": null
     },
     "pi-agent-journal": {
-      "weekly": 59,
-      "trend": -84,
+      "weekly": 67,
+      "trend": 14,
       "repo": null
     },
     "pi-ask-user": {
-      "weekly": 3110,
-      "trend": -6,
+      "weekly": 3790,
+      "trend": 22,
       "repo": "edlsh/pi-ask-user"
     },
     "pi-attachments": {
-      "weekly": 16,
-      "trend": -30,
+      "weekly": 36,
+      "trend": 125,
       "repo": null
     },
     "pi-better-web-search": {
-      "weekly": 1211,
-      "trend": 56,
-      "repo": null
-    },
-    "pi-btw": {
-      "weekly": 5861,
-      "trend": -27,
-      "repo": null
-    },
-    "pi-cache-graph": {
-      "weekly": 138,
-      "trend": -57,
-      "repo": null
-    },
-    "pi-caveman": {
-      "weekly": 2029,
-      "trend": -30,
-      "repo": null
-    },
-    "pi-chrome": {
-      "weekly": 997,
-      "trend": -11,
-      "repo": "tianrendong/pi-chrome"
-    },
-    "pi-claude-marketplace": {
-      "weekly": 851,
-      "trend": -32,
-      "repo": null
-    },
-    "pi-code-render": {
-      "weekly": 59,
-      "trend": -6,
-      "repo": null
-    },
-    "pi-context-kit": {
-      "weekly": 960,
-      "trend": -11,
-      "repo": null
-    },
-    "pi-context-prune": {
-      "weekly": 662,
-      "trend": 97,
-      "repo": null
-    },
-    "pi-crew": {
-      "weekly": 2045,
-      "trend": -42,
-      "repo": "baphuongna/pi-crew"
-    },
-    "pi-cursor-theme": {
-      "weekly": 9,
-      "trend": -36,
-      "repo": null
-    },
-    "pi-digital-rust-theme": {
-      "weekly": 12,
-      "trend": 33,
-      "repo": null
-    },
-    "pi-durabletask-mcp": {
-      "weekly": 141,
-      "trend": 38,
-      "repo": null
-    },
-    "pi-fabric": {
-      "weekly": 4446,
-      "trend": -14,
-      "repo": null
-    },
-    "pi-ghostty-tab": {
-      "weekly": 35,
-      "trend": -41,
-      "repo": null
-    },
-    "pi-github-app-auth": {
-      "weekly": 466,
-      "trend": -37,
-      "repo": null
-    },
-    "pi-hermes-memory": {
-      "weekly": 5536,
-      "trend": -13,
-      "repo": null
-    },
-    "pi-hooks": {
-      "weekly": 19,
-      "trend": -32,
-      "repo": null
-    },
-    "pi-ide-context": {
-      "weekly": 83,
-      "trend": -76,
-      "repo": null
-    },
-    "pi-interactive-shell": {
-      "weekly": 3114,
-      "trend": 57,
-      "repo": null
-    },
-    "pi-intercom": {
-      "weekly": 9134,
-      "trend": -20,
-      "repo": null
-    },
-    "pi-jev": {
-      "weekly": 176,
-      "trend": -43,
-      "repo": null
-    },
-    "pi-jev-model-router": {
-      "weekly": 228,
-      "trend": 330,
-      "repo": null
-    },
-    "pi-kanagawa": {
-      "weekly": 23,
-      "trend": 10,
-      "repo": null
-    },
-    "pi-lean-ctx": {
-      "weekly": 869,
-      "trend": -51,
-      "repo": "yvgude/lean-ctx"
-    },
-    "pi-lens": {
-      "weekly": 26891,
-      "trend": -2,
-      "repo": null
-    },
-    "pi-lightpanda": {
-      "weekly": 37,
-      "trend": -83,
-      "repo": null
-    },
-    "pi-macos-theme-sync": {
-      "weekly": 10,
-      "trend": 100,
-      "repo": "adstastic/pi-macos-theme-sync"
-    },
-    "pi-markdown-preview": {
-      "weekly": 2355,
-      "trend": 27,
-      "repo": "omaclaren/pi-markdown-preview"
-    },
-    "pi-mcp-adapter": {
-      "weekly": 606623,
-      "trend": -22,
-      "repo": null
-    },
-    "pi-memory": {
-      "weekly": 21607,
-      "trend": 6,
-      "repo": null
-    },
-    "pi-memory-honcho": {
-      "weekly": 17,
-      "trend": 113,
-      "repo": null
-    },
-    "pi-peacock": {
-      "weekly": 9,
-      "trend": 125,
-      "repo": "metmirr/pi-peacock"
-    },
-    "pi-permission-system": {
-      "weekly": 2195,
-      "trend": 241,
-      "repo": "MasuRii/pi-permission-system"
-    },
-    "pi-powerline-footer": {
-      "weekly": 3524,
-      "trend": -18,
-      "repo": "nicobailon/pi-powerline-footer"
-    },
-    "pi-protokoll": {
-      "weekly": 308,
-      "trend": 21,
-      "repo": null
-    },
-    "pi-sandbox": {
-      "weekly": 2811,
-      "trend": -20,
-      "repo": null
-    },
-    "pi-simplify": {
-      "weekly": 27349,
-      "trend": 7,
-      "repo": "MattDevy/pi-extensions"
-    },
-    "pi-smart-fetch": {
-      "weekly": 526,
-      "trend": 0,
-      "repo": null
-    },
-    "pi-starline": {
-      "weekly": 257,
+      "weekly": 443,
       "trend": -63,
       "repo": null
     },
-    "pi-studio": {
-      "weekly": 945,
-      "trend": -1,
-      "repo": "omaclaren/pi-studio"
-    },
-    "pi-subagents": {
-      "weekly": 208670,
-      "trend": -5,
+    "pi-btw": {
+      "weekly": 6379,
+      "trend": 9,
       "repo": null
     },
-    "pi-system-theme": {
-      "weekly": 49,
-      "trend": 133,
-      "repo": "ferologics/pi-system-theme"
-    },
-    "pi-terminal-theme": {
-      "weekly": 148,
-      "trend": 29,
+    "pi-cache-graph": {
+      "weekly": 427,
+      "trend": 209,
       "repo": null
     },
-    "pi-theme-flexoki": {
-      "weekly": 8,
-      "trend": -33,
+    "pi-caveman": {
+      "weekly": 2771,
+      "trend": 37,
       "repo": null
     },
-    "pi-theme-flip": {
-      "weekly": 11,
-      "trend": 83,
+    "pi-chrome": {
+      "weekly": 1809,
+      "trend": 81,
+      "repo": "tianrendong/pi-chrome"
+    },
+    "pi-claude-marketplace": {
+      "weekly": 957,
+      "trend": 12,
       "repo": null
     },
-    "pi-theme-switcher": {
-      "weekly": 13,
-      "trend": -57,
+    "pi-code-render": {
+      "weekly": 54,
+      "trend": -8,
       "repo": null
     },
-    "pi-theme-synthwave-84": {
-      "weekly": 41,
-      "trend": 71,
+    "pi-compaction-recall": {
+      "weekly": 300,
+      "trend": 426,
       "repo": null
     },
-    "pi-themes-rose-pine": {
-      "weekly": 25,
+    "pi-context-kit": {
+      "weekly": 186,
+      "trend": -81,
+      "repo": null
+    },
+    "pi-context-prune": {
+      "weekly": 1263,
+      "trend": 91,
+      "repo": null
+    },
+    "pi-crew": {
+      "weekly": 2321,
+      "trend": 13,
+      "repo": "baphuongna/pi-crew"
+    },
+    "pi-cursor-theme": {
+      "weekly": 20,
+      "trend": 100,
+      "repo": null
+    },
+    "pi-digital-rust-theme": {
+      "weekly": 20,
       "trend": 67,
       "repo": null
     },
+    "pi-durabletask-mcp": {
+      "weekly": 112,
+      "trend": -21,
+      "repo": null
+    },
+    "pi-fabric": {
+      "weekly": 3765,
+      "trend": -15,
+      "repo": null
+    },
+    "pi-ghostty-tab": {
+      "weekly": 49,
+      "trend": 40,
+      "repo": null
+    },
+    "pi-github-app-auth": {
+      "weekly": 93,
+      "trend": -80,
+      "repo": null
+    },
+    "pi-gpui": {
+      "weekly": 247,
+      "trend": 142,
+      "repo": null
+    },
+    "pi-hermes-memory": {
+      "weekly": 10299,
+      "trend": 86,
+      "repo": null
+    },
+    "pi-hooks": {
+      "weekly": 34,
+      "trend": 36,
+      "repo": null
+    },
+    "pi-ide-context": {
+      "weekly": 300,
+      "trend": 261,
+      "repo": null
+    },
+    "pi-interactive-shell": {
+      "weekly": 3237,
+      "trend": 4,
+      "repo": null
+    },
+    "pi-intercom": {
+      "weekly": 13143,
+      "trend": 44,
+      "repo": null
+    },
+    "pi-jev": {
+      "weekly": 245,
+      "trend": 39,
+      "repo": null
+    },
+    "pi-jev-model-router": {
+      "weekly": 658,
+      "trend": 189,
+      "repo": null
+    },
+    "pi-kanagawa": {
+      "weekly": 26,
+      "trend": 13,
+      "repo": null
+    },
+    "pi-lean-ctx": {
+      "weekly": 1538,
+      "trend": 77,
+      "repo": "yvgude/lean-ctx"
+    },
+    "pi-lens": {
+      "weekly": 30991,
+      "trend": 15,
+      "repo": null
+    },
+    "pi-lightpanda": {
+      "weekly": 48,
+      "trend": 30,
+      "repo": null
+    },
+    "pi-macos-theme-sync": {
+      "weekly": 19,
+      "trend": 90,
+      "repo": "adstastic/pi-macos-theme-sync"
+    },
+    "pi-markdown-preview": {
+      "weekly": 3144,
+      "trend": 34,
+      "repo": "omaclaren/pi-markdown-preview"
+    },
+    "pi-mcp-adapter": {
+      "weekly": 334789,
+      "trend": -45,
+      "repo": null
+    },
+    "pi-memory": {
+      "weekly": 15550,
+      "trend": -28,
+      "repo": null
+    },
+    "pi-memory-honcho": {
+      "weekly": 23,
+      "trend": 35,
+      "repo": null
+    },
+    "pi-peacock": {
+      "weekly": 15,
+      "trend": 67,
+      "repo": "metmirr/pi-peacock"
+    },
+    "pi-permission-system": {
+      "weekly": 1032,
+      "trend": -53,
+      "repo": "MasuRii/pi-permission-system"
+    },
+    "pi-powerline-footer": {
+      "weekly": 2974,
+      "trend": -16,
+      "repo": "nicobailon/pi-powerline-footer"
+    },
+    "pi-protokoll": {
+      "weekly": 457,
+      "trend": 48,
+      "repo": null
+    },
+    "pi-sandbox": {
+      "weekly": 1918,
+      "trend": -32,
+      "repo": null
+    },
+    "pi-simplify": {
+      "weekly": 13982,
+      "trend": -49,
+      "repo": "MattDevy/pi-extensions"
+    },
+    "pi-slate": {
+      "weekly": 1375,
+      "trend": -2,
+      "repo": null
+    },
+    "pi-smart-fetch": {
+      "weekly": 548,
+      "trend": 4,
+      "repo": null
+    },
+    "pi-starline": {
+      "weekly": 541,
+      "trend": 111,
+      "repo": null
+    },
+    "pi-studio": {
+      "weekly": 453,
+      "trend": -52,
+      "repo": "omaclaren/pi-studio"
+    },
+    "pi-subagents": {
+      "weekly": 159557,
+      "trend": -24,
+      "repo": null
+    },
+    "pi-system-theme": {
+      "weekly": 39,
+      "trend": -20,
+      "repo": "ferologics/pi-system-theme"
+    },
+    "pi-terminal-theme": {
+      "weekly": 419,
+      "trend": 183,
+      "repo": null
+    },
+    "pi-theme-flexoki": {
+      "weekly": 22,
+      "trend": 175,
+      "repo": null
+    },
+    "pi-theme-flip": {
+      "weekly": 16,
+      "trend": 45,
+      "repo": null
+    },
+    "pi-theme-switcher": {
+      "weekly": 37,
+      "trend": 185,
+      "repo": null
+    },
+    "pi-theme-synthwave-84": {
+      "weekly": 42,
+      "trend": 2,
+      "repo": null
+    },
+    "pi-themes-rose-pine": {
+      "weekly": 40,
+      "trend": 60,
+      "repo": null
+    },
     "pi-tidy": {
-      "weekly": 2400,
-      "trend": -9,
+      "weekly": 1424,
+      "trend": -27,
       "repo": null
     },
     "pi-tokyo-night": {
-      "weekly": 118,
-      "trend": -4,
+      "weekly": 116,
+      "trend": -2,
       "repo": null
     },
     "pi-toolbox": {
-      "weekly": 20,
-      "trend": 43,
+      "weekly": 21,
+      "trend": 5,
       "repo": "indydevdan/pi-toolbox"
     },
     "pi-trim": {
-      "weekly": 616,
-      "trend": 252,
+      "weekly": 269,
+      "trend": -56,
       "repo": null
     },
     "pi-venice": {
       "weekly": 49,
-      "trend": -4,
+      "trend": 0,
       "repo": null
     },
     "pi-verdict": {
-      "weekly": 177,
-      "trend": -39,
+      "weekly": 205,
+      "trend": 16,
       "repo": null
     },
     "pi-vetter": {
-      "weekly": 87,
-      "trend": -87,
+      "weekly": 66,
+      "trend": -24,
       "repo": null
     },
     "pi-warden": {
-      "weekly": 2624,
-      "trend": 21,
+      "weekly": 1725,
+      "trend": -34,
       "repo": null
     },
     "pi-web-access": {
-      "weekly": 238061,
-      "trend": -15,
+      "weekly": 158208,
+      "trend": -34,
       "repo": null
     },
     "pi-webman": {
-      "weekly": 47,
-      "trend": -49,
+      "weekly": 66,
+      "trend": 40,
       "repo": null
     },
     "pi-workstation": {
-      "weekly": 22,
-      "trend": 29,
+      "weekly": 40,
+      "trend": 82,
       "repo": null
     },
     "tibo-rush": {
       "weekly": 37,
-      "trend": -29,
+      "trend": 0,
       "repo": null
     },
     "webfox": {
-      "weekly": 112,
-      "trend": -24,
+      "weekly": 323,
+      "trend": 188,
       "repo": null
     }
   }
