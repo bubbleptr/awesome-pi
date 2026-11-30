@@ -106,7 +106,7 @@ const structuredData = directoryGraph({
     <main class="page-shell" data-directory data-interactions data-locale={locale} data-surface="home" data-total={total}>
       <section class="intro" aria-labelledby="page-title">
         <div class="intro-copy">
-          <p class="eyebrow"><span class="status-dot"></span>{t.eyebrow}</p>
+          <p class="eyebrow">{t.eyebrow}</p>
           <h1 id="page-title">{t.heading}</h1>
           <p class="intro-description">{t.intro}</p>
         </div>
@@ -141,6 +141,20 @@ const structuredData = directoryGraph({
             <kbd class="search-shortcut" aria-hidden="true">/</kbd>
             <button id="clear-search" class="icon-button" aria-label={t.clear} hidden><Icon name="close" size={16} /></button>
           </div>
+          <div class="mobile-filter">
+            <label class="sr-only" for="mobile-category">{t.filter}</label>
+            <select id="mobile-category">
+              <option value="all">{t.all} ({total})</option>
+              {mobileGroups.map(group => group.categories.length > 1 ? (
+                <optgroup label={t.kinds[group.kind]}>
+                  <option value={group.kind}>{t.kinds[group.kind]} ({group.total})</option>
+                  {group.categories.map(category => <option value={category.id}>{categoryLabel(category.name, locale)} ({category.count})</option>)}
+                </optgroup>
+              ) : (
+                <option value={group.kind}>{t.kinds[group.kind]} ({group.total})</option>
+              ))}
+            </select>
+          </div>
           <div class="sort-control">
             <label class="sr-only" for="sort-select">{t.sortLabel}</label>
             <select id="sort-select" aria-label={t.sortLabel}>
@@ -151,21 +165,6 @@ const structuredData = directoryGraph({
               <option value="trend">{t.sort.trend}</option>
             </select>
           </div>
-        </div>
-
-        <div class="mobile-filter">
-          <label for="mobile-category">{t.filter}</label>
-          <select id="mobile-category">
-            <option value="all">{t.all} ({total})</option>
-            {mobileGroups.map(group => group.categories.length > 1 ? (
-              <optgroup label={t.kinds[group.kind]}>
-                <option value={group.kind}>{t.kinds[group.kind]} ({group.total})</option>
-                {group.categories.map(category => <option value={category.id}>{categoryLabel(category.name, locale)} ({category.count})</option>)}
-              </optgroup>
-            ) : (
-              <option value={group.kind}>{t.kinds[group.kind]} ({group.total})</option>
-            ))}
-          </select>
         </div>
 
         <div class="directory-layout" data-sidebar-state="visible">
@@ -184,7 +183,7 @@ const structuredData = directoryGraph({
                 ))}
               </div>
             ))}
-            <div class="sidebar-footer"><span class="status-dot"></span>{t.maintained}</div>
+            <div class="sidebar-footer">{t.maintained}</div>
           </aside>
 
           <div class="results">

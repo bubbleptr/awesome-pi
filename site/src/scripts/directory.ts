@@ -91,7 +91,10 @@ export function initializeDirectory(document: Document, window: Window): void {
     input.value = filters.q;
     clear.hidden = !filters.q;
     if (sortSelect) sortSelect.value = sort;
-    count.textContent = locale === 'zh' ? `${visible} / ${rows.length} 项资源` : `${visible} of ${rows.length} resources`;
+    const filtered = filters.category !== 'all' || filters.q.length > 0;
+    count.textContent = filtered
+      ? (locale === 'zh' ? `${visible} / ${rows.length} 项资源` : `${visible} of ${rows.length} resources`)
+      : (locale === 'zh' ? `${rows.length} 项资源` : `${rows.length} resources`);
     empty.hidden = visible !== 0;
 
     const activeKind = filters.category === 'all' ? 'all' : (categoryToKind.get(filters.category) ?? filters.category);
