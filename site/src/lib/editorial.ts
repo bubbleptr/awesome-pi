@@ -4,6 +4,8 @@ import jev from '../data/topics/jev.json';
 import piDurable from '../data/topics/pi-durable.json';
 import subagents from '../data/categories/subagents.json';
 import webAccess from '../data/categories/web-access-search.json';
+import uiEnhancement from '../data/categories/ui-enhancement.json';
+import themes from '../data/categories/themes.json';
 import webPackage from '../data/packages/pi-web-access.json';
 import subagentsPackage from '../data/packages/tintinweb-pi-subagents.json';
 import mcpPackage from '../data/packages/pi-mcp-adapter.json';
@@ -25,7 +27,12 @@ export type Editorial = {
 
 const content: Record<RouteKind, Record<string, Editorial>> = {
   topics: { jev: jev as Editorial, 'pi-durable': piDurable as Editorial },
-  categories: { subagents: subagents as Editorial, 'web-access-search': webAccess as Editorial },
+  categories: {
+    subagents: subagents as Editorial,
+    'web-access-search': webAccess as Editorial,
+    'ui-enhancement': uiEnhancement as Editorial,
+    themes: themes as Editorial,
+  },
   packages: { 'pi-web-access': webPackage as Editorial, 'tintinweb-pi-subagents': subagentsPackage as Editorial, 'pi-mcp-adapter': mcpPackage as Editorial },
 };
 

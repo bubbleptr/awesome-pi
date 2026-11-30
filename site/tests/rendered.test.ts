@@ -454,13 +454,15 @@ describe('conversation pages', () => {
           catWin.document.write(readFileSync(new URL(`${prefix}categories/${slug}/index.html`, dist), 'utf8'));
           expect(catWin.document.querySelector(`.editorial-resource-links a.resource-tag[href="${base}/categories/${slug}/"]`)).not.toBeNull();
           expect(catWin.document.querySelector(`.editorial-resource-links a.resource-tag[href*="?category=${slug}"]`)).toBeNull();
+          const relatedThemes = catWin.document.querySelector(`.related-guides a[href="${base}/categories/themes/"]`);
+          expect(relatedThemes?.textContent?.trim()).toBe(locale === 'zh' ? '主题 →' : 'Themes →');
         } finally { catWin.happyDOM.abort(); }
       }
     }
 
     const sitemapXml = readFileSync(new URL('sitemap-0.xml', dist), 'utf8');
     const urlBlocks = sitemapXml.match(/<url>[\s\S]*?<\/url>/g) ?? [];
-    expect(urlBlocks).toHaveLength(34);
+    expect(urlBlocks).toHaveLength(38);
     for (const block of urlBlocks) expect(block).toContain('<lastmod>');
     expect(sitemapXml).not.toContain('/404');
     expect(sitemapXml).not.toContain('llms.txt');
@@ -475,6 +477,8 @@ describe('conversation pages', () => {
 
     const llms = readFileSync(new URL('llms.txt', dist), 'utf8');
     expect(llms).toContain('https://piindex.dev/topics/pi-durable/');
+    expect(llms).toContain('https://piindex.dev/categories/ui-enhancement/');
+    expect(llms).toContain('https://piindex.dev/categories/themes/');
     expect(llms).toContain('https://piindex.dev/catalog.json');
     expect(llms).toContain('https://piindex.dev/talks/pi-durable/');
   });

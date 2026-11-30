@@ -91,7 +91,7 @@ export function buildPublicCatalog(options: { markdown?: Record<Locale, string>;
     kind: category.kind,
     count: category.count,
     piindexUrl: directoryLink('', category.id),
-    guideUrl: categoryGuide.get(category.id) ?? null,
+    guideUrl: categoryGuide.get(category.id) ?? categoryGuide.get(category.kind) ?? null,
   }));
   const kinds: PublicKind[] = kindOrder.map(kind => ({
     id: kind,

@@ -95,6 +95,10 @@ describe('public catalog document', () => {
     });
     expect(doc.guides.find(guide => guide.slug === 'jev')!.packages).toContain('pi-warden');
     expect(doc.packages.find(pkg => pkg.name === 'pi-warden')!.guides.some(guide => guide.piindexUrl === 'https://piindex.dev/topics/jev/')).toBe(true);
+    expect(doc.categories.find(category => category.id === 'ui-enhancement')?.guideUrl).toBe('https://piindex.dev/categories/ui-enhancement/');
+    expect(doc.categories.find(category => category.id === 'dark-themes')?.guideUrl).toBe('https://piindex.dev/categories/themes/');
+    expect(doc.packages.find(pkg => pkg.name === '@narumitw/pi-statusline')?.guides.some(guide => guide.piindexUrl === 'https://piindex.dev/categories/ui-enhancement/')).toBe(true);
+    expect(doc.packages.find(pkg => pkg.name === 'pi-tokyo-night')?.guides.some(guide => guide.piindexUrl === 'https://piindex.dev/categories/themes/')).toBe(true);
   });
 
   test('the committed MCP snapshot matches the catalog aside from the stats snapshot', () => {
