@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 148,
+      "count": 149,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -195,7 +195,7 @@
       "name": "Utilities",
       "nameZh": "实用工具",
       "kind": "packages",
-      "count": 18,
+      "count": 19,
       "piindexUrl": "https://piindex.dev/?category=utilities",
       "guideUrl": null
     },
@@ -4500,6 +4500,37 @@
       "weeklyTrendPercent": -6,
       "piindexUrl": "https://piindex.dev/?q=pi-ask-user",
       "directoryUrl": "https://piindex.dev/?q=pi-ask-user",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "gagansd-pi-ask-fe243dfb",
+      "name": "@gagansd/pi-ask",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Interactive ask_user terminal forms with single-select, multi-select, and free-text answers. Questions can wait in the background while the agent keeps working. By GaganSD. MIT."
+        ],
+        "zh": [
+          "交互式 ask_user 终端表单，支持单选、多选和自由输入；可在后台等待回答，不阻塞代理继续工作。作者：GaganSD。MIT。"
+        ]
+      },
+      "categories": [
+        "utilities"
+      ],
+      "searchText": " @gagansd/pi-ask Interactive ask_user terminal forms with single-select, multi-select, and free-text answers. Questions can wait in the background while the agent keeps working. By GaganSD. MIT. 交互式 ask_user 终端表单，支持单选、多选和自由输入；可在后台等待回答，不阻塞代理继续工作。作者：GaganSD。MIT。 Utilities packages pi install npm:@gagansd/pi-ask 实用工具",
+      "projectUrl": "https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-ask",
+      "repoUrl": "https://github.com/GaganSD/coding-agent-toolkit",
+      "npmPackage": "@gagansd/pi-ask",
+      "npmUrl": "https://www.npmjs.com/package/@gagansd/pi-ask",
+      "install": "pi install npm:@gagansd/pi-ask",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-ask",
+      "directoryUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-ask",
       "guideUrl": null,
       "guides": []
     },
