@@ -1,11 +1,11 @@
 {
   "slug": "subagents",
   "title": {
-    "en": "Pi Subagents: Sessions, Parallel Work & Worktrees",
+    "en": "Best Pi Subagent Extensions Compared (2026)",
     "zh": "Pi 子代理选型：会话、并行任务与 Worktree"
   },
   "description": {
-    "en": "Compare Pi subagent execution, optional Git worktrees, context isolation, concurrency and token costs with source-verified examples.",
+    "en": "Compare Pi Coding Agent subagent plugins: pi-subagents vs @tintinweb/pi-subagents, Git worktrees, parallelism, context isolation & cost.",
     "zh": "对比 Pi 子代理执行机制、可选 Git worktree、上下文隔离、并发限制与 Token 开销，附源码核验与示例。"
   },
   "intro": {

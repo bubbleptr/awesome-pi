@@ -1,0 +1,12 @@
+---
+import { iconPaths } from '../lib/icons';
+---
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    {Object.entries(iconPaths).map(([name, path]) => (
+      <symbol id={`icon-${name}`} viewBox="0 0 24 24">
+        <path d={path} />
+      </symbol>
+    ))}
+  </defs>
+</svg>

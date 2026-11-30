@@ -1,0 +1,55 @@
+---
+import Analytics from '../components/Analytics.astro';
+import HeadFonts from '../components/HeadFonts.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import ThemeInit from '../components/ThemeInit.astro';
+import { repository, text } from '../lib/i18n';
+import '../styles/global.css';
+import '../styles/editorial.css';
+
+const t = text.en;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ThemeInit />
+    <HeadFonts />
+    <title>Page not found (404) | Pi Index</title>
+    <meta name="description" content="The requested page on Pi Index could not be found. Browse the directory, guides, or talks." />
+    <meta name="robots" content="noindex, follow" />
+    <meta property="og:site_name" content="Pi Index" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/logo-512.png" />
+    <Analytics />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">{t.skip}</a>
+    <SiteHeader locale="en" active="directory" languageHref="/zh/" />
+    <main id="content" class="page-shell editorial">
+      <header class="editorial-intro">
+        <p class="eyebrow">404</p>
+        <h1>Page not found</h1>
+        <p class="editorial-deck">The page you are looking for has moved or does not exist. / 页面不存在或已移动。</p>
+      </header>
+      <article class="editorial-body">
+        <section>
+          <h2>Where to next</h2>
+          <ul>
+            <li><a href="/">Browse Pi Index Directory (English) →</a></li>
+            <li><a href="/zh/">浏览 Pi Index 中文资源目录 →</a></li>
+            <li><a href="/guides/">Extension guides &amp; deep dives →</a></li>
+            <li><a href="/talks/">Conversations with the people behind Pi →</a></li>
+          </ul>
+        </section>
+      </article>
+      <SiteFooter locale="en">
+        <a class="footer-brand" href="/"><span>pi</span>index</a>
+        <p>{t.notice}</p>
+        <a slot="links" href={`${repository}/issues/new`} target="_blank" rel="noopener noreferrer">{t.report} ↗</a>
+      </SiteFooter>
+    </main>
+  </body>
+</html>

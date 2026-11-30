@@ -1,11 +1,11 @@
 {
   "slug": "tintinweb-pi-subagents",
   "title": {
-    "en": "@tintinweb/pi-subagents: Background Subagents",
+    "en": "@tintinweb/pi-subagents: Setup, Limits & Review",
     "zh": "@tintinweb/pi-subagents：后台代理与 Worktree 隔离"
   },
   "description": {
-    "en": "Understand Tintin’s SDK child sessions, optional Git worktrees, live widgets, parallel limits and safe handoff of code changes.",
+    "en": "Source-reviewed @tintinweb/pi-subagents guide: install command, SDK child sessions, Git worktrees, concurrency limits, and how it compares to pi-subagents.",
     "zh": "了解 Tintin 的 SDK 子会话、可选 Git worktree、实时组件、并行限制与代码修改交接。"
   },
   "intro": {

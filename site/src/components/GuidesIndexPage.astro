@@ -1,5 +1,6 @@
 ---
 import Analytics from './Analytics.astro';
+import HeadFonts from './HeadFonts.astro';
 import Icon from './Icon.astro';
 import JsonLd from './JsonLd.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -118,11 +119,14 @@ const schema = guidesIndexGraph({
     <title>{title}</title>
     <meta name="description" content={description} />
     <ThemeInit />
+    <HeadFonts />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/logo-512.png" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={english} />
     <link rel="alternate" hreflang="zh-CN" href={chinese} />
     <link rel="alternate" hreflang="x-default" href={english} />
+    <meta property="og:site_name" content="Pi Index" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
