@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import type { Locale } from '../lib/catalog';
+import { repository, text } from '../lib/i18n';
+
+type Props = {
+  locale: Locale;
+  active: 'directory' | 'guides' | 'talks' | 'info';
+  languageHref: string;
+};
+
+const { locale, active, languageHref } = Astro.props;
+const t = text[locale];
+const base = locale === 'zh' ? '/zh/' : '/';
+const guidesHref = active === 'directory' ? '#guides-heading' : `${base}#guides-heading`;
+---
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href={base} aria-label="Pi Index"><span class="brand-mark" aria-hidden="true">π</span><span><span class="brand-muted">pi</span>index</span></a>
+    <nav class="header-nav" aria-label={t.mainNav}>
+      <a href={base} aria-current={active === 'directory' ? 'page' : undefined}>{t.navDirectory}</a>
+      <a href={guidesHref} aria-current={active === 'guides' ? 'page' : undefined}>{t.navGuides}</a>
+      <a href={`${base}talks/`} aria-current={active === 'talks' ? 'page' : undefined}>{t.navTalks}</a>
+    </nav>
+    <div class="header-actions">
+      <a class="language-link" data-language href={languageHref} lang={locale === 'en' ? 'zh-CN' : 'en'}><Icon name="globe" size={15} /><span>{locale === 'en' ? '中文' : 'English'}</span></a>
+      <a class="github-link" href={repository} aria-label="GitHub" target="_blank" rel="noopener noreferrer"><Icon name="github" size={16} /></a>
+      <a class="contribute-link" href={`${repository}/issues/new`} target="_blank" rel="noopener noreferrer"><Icon name="plus" size={15} /><span>{t.contribute}</span></a>
+    </div>
+  </div>
+</header>
