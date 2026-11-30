@@ -177,6 +177,7 @@ Development tools and code intelligence packages.
 - [@code-yeongyu/pi-lsp-client](https://github.com/code-yeongyu/pi-lsp-client) - LSP integration: rename, go-to-definition, find references, diagnostics. `pi install git:github.com/code-yeongyu/pi-lsp-client`
 - [@code-yeongyu/pi-ast-grep](https://github.com/code-yeongyu/pi-ast-grep) - AST-aware code search/replace supporting 25 languages. `pi install git:github.com/code-yeongyu/pi-ast-grep`
 - 🔥 [pi-interactive-shell](https://github.com/nicobailon/pi-interactive-shell) - Run interactive CLIs (vim / psql / ssh / rebase) in a TUI overlay the user can take over. `pi install npm:pi-interactive-shell`
+- [pi-tiaforge](https://github.com/tia-forge/tiaforge-plugins) - Siemens TIA Portal toolkit: TIA documentation search, ladder generation and rendering, and cloud PLC simulation; reads and writes V17-V21 project blocks over Openness when the local TiaLink gateway is installed. `pi install npm:pi-tiaforge`
 
 > Code review: `pi-simplify` in [Code Review](#code-review). Browser tools: [Browser Automation](#browser-automation).
 
