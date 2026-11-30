@@ -167,7 +167,7 @@ describe('directory interactions', () => {
           <a data-category="durable" data-kind-tab="durable" href="?category=durable">Durable</a>
         </nav>
         <input id="search" type="search"><button id="clear-search">Clear</button>
-        <select id="sort-select"><option value="default">Featured</option><option value="stars">Stars</option><option value="downloads">Downloads</option><option value="trend">Trend</option></select>
+        <select id="sort-select"><option value="default">Featured</option><option value="newest">Newest</option><option value="stars">Stars</option><option value="downloads">Downloads</option><option value="trend">Trend</option></select>
         <select id="mobile-category"><option value="all">All</option><option value="packages">Packages</option><option value="web-access-search">Web</option><option value="durable">Durable</option></select>
         <div class="directory-layout" data-sidebar-state="visible">
           <aside data-sidebar>
@@ -178,9 +178,9 @@ describe('directory interactions', () => {
             <h2 id="results-heading">All resources</h2><span id="result-count"></span>
             <p id="empty-state" hidden><button data-reset>Reset</button></p>
             <div class="resource-list">
-              <article id="r1" data-resource data-kind="packages" data-categories="web-access-search" data-search="alpha" data-stars="10" data-downloads="300" data-trend="5"></article>
-              <article id="r2" data-resource data-kind="durable" data-categories="built-on-pi-durable" data-search="beta" data-stars="250" data-downloads="100"></article>
-              <article id="r3" data-resource data-kind="packages" data-categories="web-access-search" data-search="gamma" data-downloads="900" data-trend="80"></article>
+              <article id="r1" data-resource data-kind="packages" data-categories="web-access-search" data-search="alpha" data-stars="10" data-downloads="300" data-trend="5" data-added="2026-09-05"></article>
+              <article id="r2" data-resource data-kind="durable" data-categories="built-on-pi-durable" data-search="beta" data-stars="250" data-downloads="100" data-added="2026-11-29"></article>
+              <article id="r3" data-resource data-kind="packages" data-categories="web-access-search" data-search="gamma" data-downloads="900" data-trend="80" data-added="2026-10-12"></article>
             </div>
           </div>
         </div>
@@ -202,6 +202,11 @@ describe('directory interactions', () => {
     win.dispatchEvent(new win.PopStateEvent('popstate'));
     expect(listIds()).toEqual(['r3', 'r1', 'r2']);
     expect(sortSelect.value).toBe('trend');
+
+    sortSelect.value = 'newest';
+    sortSelect.dispatchEvent(new win.Event('change'));
+    expect(listIds()).toEqual(['r2', 'r3', 'r1']);
+    expect(win.location.search).toBe('?sort=newest');
   });
 
   test('highlights parent kind tab, scopes contextual sidebar, and maps legacy leaf category aliases', () => {

@@ -40,6 +40,7 @@ export function initializeDirectory(document: Document, window: Window): void {
     stars: parseMetric(element.dataset.stars),
     downloads: parseMetric(element.dataset.downloads),
     trend: parseMetric(element.dataset.trend),
+    added: element.dataset.added || null,
   }));
 
   const categoryToKind = new Map<string, string>();

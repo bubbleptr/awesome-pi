@@ -10,6 +10,13 @@ import chineseReadme from '../../../README.md?raw';
 import { categoryLabel, kindOrder, repository, text } from '../lib/i18n';
 import { directoryGraph } from '../lib/structured-data';
 import { emptySnapshot, formatCount, parseSnapshot, statsFor } from '../lib/stats';
+import {
+  addedDateFor,
+  emptyAddedSnapshot,
+  isRecentlyAdded,
+  latestAddedDate,
+  parseAddedSnapshot,
+} from '../lib/added';
 import { createPublishedCatalog, packagePath } from '../lib/published-routes';
 import Icon from './Icon.astro';
 import '../styles/global.css';
@@ -18,6 +25,9 @@ const { locale = 'en' } = Astro.props as { locale: Locale };
 const catalog = createPublishedCatalog({ en: englishReadme, zh: chineseReadme });
 const statsRaw = Object.values(import.meta.glob('../data/stats.json', { query: '?raw', import: 'default', eager: true }))[0] as string | undefined;
 const stats = statsRaw ? parseSnapshot(statsRaw) : emptySnapshot();
+const addedRaw = Object.values(import.meta.glob('../data/added-dates.json', { query: '?raw', import: 'default', eager: true }))[0] as string | undefined;
+const addedSnapshot = addedRaw ? parseAddedSnapshot(addedRaw) : emptyAddedSnapshot();
+const addedReferenceDate = latestAddedDate(addedSnapshot);
 const t = text[locale];
 const base = locale === 'zh' ? '/zh/' : '/';
 const canonicalUrl = new URL(base, Astro.site);
@@ -130,6 +140,7 @@ const structuredData = directoryGraph({
             <label class="sr-only" for="sort-select">{t.sortLabel}</label>
             <select id="sort-select" aria-label={t.sortLabel}>
               <option value="default">{t.sort.default}</option>
+              <option value="newest">{t.sort.newest}</option>
               <option value="stars">{t.sort.stars}</option>
               <option value="downloads">{t.sort.downloads}</option>
               <option value="trend">{t.sort.trend}</option>
@@ -184,9 +195,11 @@ const structuredData = directoryGraph({
                 const long = description.length > (locale === 'zh' ? 110 : 220);
                 const search = `${resource.searchText} ${resource.categories.map(id => categoryLabel(categoryMap.get(id)!.name, 'zh')).join(' ')}`;
                 const metrics = statsFor(resource, stats);
+                const addedDate = addedDateFor(resource, addedSnapshot);
+                const isNew = isRecentlyAdded(addedDate, addedReferenceDate, 14);
                 const detailPath = packagePath(resource, locale);
                 const destination = repoDestination(resource.url);
-                return <article class="resource" id={resource.id} data-resource data-kind={resource.kind} data-categories={resource.categories.join(' ')} data-search={search} data-stars={metrics.stars ?? undefined} data-downloads={metrics.weekly ?? undefined} data-trend={metrics.trend ?? undefined}>
+                return <article class="resource" id={resource.id} data-resource data-kind={resource.kind} data-categories={resource.categories.join(' ')} data-search={search} data-stars={metrics.stars ?? undefined} data-downloads={metrics.weekly ?? undefined} data-trend={metrics.trend ?? undefined} data-added={addedDate ?? undefined}>
                   <div class="resource-heading">
                     <h3>{detailPath ? <a class="package-link" href={detailPath}>{resource.name}</a> : <a href={resource.url} target="_blank" rel="noopener noreferrer" data-repo-link={destination ? true : undefined} data-package={destination ? resource.name : undefined} data-destination={destination}>{resource.name}<Icon name="arrow" size={14} /></a>}</h3>
                     {(metrics.stars !== null || metrics.weekly !== null) && <span class="resource-stats">{metrics.stars !== null && <span class="stat" title={t.statsStars}><Icon name="star" size={14} />{formatCount(metrics.stars, locale)}</span>}{metrics.weekly !== null && <span class="stat" title={t.statsDownloads}><Icon name="download" size={14} />{formatCount(metrics.weekly, locale)}{t.perWeek}{metrics.trend !== null && <span class:list={['trend', metrics.trend >= 0 ? 'up' : 'down']}>{metrics.trend >= 0 ? '▲' : '▼'}{Math.abs(metrics.trend)}%</span>}</span>}</span>}
@@ -196,6 +209,7 @@ const structuredData = directoryGraph({
                   </div>
                   <div class="resource-meta">
                     <div class="resource-categories">
+                      {isNew && <span class="resource-new" title={t.addedOn.replace('{date}', addedDate!)}>{t.newBadge}</span>}
                       <a href={categoryUrl(resource.kind)} class="resource-kind" data-category={resource.kind} data-label={t.kinds[resource.kind]}>{t.kinds[resource.kind]}</a>
                       {resource.categories.filter(id => categoryLabel(categoryMap.get(id)!.name, locale) !== t.kinds[resource.kind]).map(id => <a href={categoryUrl(id)} class="resource-tag" data-category={id} data-label={categoryLabel(categoryMap.get(id)!.name, locale)}>{categoryLabel(categoryMap.get(id)!.name, locale)}</a>)}
                     </div>
