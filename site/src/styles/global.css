@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 @import './tokens.css';
 
 :root {
@@ -21,6 +20,7 @@ button, summary { cursor: pointer; }
 button { color: inherit; }
 button:disabled { cursor: wait; }
 svg { flex-shrink: 0; }
+.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 ::selection { background: var(--selection-bg); }
@@ -218,14 +218,14 @@ h1 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.35rem); line-height: 1.15; lett
 
 .resource-description { margin-top: 8px; color: var(--ink-secondary); font-size: .875rem; line-height: 1.6; overflow-wrap: anywhere; }
 .resource-description p { margin: 0; }
+.description-collapsible .description-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.description-collapsible:has(.description-details[open]) .description-text { display: block; -webkit-line-clamp: unset; overflow: visible; }
 .description-details summary { list-style: none; }
 .description-details summary::-webkit-details-marker { display: none; }
-.description-preview { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .details-toggle { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--ink-muted); font-size: .75rem; font-weight: 500; }
 .when-open { display: none; }
-.description-details[open] .description-preview, .description-details[open] .when-closed { display: none; }
+.description-details[open] .when-closed { display: none; }
 .description-details[open] .when-open { display: inline; }
-.description-details[open] .details-toggle { margin: 0 0 5px; }
 .description-details[open] .details-toggle svg { transform: rotate(90deg); }
 
 .resource-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 12px; }

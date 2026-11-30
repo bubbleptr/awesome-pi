@@ -1,5 +1,6 @@
 ---
 import Analytics from './Analytics.astro';
+import HeadFonts from './HeadFonts.astro';
 import JsonLd from './JsonLd.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
@@ -45,13 +46,16 @@ const schema = infoGraph({ page, locale, url: canonical, homeUrl, name: copy.nam
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <ThemeInit />
+    <HeadFonts />
     <title>{title}</title>
     <meta name="description" content={copy.description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/logo-512.png" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={english} />
     <link rel="alternate" hreflang="zh-CN" href={chinese} />
     <link rel="alternate" hreflang="x-default" href={english} />
+    <meta property="og:site_name" content="Pi Index" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={copy.description} />
     <meta property="og:url" content={canonical} />

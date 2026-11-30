@@ -1,6 +1,7 @@
 ---
 import Analytics from './Analytics.astro';
 import DirectoryGuides from './DirectoryGuides.astro';
+import HeadFonts from './HeadFonts.astro';
 import JsonLd from './JsonLd.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
@@ -71,6 +72,8 @@ const structuredData = directoryGraph({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={t.description} />
     <ThemeInit />
+    <HeadFonts />
+    <meta property="og:site_name" content="Pi Index" />
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.description} />
     <meta property="og:type" content="website" />
@@ -87,6 +90,7 @@ const structuredData = directoryGraph({
     <meta name="twitter:image" content={socialImageUrl.href} />
     <meta name="twitter:image:alt" content={t.title} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/logo-512.png" />
     <link rel="canonical" href={canonicalUrl.href} />
     <link rel="alternate" hreflang="en" href={new URL('/', Astro.site).href} />
     <link rel="alternate" hreflang="zh-CN" href={new URL('/zh/', Astro.site).href} />
@@ -194,7 +198,8 @@ const structuredData = directoryGraph({
                 const descriptions = resource.descriptions[locale];
                 const description = descriptions.join(' ');
                 const long = description.length > (locale === 'zh' ? 110 : 220);
-                const search = `${resource.searchText} ${resource.categories.map(id => categoryLabel(categoryMap.get(id)!.name, 'zh')).join(' ')}`;
+                const otherLocale: Locale = locale === 'zh' ? 'en' : 'zh';
+                const search = `${resource.descriptions[otherLocale].join(' ')} ${resource.categories.map(id => categoryLabel(categoryMap.get(id)!.name, otherLocale)).join(' ')} ${resource.kind}`;
                 const metrics = statsFor(resource, stats);
                 const addedDate = addedDateFor(resource, addedSnapshot);
                 const isNew = isRecentlyAdded(addedDate, addedReferenceDate, 14);
@@ -206,13 +211,13 @@ const structuredData = directoryGraph({
                     {(metrics.stars !== null || metrics.weekly !== null) && <span class="resource-stats">{metrics.stars !== null && <span class="stat" title={t.statsStars}><Icon name="star" size={14} />{formatCount(metrics.stars, locale)}</span>}{metrics.weekly !== null && <span class="stat" title={t.statsDownloads}><Icon name="download" size={14} />{formatCount(metrics.weekly, locale)}{t.perWeek}{metrics.trend !== null && <span class:list={['trend', metrics.trend >= 0 ? 'up' : 'down']}>{metrics.trend >= 0 ? '▲' : '▼'}{Math.abs(metrics.trend)}%</span>}</span>}</span>}
                   </div>
                   <div class="resource-description">
-                    {long ? <details class="description-details"><summary><span class="description-preview">{description}</span><span class="details-toggle"><span class="when-closed">{t.more}</span><span class="when-open">{t.less}</span><Icon name="chevron" size={12} /></span></summary><p class="description-full">{description}</p></details> : <p>{description}</p>}
+                    {long ? <div class="description-collapsible"><p class="description-text">{description}</p><details class="description-details"><summary class="details-toggle"><span class="when-closed">{t.more}</span><span class="when-open">{t.less}</span><Icon name="chevron" size={12} /></summary></details></div> : <p>{description}</p>}
                   </div>
                   <div class="resource-meta">
                     <div class="resource-categories">
                       {isNew && <span class="resource-new" title={t.addedOn.replace('{date}', addedDate!)}>{t.newBadge}</span>}
-                      <a href={categoryUrl(resource.kind)} class="resource-kind" data-category={resource.kind} data-label={t.kinds[resource.kind]}>{t.kinds[resource.kind]}</a>
-                      {resource.categories.filter(id => categoryLabel(categoryMap.get(id)!.name, locale) !== t.kinds[resource.kind]).map(id => <a href={categoryUrl(id)} class="resource-tag" data-category={id} data-label={categoryLabel(categoryMap.get(id)!.name, locale)}>{categoryLabel(categoryMap.get(id)!.name, locale)}</a>)}
+                      <a href={categoryUrl(resource.kind)} class="resource-kind" data-category={resource.kind}>{t.kinds[resource.kind]}</a>
+                      {resource.categories.filter(id => categoryLabel(categoryMap.get(id)!.name, locale) !== t.kinds[resource.kind]).map(id => <a href={categoryUrl(id)} class="resource-tag" data-category={id}>{categoryLabel(categoryMap.get(id)!.name, locale)}</a>)}
                     </div>
                     {detailPath && <div class="resource-guide-links"><a class="package-link" href={detailPath}>{t.guideBadge}<span aria-hidden="true">→</span></a><a href={resource.url} target="_blank" rel="noopener noreferrer" data-repo-link={destination ? true : undefined} data-package={destination ? resource.name : undefined} data-destination={destination}>{t.project}<Icon name="arrow" size={12} /></a></div>}
                   </div>

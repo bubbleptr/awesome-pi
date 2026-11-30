@@ -36,7 +36,7 @@ export function initializeDirectory(document: Document, window: Window): void {
     index,
     kind: element.dataset.kind!,
     categories: (element.dataset.categories ?? '').split(' ').filter(Boolean),
-    searchText: element.dataset.search!,
+    searchText: `${element.dataset.search ?? ''} ${element.textContent ?? ''}`,
     stars: parseMetric(element.dataset.stars),
     downloads: parseMetric(element.dataset.downloads),
     trend: parseMetric(element.dataset.trend),
