@@ -124,6 +124,8 @@ describe('structured data graph', () => {
     const expectations = [
       ['categories', 'subagents', '2026-09-21'],
       ['categories', 'web-access-search', '2026-09-21'],
+      ['categories', 'ui-enhancement', '2026-11-30'],
+      ['categories', 'themes', '2026-11-30'],
       ['topics', 'jev', '2026-09-22'],
       ['topics', 'pi-durable', '2026-10-07'],
     ] as const;
@@ -229,7 +231,7 @@ describe('structured data graph', () => {
     for (const term of forbidden) expect(JSON.stringify(graph)).not.toContain(term);
     const page = byType(graph, 'CollectionPage');
     expect(page.url).toBe('https://piindex.dev/guides/');
-    expect(page.dateModified).toBe('2026-10-07');
+    expect(page.dateModified).toBe('2026-11-30');
     const list = byType(graph, 'ItemList');
     expect(list.numberOfItems).toBe(items.length);
     const crumbs = byType(graph, 'BreadcrumbList').itemListElement as { position: number; name: string }[];

@@ -1,0 +1,300 @@
+{
+  "slug": "ui-enhancement",
+  "title": {
+    "en": "Best Pi UI Extensions Compared (2026)",
+    "zh": "Pi 界面增强选型：状态栏、/btw 旁路与工具折叠"
+  },
+  "description": {
+    "en": "Compare Pi Coding Agent UI extensions side by side: @narumitw/pi-statusline, pi-btw, pi-tidy & pi-caveman — hooks, data scope & tradeoffs.",
+    "zh": "对比 Pi 界面增强扩展：状态栏、/btw 旁路会话、工具调用折叠与精简输出模式，附源码核验与边界。"
+  },
+  "intro": {
+    "en": [
+      "Pi’s UI enhancement packages target four separate surfaces: the bottom footer bar, side-question overlays, transcript tool-call presentation, and response-style prompt hooks. Because they solve different problems, you can combine one from each surface instead of picking only one package.",
+      "Do not stack two extensions on the same surface. Pi provides a single setFooter slot and shared slash-command namespaces, so installing two statuslines or two /btw implementations will overwrite or collide with each other."
+    ],
+    "zh": [
+      "Pi 的界面增强扩展主要作用于四个相互独立的界面层面：底部状态栏、/btw 旁路弹窗、对话流中的工具调用折叠，以及精简回复风格提示词。它们解决不同问题，因此可以按层面各选一个搭配使用。",
+      "不要在同一层面上叠加两个扩展。Pi 只有一个 setFooter 插槽且共用斜杠命令命名空间，同时安装两个状态栏或两个 /btw 扩展会发生覆盖或冲突。"
+    ]
+  },
+  "sections": [
+    {
+      "id": "surfaces",
+      "title": {
+        "en": "Choose by TUI surface and avoid collisions",
+        "zh": "按界面层面选型，避免冲突"
+      },
+      "paragraphs": {
+        "en": [
+          "Pick @narumitw/pi-statusline when you want a Powerline footer with Git, context, and usage segments without replacing the rest of the TUI. Avoid pairing it with full-footer extensions such as pi-powerline-footer or pi-starline.",
+          "Pick pi-tidy to fold noisy tool groups visually without touching prompts or tokens, pi-btw for parallel side threads while the main agent runs, and pi-caveman only if you intentionally want terse replies on every session."
+        ],
+        "zh": [
+          "如果只想增强底部状态栏（展示 Git、上下文与用量）而不接管其余界面，优先选 @narumitw/pi-statusline；不要与 pi-powerline-footer、pi-starline 等同占 setFooter 的扩展混装。",
+          "需要把冗长的工具调用折叠为单行但不改动提示词或 Token 消耗时选 pi-tidy；需要在主代理运行时并行追问选 pi-btw；只有在确定希望会话默认精简输出时再启用 pi-caveman。"
+        ]
+      }
+    },
+    {
+      "id": "side-questions",
+      "title": {
+        "en": "/btw is a real sub-session, not a read-only chat",
+        "zh": "/btw 是真实子会话，不只是只读聊天"
+      },
+      "paragraphs": {
+        "en": [
+          "In pi-btw, plain /btw (or its alias /side) opens a real Pi sub-session via createAgentSession with read, bash, edit, and write tool access in your workspace. It keeps exchanges out of the main thread unless you pass --save or run /btw:inject or /btw:summarize.",
+          "When you only want to inspect files without running shell commands or edits, use /btw:ask (restricted to read, grep, find, and ls) or /btw:tangent for a contextless thread. If you want read-only questions that reuse the main prompt-cache prefix without tool execution, compare @spinejit/pi-btw-cached."
+        ],
+        "zh": [
+          "在 pi-btw 中，直接执行 /btw（或别名 /side）会通过 createAgentSession 启动完整子会话，默认拥有当前工作区的 read、bash、edit、write 工具权限。对话默认不写入主会话历史，除非加上 --save 或执行 /btw:inject、/btw:summarize。",
+          "如果只想只读查代码、不想触发写操作或 Shell 命令，应改用 /btw:ask（仅开放 read、grep、find、ls）或无上下文的 /btw:tangent。若更看重复用主会话提示词缓存前缀且完全不跑工具，可对照查看 @spinejit/pi-btw-cached。"
+        ]
+      }
+    },
+    {
+      "id": "folding-and-terse",
+      "title": {
+        "en": "Transcript density vs prompt compression",
+        "zh": "视觉折叠与提示词压缩的边界"
+      },
+      "paragraphs": {
+        "en": [
+          "pi-tidy changes how the terminal draws tool boxes, user messages, and repeated errors locally. Because it patches Pi’s TUI components at runtime, it adds zero LLM calls or context overhead, and keeps edit diffs and running jobs visible.",
+          "pi-caveman works at the model layer instead: it hooks before_agent_start to append terse-output rules to the system prompt and defaults to defaultLevel: \"full\" on new sessions until changed in /caveman config. Upstream estimates ~75% output-token savings; Pi Index has not benchmarked token savings, and switching levels mid-session changes the system prompt prefix."
+        ],
+        "zh": [
+          "pi-tidy 只在本地终端渲染层重写工具框、消息框和重复报错合并，不发起额外模型请求，也不改变上下文体积，且会保留编辑 diff 与运行中的后台任务可见。",
+          "pi-caveman 则工作在模型提示词层：通过 before_agent_start 向 systemPrompt 注入精简规则，且新会话默认自动开启 full 模式（需在 /caveman config 修改默认档位）。上游估算可减少约 75% 输出 Token，但 Pi Index 未做实测基准；会话中途切换档位会修改系统提示词并影响缓存前缀。"
+        ]
+      }
+    },
+    {
+      "id": "verify",
+      "title": {
+        "en": "Verify one extension at a time",
+        "zh": "逐个验证界面与行为"
+      },
+      "paragraphs": {
+        "en": [
+          "After installing a package, restart Pi or run /reload, then verify its command and config state before layering another UI extension on top. For pi-btw, start with /btw:ask to verify the overlay and focus shortcuts without granting write tools.",
+          "These checks confirm local command registration and config persistence; none of them measure model token savings or third-party billing."
+        ],
+        "zh": [
+          "安装后先重启 Pi 或执行 /reload，逐个确认命令与配置面板生效，再决定是否叠加下一层的界面扩展。使用 pi-btw 时建议先用 /btw:ask 验证浮窗与焦点切换快捷键，避免一上来就授予写权限。",
+          "以下指令用于核对本地命令注册与配置持久化，不代表对模型节省比例或账单费用的实测。"
+        ]
+      },
+      "code": "/statusline\n/btw:ask What files define the build scripts in this repo?\n/tidy\n/caveman config"
+    }
+  ],
+  "resources": [
+    {
+      "name": "@narumitw/pi-statusline",
+      "summary": {
+        "en": "Powerline footer with Git, context, token/cost usage, and adaptive narrowing.",
+        "zh": "Powerline 风格底部状态栏，展示 Git、上下文与 Token/费用，窄屏自动降级。"
+      },
+      "mechanism": {
+        "en": "Replaces Pi’s footer via ctx.ui.setFooter with responsive segments (Minimal, Balanced default, Detailed, Custom), 7 palettes, ANSI-256 fallback, and /statusline live preview. Reads session usage from ctx.sessionManager and local Git state via pi.exec(\"git\", ..., 3s timeout); saves settings to <agent-dir>/pi-statusline.json.",
+        "zh": "通过 ctx.ui.setFooter 替换底部状态栏，内置 Minimal、Balanced（默认）、Detailed 与 Custom 预设、7 套配色及 ANSI-256 降级，提供 /statusline 实时预览。从 ctx.sessionManager 汇总用量并通过 pi.exec(\"git\", ...)（3 秒超时）读取本地仓库状态，配置存放在 <agent-dir>/pi-statusline.json。"
+      },
+      "prerequisites": {
+        "en": "Pi TUI (ctx.mode === \"tui\"; restores default footer on shutdown) and optional git in PATH for branch and dirty indicators. Bundles @narumitw/pi-tui-kit; a Nerd Font is recommended for Powerline glyphs.",
+        "zh": "需要 Pi TUI 模式（退出时恢复默认状态栏），可选 PATH 中的 git 以显示分支和工作区变更。依赖 @narumitw/pi-tui-kit（随包安装），建议终端启用 Nerd Font 以完整显示分隔符。"
+      },
+      "limitations": {
+        "en": "Occupies Pi’s single setFooter slot, so it conflicts with other full-footer replacements such as pi-powerline-footer or pi-starline. Drops lower-priority segments on narrow terminals; cost totals depend on provider-reported usage in session entries.",
+        "zh": "独占 Pi 唯一的 setFooter 插槽，会与 pi-powerline-footer、pi-starline 等全功能状态栏冲突。终端变窄时按优先级隐藏次要段；费用统计依赖会话记录中模型供应商上报的用量。"
+      },
+      "verification": {
+        "date": "2026-11-30",
+        "revision": "v0.51.6 · d3b1dc26f0832ba7a647b05e74ae281b27f68150",
+        "status": "source-reviewed",
+        "sources": [
+          {
+            "label": "Footer lifecycle and hooks",
+            "url": "https://github.com/narumiruna/pi-extensions/blob/d3b1dc26f0832ba7a647b05e74ae281b27f68150/packages/pi-statusline/src/statusline.ts"
+          },
+          {
+            "label": "Settings and defaults",
+            "url": "https://github.com/narumiruna/pi-extensions/blob/d3b1dc26f0832ba7a647b05e74ae281b27f68150/packages/pi-statusline/src/settings.ts"
+          },
+          {
+            "label": "Local Git status reader",
+            "url": "https://github.com/narumiruna/pi-extensions/blob/d3b1dc26f0832ba7a647b05e74ae281b27f68150/packages/pi-statusline/src/git-status.ts"
+          },
+          {
+            "label": "Session usage reader",
+            "url": "https://github.com/narumiruna/pi-extensions/blob/d3b1dc26f0832ba7a647b05e74ae281b27f68150/packages/pi-statusline/src/usage.ts"
+          }
+        ]
+      },
+      "dataSent": {
+        "en": "None by this extension. Reads local session entries, extension status metadata, and local Git status only; no outbound network calls.",
+        "zh": "扩展本身不外发数据。仅读取本地会话记录、扩展状态总线与本地 Git 状态，无外部网络请求。"
+      },
+      "failure": {
+        "en": "Malformed or unreadable pi-statusline.json records diagnostics shown under /statusline Status and falls back to built-in defaults. Git timeouts or non-Git directories omit Git counts without interrupting the session.",
+        "zh": "pi-statusline.json 解析或读取失败时，会在 /statusline 的 Status 面板输出诊断并回退默认配置；Git 超时或非 Git 目录仅省略分支变更信息，不中断会话。"
+      }
+    },
+    {
+      "name": "pi-btw",
+      "summary": {
+        "en": "Parallel /btw sub-session modal that runs alongside an active main turn.",
+        "zh": "并行 /btw 子会话浮窗，主代理忙碌时也能随时发起旁路提问。"
+      },
+      "mechanism": {
+        "en": "Registers /btw (alias /side) and /btw:* commands (tangent, ask, new, clear, inject, summarize, model, thinking). Spawns a Pi sub-session via createAgentSession in a focused TUI modal and stores exchanges as hidden thread entries unless --save or /btw:inject is used.",
+        "zh": "注册 /btw（别名 /side）及 /btw:* 生命周期命令（tangent、ask、new、clear、inject、summarize、model、thinking）。通过 createAgentSession 在独立浮窗中运行子会话，结果默认仅存为隐藏线程条目，除非使用 --save 或 /btw:inject。"
+      },
+      "prerequisites": {
+        "en": "Pi >= 0.85.1 < 2 (dev dependencies target Pi 1.5.0 / Node.js >= 22.19.0) and an authenticated model provider. Modal composer requires TUI; RPC/SDK hosts require inline questions.",
+        "zh": "需要 Pi >= 0.85.1 < 2（开发依赖面向 Pi 1.5.0 / Node.js >= 22.19.0）及已授权模型。交互式输入框依赖 TUI；RPC/SDK 宿主需在内联参数中直接传入问题。"
+      },
+      "limitations": {
+        "en": "Default /btw exposes read, bash, edit, and write tools in the same workspace; use /btw:ask for read-only (read, grep, find, ls). Sub-sessions incur separate model token usage and collide with other /btw packages such as @juicesharp/rpiv-btw or @spinejit/pi-btw-cached.",
+        "zh": "默认 /btw 在同一工作区开放 read、bash、edit、write 权限，只读场景请使用 /btw:ask（仅 read、grep、find、ls）。旁路子会话会产生独立模型 Token 开销，且与其他注册 /btw 的包冲突。"
+      },
+      "verification": {
+        "date": "2026-11-30",
+        "revision": "v0.8.1 · 374465f0a2bd3df502c4f981405e61567d92046b",
+        "status": "source-reviewed",
+        "sources": [
+          {
+            "label": "BTW extension source",
+            "url": "https://github.com/dbachelder/pi-btw/blob/374465f0a2bd3df502c4f981405e61567d92046b/extensions/btw.ts"
+          },
+          {
+            "label": "Commands, shortcuts, and compatibility",
+            "url": "https://github.com/dbachelder/pi-btw/blob/374465f0a2bd3df502c4f981405e61567d92046b/README.md"
+          },
+          {
+            "label": "Package manifest and peer deps",
+            "url": "https://github.com/dbachelder/pi-btw/blob/374465f0a2bd3df502c4f981405e61567d92046b/package.json"
+          }
+        ]
+      },
+      "dataSent": {
+        "en": "Sends the side question, inherited main-session context (unless using /btw:tangent), and tool outputs to the configured model provider or /btw:model override.",
+        "zh": "将旁路提问、继承的主会话上下文（/btw:tangent 除外）及工具输出发送至当前模型供应商或 /btw:model 指定的模型。"
+      },
+      "failure": {
+        "en": "Hidden BTW threads stay isolated from future main-agent turns unless explicitly injected or saved. Focus shortcuts (Alt+/, Super+/, Ctrl+Alt+W) can be overridden via PI_BTW_FOCUS_KEYS if intercepted by the terminal or window manager.",
+        "zh": "隐藏的 BTW 对话不会污染后续主会话，除非显式注入或保存。若默认焦点切换键（Alt+/、Super+/、Ctrl+Alt+W）被终端或窗口管理器占用，可通过 PI_BTW_FOCUS_KEYS 重映射。"
+      }
+    },
+    {
+      "name": "pi-tidy",
+      "summary": {
+        "en": "Visual-only TUI cleanup that folds tool calls into clickable lines and keeps diffs visible.",
+        "zh": "纯终端视觉整理扩展：将工具调用折叠为可点击单行，保留编辑 diff 与运行任务。"
+      },
+      "mechanism": {
+        "en": "Patches Pi TUI tool frames, message boxes, bash execution rows, and repeated error lines (×N). Groups tool calls between assistant replies into single-line clickable summaries without removing running calls, edits, or writes; configured via settings.json (\"tidy\" or legacy \"toolbox\") and /tidy.",
+        "zh": "在运行时修补 Pi TUI 的工具框、消息框、bash 输出与重复报错合并（×N），将两段回复间的工具调用分组折叠为可点击单行摘要，同时保留 edit/write diff 与运行中任务；通过 settings.json（\"tidy\" 或旧键 \"toolbox\"）与 /tidy 配置。"
+      },
+      "prerequisites": {
+        "en": "Node.js >= 22 and Pi TUI (devDependencies target Pi ^1.7.0). Nerd Font recommended when icons: true (default); click-to-expand requires mouse support, while Ctrl+O remains available via keyboard.",
+        "zh": "需要 Node.js >= 22 与 Pi TUI（开发依赖面向 Pi ^1.7.0）。默认开启 icons: true 时建议终端配置 Nerd Font；点击展开需终端支持鼠标，也可用键盘 Ctrl+O 展开。"
+      },
+      "limitations": {
+        "en": "Relies on runtime patching of Pi’s internal TUI components, so upstream TUI refactors can temporarily degrade patched surfaces until pi-tidy updates. Folding is purely visual and does not reduce model context or token usage.",
+        "zh": "依赖对 Pi 内部 TUI 组件的运行时修补，上游 TUI 重构时部分样式可能暂时退化。折叠仅作用于本地终端展示，不会减少发给模型的上下文或 Token 用量。"
+      },
+      "verification": {
+        "date": "2026-11-30",
+        "revision": "v0.12.0 · ac3004db2c00d7821b547403fd1dc8bbccdbe5cd",
+        "status": "source-reviewed",
+        "sources": [
+          {
+            "label": "Extension entry and TUI patches",
+            "url": "https://github.com/Andy8647/pi-tidy/blob/ac3004db2c00d7821b547403fd1dc8bbccdbe5cd/src/index.ts"
+          },
+          {
+            "label": "Configuration schema and defaults",
+            "url": "https://github.com/Andy8647/pi-tidy/blob/ac3004db2c00d7821b547403fd1dc8bbccdbe5cd/src/config.ts"
+          },
+          {
+            "label": "Features and configuration guide",
+            "url": "https://github.com/Andy8647/pi-tidy/blob/ac3004db2c00d7821b547403fd1dc8bbccdbe5cd/README.md"
+          }
+        ]
+      },
+      "dataSent": {
+        "en": "None. Operates strictly on local TUI rendering and local settings.json; makes no LLM calls or outbound network requests.",
+        "zh": "不外发数据。仅作用于本地 TUI 渲染和本地 settings.json 读取，无额外 LLM 调用或网络请求。"
+      },
+      "failure": {
+        "en": "Wraps TUI hook patches in try/catch (logging via console.debug) and checks internal availability flags before patching. Setting enabled: false disables active patches without uninstalling.",
+        "zh": "各 TUI 修补钩子均有 try/catch（失败记录 console.debug）及可用性检查；设置 enabled: false 可在不卸载的情况下关闭修补效果。"
+      }
+    },
+    {
+      "name": "pi-caveman",
+      "summary": {
+        "en": "Terse response mode injecting prompt compression rules across eight intensity levels.",
+        "zh": "精简回复模式：通过系统提示词规则切换 8 个压缩档位（含文言文模式）。"
+      },
+      "mechanism": {
+        "en": "Registers /caveman (lite, full, ultra, wenyan-lite, wenyan, wenyan-ultra, micro, off/stop/quit, config). Hooks before_agent_start to append style rules to event.systemPrompt, persists defaults in <agent-dir>/caveman.json, and renders an animated braille campfire via ctx.ui.setStatus(\"caveman\", ...).",
+        "zh": "注册 /caveman 命令（lite、full、ultra、wenyan-lite、wenyan、wenyan-ultra、micro、off/stop/quit、config）。通过 before_agent_start 向 event.systemPrompt 追加压缩指令，将默认档位写入 <agent-dir>/caveman.json，并用 ctx.ui.setStatus(\"caveman\", ...) 显示动态状态。"
+      },
+      "prerequisites": {
+        "en": "Pi (@earendil-works/pi-coding-agent). Works in TUI and hosts exposing setStatus (handles hosts without a TUI theme).",
+        "zh": "需要 Pi（@earendil-works/pi-coding-agent）。适用于 TUI 及支持 setStatus 的宿主环境（兼容无 TUI theme 的宿主）。"
+      },
+      "limitations": {
+        "en": "Defaults to auto-enabling \"full\" on every new session until changed in /caveman config. The README’s \"~75% output token reduction\" is an upstream claim not measured by Pi Index; prompt rules add minor input tokens, and changing levels mid-session alters the system prompt.",
+        "zh": "新会话默认自动启用 full 档位，需在 /caveman config 中调整默认级别。README 所称“约省 75% 输出 Token”为作者估算而非本站实测；注入规则会增加少量输入 Token，且会话中途切换档位会改变系统提示词。"
+      },
+      "verification": {
+        "date": "2026-11-30",
+        "revision": "v1.0.12 · b8f6cb4998ac8a7599fad6e4a92c0d36609b418e",
+        "status": "source-reviewed",
+        "sources": [
+          {
+            "label": "Hook, levels, and config source",
+            "url": "https://github.com/jonjonrankin/pi-caveman/blob/b8f6cb4998ac8a7599fad6e4a92c0d36609b418e/extensions/caveman.ts"
+          },
+          {
+            "label": "Usage and level examples",
+            "url": "https://github.com/jonjonrankin/pi-caveman/blob/b8f6cb4998ac8a7599fad6e4a92c0d36609b418e/README.md"
+          },
+          {
+            "label": "Package manifest",
+            "url": "https://github.com/jonjonrankin/pi-caveman/blob/b8f6cb4998ac8a7599fad6e4a92c0d36609b418e/package.json"
+          }
+        ]
+      },
+      "dataSent": {
+        "en": "Appends the active caveman instruction text to the system prompt sent to your configured model provider on each turn; makes no third-party network calls.",
+        "zh": "每轮对话会将当前档位的提示词规则附加到 systemPrompt 发往你的模型供应商；扩展自身不访问任何第三方服务。"
+      },
+      "failure": {
+        "en": "Missing or invalid caveman.json falls back to DEFAULT_CONFIG (defaultLevel: \"full\", showStatus: true). Running /caveman off (or stop/quit) stops appending prompt rules and clears the footer status timer.",
+        "zh": "caveman.json 缺失或损坏时回退默认配置（defaultLevel: \"full\"、showStatus: true）。执行 /caveman off（或 stop/quit）会停止注入规则并清理状态栏定时器。"
+      }
+    }
+  ],
+  "alternatives": [
+    "pi-powerline-footer",
+    "@juicesharp/rpiv-btw",
+    "@spinejit/pi-btw-cached",
+    "pi-starline",
+    "pi-slate",
+    "@narumitw/pi-caffeinate"
+  ],
+  "sources": [
+    {
+      "label": "Pi extension API and UI hooks",
+      "url": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/extensions.md"
+    },
+    {
+      "label": "Pi TUI architecture",
+      "url": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/tui.md"
+    }
+  ]
+}

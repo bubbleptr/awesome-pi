@@ -5,7 +5,7 @@
 .guides-heading h2 { margin: 0; font-size: var(--text-md); font-weight: 600; line-height: 1.4; letter-spacing: -.015em; color: var(--ink-primary); text-wrap: balance; }
 .guides-heading-actions { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
 .guides-all-link { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 36px; flex-shrink: 0; font-size: var(--text-sm); font-weight: 500; color: var(--accent); }
-.guides-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.guides-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .guide-card {
   min-width: 0;
   position: relative;
