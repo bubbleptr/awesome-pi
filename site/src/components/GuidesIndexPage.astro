@@ -1,0 +1,199 @@
+---
+import Analytics from './Analytics.astro';
+import Icon from './Icon.astro';
+import JsonLd from './JsonLd.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import type { Locale } from '../lib/catalog';
+import { getEditorial } from '../lib/editorial';
+import { infoPath, repository, text } from '../lib/i18n';
+import { getPublishedSlugs, routePath, type RouteKind } from '../lib/published-routes';
+import { guidesIndexGraph, pageHeadline } from '../lib/structured-data';
+import '../styles/global.css';
+import '../styles/guides.css';
+
+type Props = { locale?: Locale };
+const { locale = 'en' } = Astro.props;
+const zh = locale === 'zh';
+const t = text[locale];
+const base = zh ? '/zh/' : '/';
+const pagePath = `${base}guides/`;
+const canonical = new URL(pagePath, Astro.site).href;
+const english = new URL('/guides/', Astro.site).href;
+const chinese = new URL('/zh/guides/', Astro.site).href;
+const homeUrl = new URL(base, Astro.site).href;
+const image = new URL('/og-image-v4.png', Astro.site).href;
+
+const heading = zh ? '扩展选型与深度指南' : 'Extension guides & deep dives';
+const description = zh
+  ? '汇总 Pi Index 的专题调研、分类对比与单包源码核验指南。每篇均标明核验版本、日期与外发数据边界。'
+  : 'Topic deep dives, category comparisons, and source-reviewed package guides for Pi Coding Agent. Every review pins its date, version, and data scope.';
+const title = `${heading} | Pi Index`;
+
+type GuideEntry = {
+  kind: RouteKind;
+  slug: string;
+  href: string;
+  headline: string;
+  summary: string;
+  reviewedOn?: string;
+  tested: boolean;
+  resourceCount: number;
+};
+
+function buildEntries(kind: RouteKind): GuideEntry[] {
+  return getPublishedSlugs(kind).map(slug => {
+    const editorial = getEditorial(kind, slug);
+    const dates = editorial.resources
+      .map(review => review.verification.date)
+      .filter(date => /^\d{4}-\d{2}-\d{2}/.test(date))
+      .sort();
+    return {
+      kind,
+      slug,
+      href: routePath(kind, slug, locale),
+      headline: pageHeadline(editorial.title[locale]),
+      summary: editorial.description[locale],
+      reviewedOn: dates.at(-1),
+      tested: editorial.resources.some(review => review.verification.status === 'tested'),
+      resourceCount: editorial.resources.length,
+    };
+  });
+}
+
+const groups: Array<{
+  id: string;
+  kind: RouteKind;
+  title: string;
+  subtitle: string;
+  cta: string;
+  entries: GuideEntry[];
+}> = [
+  {
+    id: 'topics',
+    kind: 'topics',
+    title: zh ? '专题深度解析' : 'Topic deep dives',
+    subtitle: zh ? '围绕同一技术底座或决策模式横向梳理多个社区实现。' : 'Cross-cutting comparisons of community projects built around a shared pattern.',
+    cta: zh ? '查看专题' : 'Explore topic',
+    entries: buildEntries('topics'),
+  },
+  {
+    id: 'categories',
+    kind: 'categories',
+    title: zh ? '场景选型指南' : 'Selection guides',
+    subtitle: zh ? '按具体使用场景对比同类插件的介入机制、依赖与失败行为。' : 'Side-by-side comparisons of competing packages by mechanism, keys, and failure modes.',
+    cta: zh ? '比较方案' : 'Compare options',
+    entries: buildEntries('categories'),
+  },
+  {
+    id: 'packages',
+    kind: 'packages',
+    title: zh ? '插件深度指南' : 'Package guides',
+    subtitle: zh ? '针对高频扩展的单包安装配置、已知限制与版本修订核验。' : 'Pinned source and runtime checks for individual packages, prerequisites, and limits.',
+    cta: zh ? '阅读指南' : 'Read guide',
+    entries: buildEntries('packages'),
+  },
+];
+
+const allEntries = groups.flatMap(group => group.entries);
+const schema = guidesIndexGraph({
+  locale,
+  url: canonical,
+  homeUrl,
+  name: heading,
+  description,
+  items: allEntries.map(entry => ({
+    name: entry.headline,
+    url: new URL(entry.href, Astro.site).href,
+    reviewedOn: entry.reviewedOn,
+  })),
+});
+---
+<!doctype html>
+<html lang={zh ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={english} />
+    <link rel="alternate" hreflang="zh-CN" href={chinese} />
+    <link rel="alternate" hreflang="x-default" href={english} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={zh ? 'zh_CN' : 'en_US'} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1730" />
+    <meta property="og:image:height" content="909" />
+    <meta property="og:image:alt" content="Pi Index" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <JsonLd data={schema} />
+    <Analytics />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">{t.skip}</a>
+    <SiteHeader locale={locale} active="guides" languageHref={zh ? '/guides/' : '/zh/guides/'} />
+
+    <main id="content" class="page-shell guides-index">
+      <header class="guides-index-intro">
+        <nav class="breadcrumbs" aria-label={zh ? '面包屑导航' : 'Breadcrumb'}><a href={base}>Pi Index</a><span aria-hidden="true">/</span><span>{t.navGuides}</span></nav>
+        <p class="eyebrow"><span class="status-dot"></span>{zh ? '选型与核验索引' : 'CURATED GUIDES'}</p>
+        <h1>{heading}</h1>
+        <p class="guides-index-deck">{description}</p>
+        <div class="guides-index-meta">
+          <span>{zh ? `共 ${allEntries.length} 篇指南` : `${allEntries.length} guides`}</span>
+          <span>·</span>
+          <a href={infoPath('methodology', locale)}>{t.methodology} →</a>
+        </div>
+      </header>
+
+      <div class="guides-groups">
+        {groups.map(group => (
+          <section class="guides-group" aria-labelledby={`group-${group.id}`}>
+            <div class="guides-group-header">
+              <h2 id={`group-${group.id}`}>{group.title}</h2>
+              <p>{group.subtitle}</p>
+            </div>
+            <div class="guides-index-grid">
+              {group.entries.map(entry => (
+                <article class:list={['guide-index-card', { 'guide-index-card--featured': entry.slug === 'pi-durable' }]}>
+                  <div class="guide-index-card-body">
+                    <div class="guide-index-badges">
+                      <span class:list={['verification-pill', { 'verification-pill--tested': entry.tested }]}>
+                        {entry.tested ? (zh ? '已实测' : 'Tested') : (zh ? '源码 / 文档核验' : 'Source reviewed')}
+                      </span>
+                      {entry.resourceCount > 1 && (
+                        <span class="resource-count-pill">
+                          {zh ? `对比 ${entry.resourceCount} 个项目` : `${entry.resourceCount} projects compared`}
+                        </span>
+                      )}
+                      {entry.reviewedOn && <time datetime={entry.reviewedOn}>{entry.reviewedOn}</time>}
+                    </div>
+                    <h3><a href={entry.href}>{entry.headline}</a></h3>
+                    <p>{entry.summary}</p>
+                  </div>
+                  <a class="guide-index-cta" href={entry.href}>{group.cta}<span aria-hidden="true">↗</span></a>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <SiteFooter locale={locale}>
+        <a class="footer-brand" href={base}><span>pi</span>index</a>
+        <p>{t.notice}</p>
+        <a slot="links" href={`${repository}/issues/new`} target="_blank" rel="noopener noreferrer">{t.report}<Icon name="arrow" size={13} /></a>
+        <a slot="links" href={base}>{zh ? '返回目录' : 'Back to directory'} →</a>
+      </SiteFooter>
+    </main>
+  </body>
+</html>

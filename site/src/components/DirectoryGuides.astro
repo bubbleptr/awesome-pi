@@ -43,7 +43,10 @@ const copy: Record<string, { title: string; description: string }> = {
 {(guides.length > 0 || topics.length > 0) && <section class="directory-guides" aria-labelledby="guides-heading">
   <header class="guides-heading">
     <h2 id="guides-heading">{zh ? '热门扩展选型指南' : 'Guides to popular extensions'}</h2>
-    <a class="guides-directory-link" href="#resources">{zh ? '浏览全部资源' : 'Browse all resources'}<span aria-hidden="true">↓</span></a>
+    <div class="guides-heading-actions">
+      <a class="guides-all-link" href={`${zh ? '/zh' : ''}/guides/`}>{zh ? '全部指南' : 'All guides'}<span aria-hidden="true">→</span></a>
+      <a class="guides-directory-link" href="#resources">{zh ? '浏览全部资源' : 'Browse all resources'}<span aria-hidden="true">↓</span></a>
+    </div>
   </header>
   <nav class="guides-grid" aria-labelledby="guides-heading">
     {featured && <article class="guide-card guide-card--featured">
