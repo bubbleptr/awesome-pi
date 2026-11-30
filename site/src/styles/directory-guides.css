@@ -4,9 +4,12 @@
   --guide-border: oklch(40% .045 150 / .13);
   margin: 0 0 28px;
 }
-.guides-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.guides-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
 .guides-heading h2 { margin: 0; font-size: .95rem; font-weight: 600; line-height: 1.4; letter-spacing: -.015em; color: #303d34; text-wrap: balance; }
-.guides-directory-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; flex-shrink: 0; color: var(--muted); font-size: .8rem; font-weight: 500; }
+.guides-heading-actions { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+.guides-all-link, .guides-directory-link { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 36px; flex-shrink: 0; font-size: .8rem; font-weight: 500; }
+.guides-all-link { color: var(--accent); }
+.guides-directory-link { color: var(--muted); }
 .guides-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .guide-card {
   min-width: 0;
@@ -55,7 +58,7 @@
 .resource-guide-links .package-link { color: var(--accent); font-weight: 550; }
 @media (hover: hover) and (pointer: fine) {
   .guide-card:hover { border-color: color-mix(in oklch, var(--accent) 45%, transparent); }
-  .guide-card-link:hover, .guides-directory-link:hover, .resource-guide-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+  .guide-card-link:hover, .guides-all-link:hover, .guides-directory-link:hover, .resource-guide-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .guide-card-link > span { transition: transform 150ms ease; }
@@ -67,7 +70,7 @@
 @media (max-width: 760px) {
   .directory-guides { margin-bottom: 22px; }
   .guides-heading { margin-bottom: 10px; }
-  .guides-directory-link { min-height: 44px; }
+  .guides-all-link, .guides-directory-link { min-height: 44px; }
   .guides-grid {
     display: flex;
     overflow-x: auto;

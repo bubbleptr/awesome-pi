@@ -263,6 +263,40 @@ export function talksIndexGraph(input: {
   ]);
 }
 
+export function guidesIndexGraph(input: {
+  locale: Locale;
+  url: string;
+  homeUrl: string;
+  name: string;
+  description: string;
+  items: (ListEntry & { reviewedOn?: string })[];
+}): JsonLdGraph {
+  const list = itemList(input.url, input.items);
+  const crumb = breadcrumbList(input.url, [
+    { name: 'Pi Index', url: input.homeUrl },
+    { name: input.name, url: input.url },
+  ]);
+  const dateModified = sortedDates(input.items.map(item => item.reviewedOn ?? '')).at(-1);
+  return siteGraph([
+    crumb,
+    list,
+    node({
+      '@type': 'CollectionPage',
+      '@id': `${input.url}#webpage`,
+      url: input.url,
+      name: input.name,
+      description: input.description,
+      inLanguage: language(input.locale),
+      isPartOf: { '@id': ids.website },
+      publisher: { '@id': ids.organization },
+      author: { '@id': ids.person },
+      dateModified,
+      breadcrumb: { '@id': crumb['@id'] },
+      mainEntity: { '@id': list['@id'] },
+    }),
+  ]);
+}
+
 export function talkGraph(input: {
   locale: Locale;
   url: string;

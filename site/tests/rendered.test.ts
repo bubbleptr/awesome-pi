@@ -334,11 +334,35 @@ describe('conversation pages', () => {
       info.close();
     }
     const sitemap = readdirSync(dist).filter(file => /^sitemap.*\.xml$/.test(String(file))).map(file => readFileSync(new URL(String(file), dist), 'utf8')).join('\n');
-    for (const url of ['https://piindex.dev/about/', 'https://piindex.dev/zh/about/', 'https://piindex.dev/methodology/', 'https://piindex.dev/zh/methodology/']) {
+    for (const url of ['https://piindex.dev/about/', 'https://piindex.dev/zh/about/', 'https://piindex.dev/methodology/', 'https://piindex.dev/zh/methodology/', 'https://piindex.dev/guides/', 'https://piindex.dev/zh/guides/']) {
       expect(sitemap).toContain(url);
     }
     expect(sitemap).toContain('hreflang="zh-CN"');
     expect(sitemap).toContain('hreflang="en"');
+  });
+
+  test.each(['en', 'zh'] as const)('%s guides index page lists every active topic, category, and package guide', locale => {
+    const base = locale === 'zh' ? '/zh' : '';
+    const win = new Window();
+    try {
+      const html = readFileSync(new URL(`../dist${base}/guides/index.html`, import.meta.url), 'utf8');
+      win.document.write(html);
+      expect(win.document.querySelectorAll('h1')).toHaveLength(1);
+      expect(win.document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(`https://piindex.dev${base}/guides/`);
+      expect(win.document.querySelector('link[hreflang="en"]')?.getAttribute('href')).toBe('https://piindex.dev/guides/');
+      expect(win.document.querySelector('link[hreflang="zh-CN"]')?.getAttribute('href')).toBe('https://piindex.dev/zh/guides/');
+      expect(win.document.querySelector('link[hreflang="x-default"]')?.getAttribute('href')).toBe('https://piindex.dev/guides/');
+      expect(win.document.querySelector('[data-language]')?.getAttribute('href')).toBe(locale === 'zh' ? '/guides/' : '/zh/guides/');
+      expect(win.document.querySelectorAll('script[data-domain]')).toHaveLength(1);
+      const ldJson = JSON.parse(win.document.querySelector('script[type="application/ld+json"]')?.textContent || '{}') as { '@graph': Record<string, unknown>[] };
+      expect(ldJson['@graph'].some(item => item['@type'] === 'CollectionPage')).toBe(true);
+      expect(ldJson['@graph'].some(item => item['@type'] === 'ItemList')).toBe(true);
+      for (const kind of ['topics', 'categories', 'packages'] as const) {
+        for (const slug of getPublishedSlugs(kind)) {
+          expect(win.document.querySelector(`a[href="${routePath(kind, slug, locale)}"]`)).not.toBeNull();
+        }
+      }
+    } finally { win.happyDOM.abort(); }
   });
 
   test('non-talk pages keep the default referrer policy', () => {

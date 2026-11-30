@@ -6,7 +6,7 @@ import { ids } from '../src/lib/identity';
 import { loadStats } from '../src/lib/stats';
 import type { Talk } from '../src/lib/talks';
 import {
-  directoryGraph, editorialGraph, infoGraph, pageHeadline, repositoryAuthor, serializeJsonLd,
+  directoryGraph, editorialGraph, guidesIndexGraph, infoGraph, pageHeadline, repositoryAuthor, serializeJsonLd,
   talkGraph, talksIndexGraph, versionFromRevision, type JsonLdGraph, type JsonLdNode,
 } from '../src/lib/structured-data';
 
@@ -164,6 +164,35 @@ describe('structured data graph', () => {
       else expect(video.embedUrl).toBeUndefined();
       expect(byType(graph, 'WebPage').publisher).toEqual({ '@id': ids.organization });
     }
+  });
+
+  test('guides index page carries a collection graph with all active guides', () => {
+    const items = [
+      ...getPublishedSlugs('topics').map(slug => ({ kind: 'topics' as const, slug })),
+      ...getPublishedSlugs('categories').map(slug => ({ kind: 'categories' as const, slug })),
+      ...getPublishedSlugs('packages').map(slug => ({ kind: 'packages' as const, slug })),
+    ].map(({ kind, slug }) => {
+      const editorial = getEditorial(kind, slug);
+      const reviewedOn = editorial.resources.map(review => review.verification.date).filter(date => /^\d{4}-\d{2}-\d{2}/.test(date)).sort().at(-1);
+      return { name: pageHeadline(editorial.title.en), url: `https://piindex.dev${routePath(kind, slug, 'en')}`, reviewedOn };
+    });
+    const graph = guidesIndexGraph({
+      locale: 'en',
+      url: 'https://piindex.dev/guides/',
+      homeUrl: 'https://piindex.dev/',
+      name: 'Guides & Deep Dives',
+      description: 'Curated Pi guides',
+      items,
+    });
+    expect(JSON.parse(serializeJsonLd(graph))).toEqual(graph);
+    for (const term of forbidden) expect(JSON.stringify(graph)).not.toContain(term);
+    const page = byType(graph, 'CollectionPage');
+    expect(page.url).toBe('https://piindex.dev/guides/');
+    expect(page.dateModified).toBe('2026-10-07');
+    const list = byType(graph, 'ItemList');
+    expect(list.numberOfItems).toBe(items.length);
+    const crumbs = byType(graph, 'BreadcrumbList').itemListElement as { position: number; name: string }[];
+    expect(crumbs.map(crumb => crumb.position)).toEqual([1, 2]);
   });
 
   test('about and methodology pages point at the publisher', () => {
