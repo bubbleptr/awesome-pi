@@ -4,6 +4,7 @@ import DirectoryGuides from './DirectoryGuides.astro';
 import JsonLd from './JsonLd.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
+import ThemeInit from './ThemeInit.astro';
 import { type Locale } from '../lib/catalog';
 import englishReadme from '../../../README.en.md?raw';
 import chineseReadme from '../../../README.md?raw';
@@ -69,7 +70,7 @@ const structuredData = directoryGraph({
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={t.description} />
-    <meta name="theme-color" content="#ffffff" />
+    <ThemeInit />
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.description} />
     <meta property="og:type" content="website" />

@@ -57,6 +57,8 @@ describe('generated static pages', () => {
       expect(win.document.querySelector('label[for="search"]')).not.toBeNull();
       expect(win.document.querySelector('label[for="mobile-category"]')).not.toBeNull();
       expect(win.document.querySelector('[data-language]')?.getAttribute('href')).toBe(locale === 'en' ? '/zh/' : '/');
+      expect(win.document.querySelector('[data-theme-toggle]')).not.toBeNull();
+      expect(win.document.querySelector('meta[name="color-scheme"]')?.getAttribute('content')).toBe('light dark');
       expect(win.document.querySelector('.github-link')?.getAttribute('aria-label')).toBe('GitHub');
       expect(win.document.querySelector('footer a[href="https://github.com/BubblePtr/awesome-pi/issues/new"]')).not.toBeNull();
       const catalog = loadCatalog();

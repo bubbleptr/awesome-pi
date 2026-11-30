@@ -1,0 +1,138 @@
+:root {
+  color-scheme: light dark;
+  --bg-page: oklch(100% 0 0);
+  --bg-surface: oklch(100% 0 0);
+  --bg-subtle: oklch(98.2% 0.005 150);
+  --bg-code: oklch(97.8% 0.005 150);
+  --bg-hover: oklch(96.5% 0.008 150);
+  --bg-toolbar: oklch(100% 0 0 / 0.94);
+  --bg-featured: oklch(95.8% 0.022 151);
+  --bg-table-head: oklch(97% 0.008 150);
+
+  --ink-primary: oklch(24% 0.018 150);
+  --ink-secondary: oklch(38% 0.016 150);
+  --ink-muted: oklch(50% 0.015 150);
+  --ink-faint: oklch(64% 0.012 150);
+
+  --border-subtle: oklch(25% 0.02 150 / 0.11);
+  --border-strong: oklch(25% 0.02 150 / 0.22);
+  --line: var(--border-subtle);
+
+  --accent: oklch(50% 0.125 152);
+  --accent-ink: oklch(100% 0 0);
+  --accent-soft: oklch(96% 0.022 151);
+  --accent-soft-hover: oklch(93% 0.032 151);
+  --accent-border: oklch(50% 0.125 152 / 0.28);
+  --status-dot: oklch(58% 0.13 150);
+  --focus-ring: oklch(62% 0.11 152);
+  --selection-bg: oklch(91% 0.04 151);
+
+  --trend-up: oklch(50% 0.12 152);
+  --trend-down: oklch(54% 0.12 40);
+  --notice-bg: oklch(97.5% 0.025 85);
+  --notice-border: oklch(58% 0.11 70);
+  --new-bg: oklch(94.5% 0.045 80);
+  --new-ink: oklch(43% 0.09 70);
+
+  --card-shadow: 0 0 0 1px rgb(20 42 28 / 0.08), 0 1px 2px rgb(20 42 28 / 0.04);
+  --card-shadow-hover: 0 0 0 1px oklch(50% 0.125 152 / 0.34), 0 4px 12px -4px rgb(20 42 28 / 0.09);
+  --toast-bg: oklch(28% 0.04 152);
+  --toast-ink: oklch(98% 0.005 150);
+  --toast-shadow: 0 4px 18px rgb(20 46 32 / 0.14);
+  --img-outline: rgb(0 0 0 / 0.1);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235f6c64' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  --muted: var(--ink-muted);
+  --surface: var(--bg-surface);
+  --surface-subtle: var(--bg-subtle);
+  --surface-code: var(--bg-code);
+  --mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+}
+
+:root[data-theme="dark"] {
+  --bg-page: oklch(18.5% 0.012 152);
+  --bg-surface: oklch(22.5% 0.013 152);
+  --bg-subtle: oklch(25.5% 0.014 152);
+  --bg-code: oklch(16.5% 0.011 152);
+  --bg-hover: oklch(28% 0.016 152);
+  --bg-toolbar: oklch(18.5% 0.012 152 / 0.92);
+  --bg-featured: oklch(24.5% 0.03 152);
+  --bg-table-head: oklch(25% 0.015 152);
+
+  --ink-primary: oklch(93% 0.01 150);
+  --ink-secondary: oklch(82% 0.012 150);
+  --ink-muted: oklch(70% 0.014 150);
+  --ink-faint: oklch(57% 0.012 150);
+
+  --border-subtle: oklch(31% 0.014 152);
+  --border-strong: oklch(39% 0.016 152);
+
+  --accent: oklch(72% 0.11 152);
+  --accent-ink: oklch(17% 0.018 152);
+  --accent-soft: oklch(26% 0.04 152);
+  --accent-soft-hover: oklch(30% 0.05 152);
+  --accent-border: oklch(72% 0.11 152 / 0.35);
+  --status-dot: oklch(72% 0.12 152);
+  --focus-ring: oklch(72% 0.11 152);
+  --selection-bg: oklch(35% 0.06 152);
+
+  --trend-up: oklch(73% 0.12 152);
+  --trend-down: oklch(73% 0.12 42);
+  --notice-bg: oklch(25% 0.035 80);
+  --notice-border: oklch(70% 0.12 75);
+  --new-bg: oklch(28% 0.045 80);
+  --new-ink: oklch(84% 0.08 82);
+
+  --card-shadow: 0 0 0 1px rgb(255 255 255 / 0.09);
+  --card-shadow-hover: 0 0 0 1px oklch(72% 0.11 152 / 0.45);
+  --toast-bg: oklch(91% 0.015 152);
+  --toast-ink: oklch(18% 0.015 152);
+  --toast-shadow: 0 4px 18px rgb(0 0 0 / 0.35);
+  --img-outline: rgb(255 255 255 / 0.1);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239aa89f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: oklch(18.5% 0.012 152);
+    --bg-surface: oklch(22.5% 0.013 152);
+    --bg-subtle: oklch(25.5% 0.014 152);
+    --bg-code: oklch(16.5% 0.011 152);
+    --bg-hover: oklch(28% 0.016 152);
+    --bg-toolbar: oklch(18.5% 0.012 152 / 0.92);
+    --bg-featured: oklch(24.5% 0.03 152);
+    --bg-table-head: oklch(25% 0.015 152);
+
+    --ink-primary: oklch(93% 0.01 150);
+    --ink-secondary: oklch(82% 0.012 150);
+    --ink-muted: oklch(70% 0.014 150);
+    --ink-faint: oklch(57% 0.012 150);
+
+    --border-subtle: oklch(31% 0.014 152);
+    --border-strong: oklch(39% 0.016 152);
+
+    --accent: oklch(72% 0.11 152);
+    --accent-ink: oklch(17% 0.018 152);
+    --accent-soft: oklch(26% 0.04 152);
+    --accent-soft-hover: oklch(30% 0.05 152);
+    --accent-border: oklch(72% 0.11 152 / 0.35);
+    --status-dot: oklch(72% 0.12 152);
+    --focus-ring: oklch(72% 0.11 152);
+    --selection-bg: oklch(35% 0.06 152);
+
+    --trend-up: oklch(73% 0.12 152);
+    --trend-down: oklch(73% 0.12 42);
+    --notice-bg: oklch(25% 0.035 80);
+    --notice-border: oklch(70% 0.12 75);
+    --new-bg: oklch(28% 0.045 80);
+    --new-ink: oklch(84% 0.08 82);
+
+    --card-shadow: 0 0 0 1px rgb(255 255 255 / 0.09);
+    --card-shadow-hover: 0 0 0 1px oklch(72% 0.11 152 / 0.45);
+    --toast-bg: oklch(91% 0.015 152);
+    --toast-ink: oklch(18% 0.015 152);
+    --toast-shadow: 0 4px 18px rgb(0 0 0 / 0.35);
+    --img-outline: rgb(255 255 255 / 0.1);
+    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239aa89f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+}
