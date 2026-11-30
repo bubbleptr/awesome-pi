@@ -3,6 +3,7 @@ import Analytics from './Analytics.astro';
 import JsonLd from './JsonLd.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
+import ThemeInit from './ThemeInit.astro';
 import type { Locale } from '../lib/catalog';
 import { talks, talkPath, timestamp, type Talk } from '../lib/talks';
 import { talkGraph, talksIndexGraph } from '../lib/structured-data';
@@ -38,6 +39,7 @@ const schema = talk ? talkGraph({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ThemeInit />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="referrer" content="no-referrer" />

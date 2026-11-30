@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import JsonLd from './JsonLd.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
+import ThemeInit from './ThemeInit.astro';
 import type { Locale } from '../lib/catalog';
 import { getEditorial } from '../lib/editorial';
 import { infoPath, repository, text } from '../lib/i18n';
@@ -116,7 +117,7 @@ const schema = guidesIndexGraph({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffffff" />
+    <ThemeInit />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={english} />

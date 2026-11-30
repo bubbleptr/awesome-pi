@@ -24,8 +24,16 @@ const guidesHref = `${base}guides/`;
     </nav>
     <div class="header-actions">
       <a class="language-link" data-language href={languageHref} lang={locale === 'en' ? 'zh-CN' : 'en'}><Icon name="globe" size={15} /><span>{locale === 'en' ? '中文' : 'English'}</span></a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label={t.themeToggle} title={t.themeToggle} aria-pressed="false">
+        <span class="icon-sun"><Icon name="sun" size={16} /></span>
+        <span class="icon-moon"><Icon name="moon" size={16} /></span>
+      </button>
       <a class="github-link" href={repository} aria-label="GitHub" target="_blank" rel="noopener noreferrer"><Icon name="github" size={16} /></a>
       <a class="contribute-link" href={`${repository}/issues/new`} target="_blank" rel="noopener noreferrer"><Icon name="plus" size={15} /><span>{t.contribute}</span></a>
     </div>
   </div>
 </header>
+<script>
+  import { initializeTheme } from '../scripts/theme';
+  initializeTheme(document, window);
+</script>

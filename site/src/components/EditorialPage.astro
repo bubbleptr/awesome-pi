@@ -3,6 +3,7 @@ import Analytics from './Analytics.astro';
 import JsonLd from './JsonLd.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
+import ThemeInit from './ThemeInit.astro';
 import { slug as resourceSlug, type Locale } from '../lib/catalog';
 import { getEditorial, repoDestination, reviewedResource } from '../lib/editorial';
 import { createPublishedCatalog, getPublishedRoute, getPublishedSlugs, packagePath, resolvePublishedResource, routePath, type RouteKind } from '../lib/published-routes';
@@ -47,6 +48,7 @@ const schema = editorialGraph({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ThemeInit />
     <title>{title}</title>
     <meta name="description" content={page.description[locale]} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

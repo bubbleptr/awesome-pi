@@ -1,5 +1,5 @@
 ---
-type Props = { name: 'search' | 'arrow' | 'github' | 'copy' | 'plus' | 'globe' | 'grid' | 'chevron' | 'close' | 'star' | 'download'; size?: number; };
+type Props = { name: 'search' | 'arrow' | 'github' | 'copy' | 'plus' | 'globe' | 'grid' | 'chevron' | 'close' | 'star' | 'download' | 'sun' | 'moon'; size?: number; };
 const { name, size = 18 } = Astro.props;
 const paths = {
   search: 'm21 21-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
@@ -13,6 +13,8 @@ const paths = {
   close: 'm6 6 12 12M6 18 18 6',
   star: 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z',
   download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',
+  sun: 'M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M3 12h2M19 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+  moon: 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z',
 };
 ---
 <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>

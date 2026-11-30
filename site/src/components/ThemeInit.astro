@@ -1,0 +1,16 @@
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#ffffff" />
+<script is:inline>
+  (function () {
+    try {
+      var stored = localStorage.getItem('pi-index-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (stored === 'dark' || stored === 'light') {
+        document.documentElement.dataset.theme = stored;
+      }
+      var effectiveDark = stored === 'dark' || (stored !== 'light' && dark);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta && effectiveDark) meta.setAttribute('content', '#121714');
+    } catch (_) {}
+  })();
+</script>
