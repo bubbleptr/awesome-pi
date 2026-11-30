@@ -1,11 +1,11 @@
 {
   "slug": "web-access-search",
   "title": {
-    "en": "Pi Web Search: Keyless, API & Self-Hosted Options",
+    "en": "Best Pi Web Search Extensions Compared (2026)",
     "zh": "Pi 网页搜索选型：免 Key、商业 API 与自托管"
   },
   "description": {
-    "en": "Compare Pi web search and fetching: Exa MCP, explicit DuckDuckGo, Brave, Tavily, Exa APIs, SearXNG and Ollama endpoints.",
+    "en": "Compare Pi Coding Agent web search plugins side by side: keyless Exa MCP, DuckDuckGo, Brave, Tavily, SearXNG & Ollama setups.",
     "zh": "比较 Pi 网络搜索与抓取：Exa MCP、显式 DuckDuckGo、Brave/Tavily/Exa API、SearXNG 和 Ollama 端点。"
   },
   "intro": {

@@ -319,9 +319,9 @@
     {
       "kind": "topic",
       "slug": "pi-durable",
-      "title": "Built on Pi Durable: Apps, Bots, Storage Backends",
+      "title": "Pi Durable Projects & Examples: Apps, Bots, Backends",
       "titleZh": "基于 Pi Durable 的项目：应用、机器人与存储后端",
-      "description": "Community projects on Pi Durable, Earendil's experimental harness: web and iOS clients, chat bots, Home Assistant, Cloudflare and PostgreSQL backends.",
+      "description": "Pi Durable examples, setup and source-reviewed projects: iOS & web UIs, Telegram bots, Home Assistant, Cloudflare and PostgreSQL backends.",
       "descriptionZh": "基于 Earendil 实验性 durable harness Pi Durable 的社区项目：多人 Web 与 iOS 客户端、聊天机器人、Home Assistant、Pi 扩展，以及 Cloudflare 与 PostgreSQL 后端。均按固定提交核验源码。",
       "piindexUrl": "https://piindex.dev/topics/pi-durable/",
       "packages": [
@@ -339,9 +339,9 @@
     {
       "kind": "category",
       "slug": "subagents",
-      "title": "Pi Subagents: Sessions, Parallel Work & Worktrees",
+      "title": "Best Pi Subagent Extensions Compared (2026)",
       "titleZh": "Pi 子代理选型：会话、并行任务与 Worktree",
-      "description": "Compare Pi subagent execution, optional Git worktrees, context isolation, concurrency and token costs with source-verified examples.",
+      "description": "Compare Pi Coding Agent subagent plugins: pi-subagents vs @tintinweb/pi-subagents, Git worktrees, parallelism, context isolation & cost.",
       "descriptionZh": "对比 Pi 子代理执行机制、可选 Git worktree、上下文隔离、并发限制与 Token 开销，附源码核验与示例。",
       "piindexUrl": "https://piindex.dev/categories/subagents/",
       "packages": [
@@ -352,9 +352,9 @@
     {
       "kind": "category",
       "slug": "web-access-search",
-      "title": "Pi Web Search: Keyless, API & Self-Hosted Options",
+      "title": "Best Pi Web Search Extensions Compared (2026)",
       "titleZh": "Pi 网页搜索选型：免 Key、商业 API 与自托管",
-      "description": "Compare Pi web search and fetching: Exa MCP, explicit DuckDuckGo, Brave, Tavily, Exa APIs, SearXNG and Ollama endpoints.",
+      "description": "Compare Pi Coding Agent web search plugins side by side: keyless Exa MCP, DuckDuckGo, Brave, Tavily, SearXNG & Ollama setups.",
       "descriptionZh": "比较 Pi 网络搜索与抓取：Exa MCP、显式 DuckDuckGo、Brave/Tavily/Exa API、SearXNG 和 Ollama 端点。",
       "piindexUrl": "https://piindex.dev/categories/web-access-search/",
       "packages": [
@@ -366,9 +366,9 @@
     {
       "kind": "package",
       "slug": "pi-web-access",
-      "title": "pi-web-access: Search Fallbacks, PDF & YouTube",
+      "title": "pi-web-access: Setup, Fallbacks & Alternatives",
       "titleZh": "pi-web-access：安装、搜索降级、PDF 与 YouTube",
-      "description": "Set up pi-web-access with source-verified search routing, PDF extraction, YouTube dependencies and practical verification steps.",
+      "description": "Source-verified pi-web-access setup guide: Exa MCP keyless search, DuckDuckGo fallbacks, PDF/YouTube config, and alternatives for Pi.",
       "descriptionZh": "安装 pi-web-access，了解经源码核验的搜索降级、PDF 提取、YouTube 依赖与实际验证步骤。",
       "piindexUrl": "https://piindex.dev/packages/pi-web-access/",
       "packages": [
@@ -378,9 +378,9 @@
     {
       "kind": "package",
       "slug": "tintinweb-pi-subagents",
-      "title": "@tintinweb/pi-subagents: Background Subagents",
+      "title": "@tintinweb/pi-subagents: Setup, Limits & Review",
       "titleZh": "@tintinweb/pi-subagents：后台代理与 Worktree 隔离",
-      "description": "Understand Tintin’s SDK child sessions, optional Git worktrees, live widgets, parallel limits and safe handoff of code changes.",
+      "description": "Source-reviewed @tintinweb/pi-subagents guide: install command, SDK child sessions, Git worktrees, concurrency limits, and how it compares to pi-subagents.",
       "descriptionZh": "了解 Tintin 的 SDK 子会话、可选 Git worktree、实时组件、并行限制与代码修改交接。",
       "piindexUrl": "https://piindex.dev/packages/tintinweb-pi-subagents/",
       "packages": [
@@ -434,13 +434,13 @@
         {
           "kind": "category",
           "slug": "web-access-search",
-          "title": "Pi Web Search: Keyless, API & Self-Hosted Options",
+          "title": "Best Pi Web Search Extensions Compared (2026)",
           "piindexUrl": "https://piindex.dev/categories/web-access-search/"
         },
         {
           "kind": "package",
           "slug": "pi-web-access",
-          "title": "pi-web-access: Search Fallbacks, PDF & YouTube",
+          "title": "pi-web-access: Setup, Fallbacks & Alternatives",
           "piindexUrl": "https://piindex.dev/packages/pi-web-access/"
         }
       ]
@@ -478,7 +478,7 @@
         {
           "kind": "category",
           "slug": "web-access-search",
-          "title": "Pi Web Search: Keyless, API & Self-Hosted Options",
+          "title": "Best Pi Web Search Extensions Compared (2026)",
           "piindexUrl": "https://piindex.dev/categories/web-access-search/"
         }
       ]
@@ -516,7 +516,7 @@
         {
           "kind": "category",
           "slug": "web-access-search",
-          "title": "Pi Web Search: Keyless, API & Self-Hosted Options",
+          "title": "Best Pi Web Search Extensions Compared (2026)",
           "piindexUrl": "https://piindex.dev/categories/web-access-search/"
         }
       ]
@@ -709,7 +709,7 @@
         {
           "kind": "topic",
           "slug": "pi-durable",
-          "title": "Built on Pi Durable: Apps, Bots, Storage Backends",
+          "title": "Pi Durable Projects & Examples: Apps, Bots, Backends",
           "piindexUrl": "https://piindex.dev/topics/pi-durable/"
         }
       ]
@@ -878,7 +878,7 @@
         {
           "kind": "category",
           "slug": "subagents",
-          "title": "Pi Subagents: Sessions, Parallel Work & Worktrees",
+          "title": "Best Pi Subagent Extensions Compared (2026)",
           "piindexUrl": "https://piindex.dev/categories/subagents/"
         }
       ]
@@ -916,13 +916,13 @@
         {
           "kind": "category",
           "slug": "subagents",
-          "title": "Pi Subagents: Sessions, Parallel Work & Worktrees",
+          "title": "Best Pi Subagent Extensions Compared (2026)",
           "piindexUrl": "https://piindex.dev/categories/subagents/"
         },
         {
           "kind": "package",
           "slug": "tintinweb-pi-subagents",
-          "title": "@tintinweb/pi-subagents: Background Subagents",
+          "title": "@tintinweb/pi-subagents: Setup, Limits & Review",
           "piindexUrl": "https://piindex.dev/packages/tintinweb-pi-subagents/"
         }
       ]
@@ -1115,7 +1115,7 @@
         {
           "kind": "topic",
           "slug": "pi-durable",
-          "title": "Built on Pi Durable: Apps, Bots, Storage Backends",
+          "title": "Pi Durable Projects & Examples: Apps, Bots, Backends",
           "piindexUrl": "https://piindex.dev/topics/pi-durable/"
         }
       ]
@@ -6312,7 +6312,7 @@
         {
           "kind": "topic",
           "slug": "pi-durable",
-          "title": "Built on Pi Durable: Apps, Bots, Storage Backends",
+          "title": "Pi Durable Projects & Examples: Apps, Bots, Backends",
           "piindexUrl": "https://piindex.dev/topics/pi-durable/"
         }
       ]
@@ -6350,7 +6350,7 @@
         {
           "kind": "topic",
           "slug": "pi-durable",
-          "title": "Built on Pi Durable: Apps, Bots, Storage Backends",
+          "title": "Pi Durable Projects & Examples: Apps, Bots, Backends",
           "piindexUrl": "https://piindex.dev/topics/pi-durable/"
         }
       ]
@@ -6388,7 +6388,7 @@
         {
           "kind": "topic",
           "slug": "pi-durable",
-          "title": "Built on Pi Durable: Apps, Bots, Storage Backends",
+          "title": "Pi Durable Projects & Examples: Apps, Bots, Backends",
           "piindexUrl": "https://piindex.dev/topics/pi-durable/"
         }
       ]
@@ -6426,7 +6426,7 @@
         {
           "kind": "topic",
           "slug": "pi-durable",
-          "title": "Built on Pi Durable: Apps, Bots, Storage Backends",
+          "title": "Pi Durable Projects & Examples: Apps, Bots, Backends",
           "piindexUrl": "https://piindex.dev/topics/pi-durable/"
         }
       ]
@@ -6464,7 +6464,7 @@
         {
           "kind": "topic",
           "slug": "pi-durable",
-          "title": "Built on Pi Durable: Apps, Bots, Storage Backends",
+          "title": "Pi Durable Projects & Examples: Apps, Bots, Backends",
           "piindexUrl": "https://piindex.dev/topics/pi-durable/"
         }
       ]
@@ -6502,7 +6502,7 @@
         {
           "kind": "topic",
           "slug": "pi-durable",
-          "title": "Built on Pi Durable: Apps, Bots, Storage Backends",
+          "title": "Pi Durable Projects & Examples: Apps, Bots, Backends",
           "piindexUrl": "https://piindex.dev/topics/pi-durable/"
         }
       ]
@@ -6540,7 +6540,7 @@
         {
           "kind": "topic",
           "slug": "pi-durable",
-          "title": "Built on Pi Durable: Apps, Bots, Storage Backends",
+          "title": "Pi Durable Projects & Examples: Apps, Bots, Backends",
           "piindexUrl": "https://piindex.dev/topics/pi-durable/"
         }
       ]

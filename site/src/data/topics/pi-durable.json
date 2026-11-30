@@ -1,11 +1,11 @@
 {
   "slug": "pi-durable",
   "title": {
-    "en": "Built on Pi Durable: Apps, Bots, Storage Backends | Pi Index",
+    "en": "Pi Durable Projects & Examples: Apps, Bots, Backends",
     "zh": "基于 Pi Durable 的项目：应用、机器人与存储后端 | Pi Index"
   },
   "description": {
-    "en": "Community projects on Pi Durable, Earendil's experimental harness: web and iOS clients, chat bots, Home Assistant, Cloudflare and PostgreSQL backends.",
+    "en": "Pi Durable examples, setup and source-reviewed projects: iOS & web UIs, Telegram bots, Home Assistant, Cloudflare and PostgreSQL backends.",
     "zh": "基于 Earendil 实验性 durable harness Pi Durable 的社区项目：多人 Web 与 iOS 客户端、聊天机器人、Home Assistant、Pi 扩展，以及 Cloudflare 与 PostgreSQL 后端。均按固定提交核验源码。"
   },
   "intro": {
@@ -27,7 +27,7 @@
     {
       "id": "choose",
       "title": {
-        "en": "Choose by what you want to run",
+        "en": "Pi Durable examples by use case",
         "zh": "按要运行的场景选择"
       },
       "paragraphs": {
@@ -61,7 +61,7 @@
     {
       "id": "versions",
       "title": {
-        "en": "Versions and installation sources",
+        "en": "Setup, versions and installation sources",
         "zh": "版本与安装来源"
       },
       "paragraphs": {

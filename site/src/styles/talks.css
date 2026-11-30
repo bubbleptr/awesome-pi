@@ -70,7 +70,20 @@
 .summary-time { display: inline-flex; align-items: center; min-height: 44px; border: 0; background: transparent; padding: 0 8px 0 0; }
 .summary-list h3 { margin: 0 0 8px; font-size: .95rem; line-height: 1.5; }
 .summary-list p { color: var(--ink-muted); line-height: 1.8; font-size: .87rem; margin: 0; max-width: 65ch; }
-.more-talks { margin-top: 56px; }
+.talk-related-guides { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+.talk-guides-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.talk-guides-head h2 { margin: 0; font-size: 1.1rem; }
+.talk-guides-head a { font-size: .85rem; color: var(--accent); font-weight: 500; }
+.talk-guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.talk-guide-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-subtle); transition: border-color 150ms ease-out, background 150ms ease-out; }
+.talk-guide-kicker { font-family: var(--mono); font-size: .7rem; letter-spacing: .05em; color: var(--accent); text-transform: uppercase; }
+.talk-guide-card strong { font-size: .95rem; line-height: 1.45; color: var(--ink-primary); }
+.talk-guide-card p { margin: 0; font-size: .84rem; line-height: 1.6; color: var(--ink-muted); }
+@media (hover: hover) and (pointer: fine) {
+  .talk-guide-card:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+  .talk-guides-head a:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+.more-talks { margin-top: 44px; }
 .more-talks h2 { font-size: 1.1rem; }
 .talk-related { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; }
 .talk-related a { display: flex; flex-direction: column; gap: 10px; padding: 16px 0; border-top: 1px solid var(--line); }
