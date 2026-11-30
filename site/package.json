@@ -9,8 +9,9 @@
     "preview": "astro preview --host 127.0.0.1",
     "check": "astro check",
     "stats": "bun run scripts/update-stats.ts",
+    "added": "bun run scripts/update-added.ts",
     "export-catalog": "bun run scripts/export-catalog.ts",
-    "test": "bun test tests/catalog.test.ts tests/directory.test.ts tests/stats.test.ts tests/routes.test.ts tests/endpoint.test.ts tests/public-catalog.test.ts tests/talks.test.ts tests/structured-data.test.ts",
+    "test": "bun test tests/catalog.test.ts tests/directory.test.ts tests/stats.test.ts tests/added.test.ts tests/routes.test.ts tests/endpoint.test.ts tests/public-catalog.test.ts tests/talks.test.ts tests/structured-data.test.ts",
     "test:rendered": "bun test tests/rendered.test.ts",
     "validate": "bun run test && bun run check && bun run build && bun run test:rendered"
   },

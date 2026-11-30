@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { Window, type HTMLAnchorElement, type HTMLInputElement } from 'happy-dom';
 import { loadStats, statsFor } from '../src/lib/stats';
+import { addedDateFor, loadAddedSnapshot } from '../src/lib/added';
 import { initializeDirectory } from '../src/scripts/directory';
 import { loadPublishedCatalog as loadCatalog, getPublishedSlugs, packagePath, publishedRoutes, resolvePublishedResource, routePath, type RouteKind } from '../src/lib/published-routes';
 import { getEditorial } from '../src/lib/editorial';
@@ -60,6 +61,8 @@ describe('generated static pages', () => {
       expect(win.document.querySelector('footer a[href="https://github.com/BubblePtr/awesome-pi/issues/new"]')).not.toBeNull();
       const catalog = loadCatalog();
       const stats = loadStats();
+      const addedSnapshot = loadAddedSnapshot();
+      expect(win.document.querySelector('#sort-select option[value="newest"]')).not.toBeNull();
       expect(win.document.querySelectorAll('[data-resource]').length).toBe(catalog.resources.length);
       for (const resource of catalog.resources) {
         const row = win.document.getElementById(resource.id)!;
@@ -70,6 +73,7 @@ describe('generated static pages', () => {
         const metrics = statsFor(resource, stats);
         expect(row.getAttribute('data-stars')).toBe(metrics.stars === null ? null : String(metrics.stars));
         expect(row.getAttribute('data-downloads')).toBe(metrics.weekly === null ? null : String(metrics.weekly));
+        expect(row.getAttribute('data-added')).toBe(addedDateFor(resource, addedSnapshot));
         expect(row.querySelector('.resource-stats') !== null).toBe(metrics.stars !== null || metrics.weekly !== null);
       }
       expect(win.document.querySelectorAll('.resource-stats').length).toBeGreaterThan(0);

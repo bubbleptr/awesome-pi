@@ -1,4 +1,4 @@
-export type SortOrder = 'default' | 'stars' | 'downloads' | 'trend';
+export type SortOrder = 'default' | 'newest' | 'stars' | 'downloads' | 'trend';
 export type Filters = { q: string; category: string; sort?: SortOrder };
 export type SearchableResource = { searchText: string; categories: string[]; kind: string };
 export type SortableResource = {
@@ -6,9 +6,10 @@ export type SortableResource = {
   stars: number | null;
   downloads: number | null;
   trend: number | null;
+  added?: string | null;
 };
 
-const VALID_SORTS = new Set<SortOrder>(['default', 'stars', 'downloads', 'trend']);
+const VALID_SORTS = new Set<SortOrder>(['default', 'newest', 'stars', 'downloads', 'trend']);
 
 function compareDescNullLast(a: number | null, b: number | null): number {
   if (a === b) return 0;
@@ -17,10 +18,22 @@ function compareDescNullLast(a: number | null, b: number | null): number {
   return b - a;
 }
 
+function compareDateDescNullLast(a: string | null | undefined, b: string | null | undefined): number {
+  const left = a || null;
+  const right = b || null;
+  if (left === right) return 0;
+  if (left === null) return 1;
+  if (right === null) return -1;
+  return right.localeCompare(left);
+}
+
 export function sortResources<T extends SortableResource>(resources: readonly T[], sort: SortOrder = 'default'): T[] {
   const copy = [...resources];
   if (sort === 'default') return copy.sort((a, b) => a.index - b.index);
   return copy.sort((a, b) => {
+    if (sort === 'newest') {
+      return compareDateDescNullLast(a.added, b.added) || a.index - b.index;
+    }
     if (sort === 'stars') {
       return compareDescNullLast(a.stars, b.stars) || a.index - b.index;
     }

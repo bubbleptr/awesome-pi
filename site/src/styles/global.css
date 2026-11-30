@@ -228,6 +228,17 @@ h1 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.35rem); line-height: 1.15; lett
 
 .resource-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 12px; }
 .resource-categories { display: flex; flex-wrap: wrap; gap: 6px; }
+.resource-new {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: oklch(94.5% .045 80);
+  color: oklch(43% .09 70);
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
 .resource-kind { padding: 2px 8px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); font-size: .72rem; font-weight: 500; line-height: 1.5; }
 .resource-tag { padding: 2px 8px; border-radius: 5px; background: #f1f4f2; color: #5f6f64; font-size: .72rem; line-height: 1.5; }
 
