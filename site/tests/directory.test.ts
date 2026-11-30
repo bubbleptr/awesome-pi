@@ -306,6 +306,39 @@ describe('directory interactions', () => {
     expect(cmdK.defaultPrevented).toBe(true);
     expect(win.document.activeElement).toBe(input);
   });
+
+  test('shows total count alone when unfiltered and filtered-of-total when a filter is active', () => {
+    const enWin = setup('/');
+    const enCount = enWin.document.querySelector('#result-count')!;
+    expect(enCount.textContent).toBe('2 resources');
+
+    enWin.document.querySelector<HTMLAnchorElement>('[data-category="themes"]')!.click();
+    expect(enCount.textContent).toBe('1 of 2 resources');
+
+    enWin.document.querySelector<HTMLAnchorElement>('[data-category="all"]')!.click();
+    expect(enCount.textContent).toBe('2 resources');
+
+    const zhWin = new Window({ url: 'https://example.com/zh/' });
+    windows.push(zhWin);
+    zhWin.document.body.innerHTML = `
+      <main data-directory data-interactions data-locale="zh" data-surface="home" data-total="2">
+        <input id="search" type="search"><button id="clear-search">清除</button>
+        <select id="mobile-category"><option value="all">全部</option><option value="themes">主题</option></select>
+        <a data-category="all" href="/zh/">全部资源</a><a data-category="themes" href="?category=themes">主题</a>
+        <h2 id="results-heading">全部资源</h2><span id="result-count"></span>
+        <p id="empty-state" hidden><button data-reset>重置</button></p>
+        <a data-language href="/">English</a>
+        <article data-resource data-kind="packages" data-categories="web-access-search" data-search="search"></article>
+        <article data-resource data-kind="themes" data-categories="dark-themes" data-search="theme"></article>
+      </main>`;
+    initializeDirectory(zhWin.document as unknown as Document, zhWin as unknown as globalThis.Window);
+    const zhCount = zhWin.document.querySelector('#result-count')!;
+    expect(zhCount.textContent).toBe('2 项资源');
+    const zhInput = zhWin.document.querySelector<HTMLInputElement>('#search')!;
+    zhInput.value = 'theme';
+    zhInput.dispatchEvent(new zhWin.Event('input'));
+    expect(zhCount.textContent).toBe('1 / 2 项资源');
+  });
 });
 
 describe('content page interactions', () => {

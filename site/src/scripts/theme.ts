@@ -22,7 +22,12 @@ function syncToggle(document: Document, theme: ThemeMode): void {
 }
 
 export function applyTheme(document: Document, theme: ThemeMode): void {
-  document.documentElement.dataset.theme = theme;
+  const root = document.documentElement;
+  root.dataset.themeSwitching = 'true';
+  root.dataset.theme = theme;
+  // Flush style recalculation before re-enabling transitions so theme changes don't cascade unevenly.
+  void root.offsetHeight;
+  delete root.dataset.themeSwitching;
   syncToggle(document, theme);
 }
 
