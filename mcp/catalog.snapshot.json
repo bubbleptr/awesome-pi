@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 146,
+      "count": 147,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -78,7 +78,7 @@
       "name": "Subagents",
       "nameZh": "子代理",
       "kind": "packages",
-      "count": 9,
+      "count": 10,
       "piindexUrl": "https://piindex.dev/?category=subagents",
       "guideUrl": "https://piindex.dev/categories/subagents/"
     },
@@ -1148,6 +1148,37 @@
       "weeklyTrendPercent": 9,
       "piindexUrl": "https://piindex.dev/?q=%40quintinshaw%2Fpi-dynamic-workflows",
       "directoryUrl": "https://piindex.dev/?q=%40quintinshaw%2Fpi-dynamic-workflows",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "gagansd-pi-subagents-1d90eae3",
+      "name": "@gagansd/pi-subagents",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Lightweight subagent extension that runs parallel tasks in separate native Pi sessions, with read-only and edit modes and batched reports. By GaganSD. MIT."
+        ],
+        "zh": [
+          "轻量级子代理扩展，在独立的原生 Pi 会话中并行执行任务，支持只读与可编辑模式，完成后统一返回报告。作者：GaganSD。MIT。"
+        ]
+      },
+      "categories": [
+        "subagents"
+      ],
+      "searchText": " @gagansd/pi-subagents Lightweight subagent extension that runs parallel tasks in separate native Pi sessions, with read-only and edit modes and batched reports. By GaganSD. MIT. 轻量级子代理扩展，在独立的原生 Pi 会话中并行执行任务，支持只读与可编辑模式，完成后统一返回报告。作者：GaganSD。MIT。 Subagents packages pi install npm:@gagansd/pi-subagents 子代理",
+      "projectUrl": "https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-subagents",
+      "repoUrl": "https://github.com/GaganSD/coding-agent-toolkit",
+      "npmPackage": "@gagansd/pi-subagents",
+      "npmUrl": "https://www.npmjs.com/package/@gagansd/pi-subagents",
+      "install": "pi install npm:@gagansd/pi-subagents",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-subagents",
+      "directoryUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-subagents",
       "guideUrl": null,
       "guides": []
     },

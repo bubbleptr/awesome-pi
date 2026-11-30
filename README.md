@@ -110,6 +110,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [roach-pi](https://github.com/tmdgusya/roach-pi) - 严格工程纪律多代理编排套件（clarify→goal→verifier→subagent→review→LSP→MCP）。`pi install git:github.com/tmdgusya/roach-pi`
 - 🔥 [pi-fabric](https://github.com/monotykamary/pi-fabric) - 可编程工具运行时：在受检 TypeScript 里编排核心工具、MCP、agent 与工作流。`pi install npm:pi-fabric`
 - 🔥 [@quintinshaw/pi-dynamic-workflows](https://github.com/QuintinShaw/pi-dynamic-workflows) - 把一次请求扇出到隔离子代理，按任务路由模型并交叉校验。`pi install npm:@quintinshaw/pi-dynamic-workflows`
+- [@gagansd/pi-subagents](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-subagents) - 轻量级子代理扩展，在独立的原生 Pi 会话中并行执行任务，支持只读与可编辑模式，完成后统一返回报告。作者：[GaganSD](https://github.com/GaganSD)。MIT。`pi install npm:@gagansd/pi-subagents`
 
 ---
 
