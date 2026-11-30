@@ -83,6 +83,7 @@ Web search and content fetching packages that give Pi access to internet informa
 - [webfox](https://github.com/mavam/webfox) - Multi-provider web search, page extraction, grounded answers and deep research as a CLI, library and Pi extension; the webfox/durable entry installs the same tools in a Pi Durable host. `pi install npm:webfox`
 - [@keenable/pi-search](https://pi.dev/packages/@keenable/pi-search) - Keenable web search and page fetch as native tools (`keenable_search`, `keenable_fetch`). Keyless by default on a rate-limited public tier; `KEENABLE_API_KEY` lifts the hourly cap. `pi install npm:@keenable/pi-search`
 - [youtube-transcript-skills](https://github.com/tubeagentkit/youtube-transcript-skills) - Agent skill that fetches YouTube video transcripts (available caption languages, optional timestamps) and searches videos and channels through the GetYouTubeTranscript API; needs a paid GetYouTubeTranscript API key (100 free credits on sign-up). `pi install git:github.com/tubeagentkit/youtube-transcript-skills`
+- [@gagansd/pi-web-search](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-web-search) - One tool for web and code search and URL reading, with citations and optional result ranking. No API keys needed by default. By [GaganSD](https://github.com/GaganSD). MIT. `pi install npm:@gagansd/pi-web-search`
 
 ---
 
@@ -110,6 +111,7 @@ Subagent packages for task delegation, parallel execution, and multi-agent orche
 - [roach-pi](https://github.com/tmdgusya/roach-pi) - Strict engineering discipline multi-agent orchestration suite (clarify→goal→verifier→subagent→review→LSP→MCP). `pi install git:github.com/tmdgusya/roach-pi`
 - 🔥 [pi-fabric](https://github.com/monotykamary/pi-fabric) - Programmable tool runtime: compose core tools, MCP, agents, and workflows in checked TypeScript. `pi install npm:pi-fabric`
 - 🔥 [@quintinshaw/pi-dynamic-workflows](https://github.com/QuintinShaw/pi-dynamic-workflows) - Fan one request across isolated subagents, route models per task, and cross-check results. `pi install npm:@quintinshaw/pi-dynamic-workflows`
+- [@gagansd/pi-subagents](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-subagents) - Lightweight subagent extension that runs parallel tasks in separate native Pi sessions, with read-only and edit modes and batched reports. By [GaganSD](https://github.com/GaganSD). MIT. `pi install npm:@gagansd/pi-subagents`
 
 ---
 
