@@ -44,9 +44,9 @@ function organization(): JsonLdNode {
     logo: {
       '@type': 'ImageObject',
       '@id': ids.logo,
-      url: `${SITE}/favicon.svg`,
-      width: 64,
-      height: 64,
+      url: `${SITE}/logo-512.png`,
+      width: 512,
+      height: 512,
     },
     sameAs: [CANONICAL_REPOSITORY],
     contactPoint: {
@@ -57,12 +57,12 @@ function organization(): JsonLdNode {
   };
 }
 
-function person(): JsonLdNode {
+function person(locale: Locale = 'en'): JsonLdNode {
   return {
     '@type': 'Person',
     '@id': ids.person,
     name: 'Kieran',
-    url: `${SITE}/about/`,
+    url: `${SITE}${locale === 'zh' ? '/zh' : ''}/about/`,
     sameAs: [MAINTAINER_GITHUB, MAINTAINER_X],
   };
 }
@@ -89,8 +89,8 @@ function website(): JsonLdNode {
   };
 }
 
-function siteGraph(nodes: JsonLdNode[]): JsonLdGraph {
-  return { '@context': 'https://schema.org', '@graph': [organization(), person(), website(), ...nodes] };
+function siteGraph(locale: Locale, nodes: JsonLdNode[]): JsonLdGraph {
+  return { '@context': 'https://schema.org', '@graph': [organization(), person(locale), website(), ...nodes] };
 }
 
 export function breadcrumbList(url: string, items: ListEntry[]): JsonLdNode {
@@ -133,9 +133,7 @@ export function directoryGraph(input: {
   items: ListEntry[];
 }): JsonLdGraph {
   const list = itemList(input.url, input.items);
-  const crumb = breadcrumbList(input.url, [{ name: 'Pi Index', url: input.url }]);
-  return siteGraph([
-    crumb,
+  return siteGraph(input.locale, [
     list,
     node({
       '@type': 'CollectionPage',
@@ -147,7 +145,6 @@ export function directoryGraph(input: {
       isPartOf: { '@id': ids.website },
       publisher: { '@id': ids.organization },
       dateModified: input.dateModified || undefined,
-      breadcrumb: { '@id': crumb['@id'] },
       mainEntity: { '@id': list['@id'] },
       about: {
         '@type': 'SoftwareApplication',
@@ -163,6 +160,8 @@ export function editorialGraph(input: {
   locale: Locale;
   url: string;
   homeUrl: string;
+  guidesUrl: string;
+  guidesName: string;
   title: string;
   description: string;
   image: string;
@@ -176,6 +175,7 @@ export function editorialGraph(input: {
   const datePublished = dates[0];
   const crumb = breadcrumbList(input.url, [
     { name: 'Pi Index', url: input.homeUrl },
+    { name: input.guidesName, url: input.guidesUrl },
     { name: headline, url: input.url },
   ]);
   if (input.kind === 'packages' && input.software) {
@@ -187,12 +187,27 @@ export function editorialGraph(input: {
       version: versionFromRevision(input.software.revision),
       author: repositoryAuthor(input.software.codeRepository),
     });
-    return siteGraph([
+    const webpageId = `${input.url}#webpage`;
+    const articleId = `${input.url}#article`;
+    return siteGraph(input.locale, [
       crumb,
       software,
       node({
+        '@type': 'WebPage',
+        '@id': webpageId,
+        url: input.url,
+        name: headline,
+        description: input.description,
+        inLanguage: language(input.locale),
+        isPartOf: { '@id': ids.website },
+        publisher: { '@id': ids.organization },
+        breadcrumb: { '@id': crumb['@id'] },
+        mainEntity: { '@id': articleId },
+        dateModified,
+      }),
+      node({
         '@type': 'TechArticle',
-        '@id': `${input.url}#webpage`,
+        '@id': articleId,
         url: input.url,
         headline,
         name: headline,
@@ -204,13 +219,13 @@ export function editorialGraph(input: {
         author: { '@id': ids.person },
         publisher: { '@id': ids.organization },
         isPartOf: { '@id': ids.website },
-        mainEntityOfPage: input.url,
+        mainEntityOfPage: { '@id': webpageId },
         about: { '@id': software['@id'] },
       }),
     ]);
   }
   const list = itemList(input.url, input.items);
-  return siteGraph([
+  return siteGraph(input.locale, [
     crumb,
     list,
     node({
@@ -244,7 +259,7 @@ export function talksIndexGraph(input: {
     { name: input.name, url: input.url },
   ]);
   const dateModified = input.items.map(item => item.uploadedAt).filter((date): date is string => Boolean(date)).sort().at(-1);
-  return siteGraph([
+  return siteGraph(input.locale, [
     crumb,
     list,
     node({
@@ -277,7 +292,7 @@ export function guidesIndexGraph(input: {
     { name: input.name, url: input.url },
   ]);
   const dateModified = sortedDates(input.items.map(item => item.reviewedOn ?? '')).at(-1);
-  return siteGraph([
+  return siteGraph(input.locale, [
     crumb,
     list,
     node({
@@ -297,6 +312,8 @@ export function guidesIndexGraph(input: {
   ]);
 }
 
+export type VideoClip = { name: string; startOffset: number; endOffset: number; url: string };
+
 export function talkGraph(input: {
   locale: Locale;
   url: string;
@@ -311,6 +328,7 @@ export function talkGraph(input: {
   contentUrl?: string;
   embedUrl?: string;
   sourceUrl?: string;
+  clips?: VideoClip[];
 }): JsonLdGraph {
   const headline = pageHeadline(input.title);
   const videoId = `${input.url}#video`;
@@ -319,7 +337,16 @@ export function talkGraph(input: {
     { name: input.indexName, url: input.indexUrl },
     { name: headline, url: input.url },
   ]);
-  return siteGraph([
+  const hasPart = input.clips?.length
+    ? input.clips.map(clip => ({
+        '@type': 'Clip',
+        name: clip.name,
+        startOffset: clip.startOffset,
+        endOffset: clip.endOffset,
+        url: clip.url,
+      }))
+    : undefined;
+  return siteGraph(input.locale, [
     crumb,
     node({
       '@type': 'VideoObject',
@@ -329,11 +356,12 @@ export function talkGraph(input: {
       thumbnailUrl: input.thumbnailUrl,
       uploadDate: input.uploadDate,
       duration: input.durationSeconds && input.durationSeconds > 0 ? `PT${Math.floor(input.durationSeconds)}S` : undefined,
-      contentUrl: input.contentUrl,
+      contentUrl: input.embedUrl ? undefined : input.contentUrl,
       embedUrl: input.embedUrl,
       url: input.url,
       inLanguage: 'en',
       isBasedOn: input.sourceUrl,
+      hasPart,
     }),
     node({
       '@type': 'WebPage',
@@ -363,7 +391,7 @@ export function infoGraph(input: {
     { name: 'Pi Index', url: input.homeUrl },
     { name: input.name, url: input.url },
   ]);
-  return siteGraph([
+  return siteGraph(input.locale, [
     crumb,
     node({
       '@type': input.page === 'about' ? 'AboutPage' : 'WebPage',
