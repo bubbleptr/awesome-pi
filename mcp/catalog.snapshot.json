@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 146,
+      "count": 147,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -168,7 +168,7 @@
       "name": "Background Tasks",
       "nameZh": "后台任务",
       "kind": "packages",
-      "count": 2,
+      "count": 3,
       "piindexUrl": "https://piindex.dev/?category=background-tasks",
       "guideUrl": null
     },
@@ -3963,6 +3963,37 @@
       "weeklyTrendPercent": 86,
       "piindexUrl": "https://piindex.dev/?q=%40spinejit%2Fpi-background-job",
       "directoryUrl": "https://piindex.dev/?q=%40spinejit%2Fpi-background-job",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-async-shell-b0c63525",
+      "name": "pi-async-shell",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Async, background, and interactive shell executions that outlive the turn: session or workspace process ownership, readiness waits without polling, grep-searchable on-disk logs, real PTY keystrokes, and clean process-tree cancellation. Linux and macOS. By Zhuocheng-Lang. MPL-2.0."
+        ],
+        "zh": [
+          "可跨轮次存活的异步、后台与交互式 shell 执行：session 或 workspace 两种进程归属、无需轮询的就绪等待、可用 grep 检索的磁盘日志、真实 PTY 按键输入、整棵进程树的干净取消。支持 Linux 与 macOS。作者：Zhuocheng-Lang。MPL-2.0。"
+        ]
+      },
+      "categories": [
+        "background-tasks"
+      ],
+      "searchText": " pi-async-shell Async, background, and interactive shell executions that outlive the turn: session or workspace process ownership, readiness waits without polling, grep-searchable on-disk logs, real PTY keystrokes, and clean process-tree cancellation. Linux and macOS. By Zhuocheng-Lang. MPL-2.0. 可跨轮次存活的异步、后台与交互式 shell 执行：session 或 workspace 两种进程归属、无需轮询的就绪等待、可用 grep 检索的磁盘日志、真实 PTY 按键输入、整棵进程树的干净取消。支持 Linux 与 macOS。作者：Zhuocheng-Lang。MPL-2.0。 Background Tasks packages pi install npm:pi-async-shell 后台任务",
+      "projectUrl": "https://github.com/Zhuocheng-Lang/pi-async-shell",
+      "repoUrl": "https://github.com/Zhuocheng-Lang/pi-async-shell",
+      "npmPackage": "pi-async-shell",
+      "npmUrl": "https://www.npmjs.com/package/pi-async-shell",
+      "install": "pi install npm:pi-async-shell",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=pi-async-shell",
+      "directoryUrl": "https://piindex.dev/?q=pi-async-shell",
       "guideUrl": null,
       "guides": []
     },
