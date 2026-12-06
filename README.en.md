@@ -268,6 +268,7 @@ Long-running processes that do not block the main conversation.
 
 - [@aliou/pi-processes](https://github.com/aliou/pi-processes) - Background processes that do not block the session: dev servers, test watchers, logs, with a `/ps` panel. `pi install npm:@aliou/pi-processes`
 - [@spinejit/pi-background-job](https://github.com/GhabiX/pi-background-job) - Background jobs and stdout line monitors (`background_job` and `monitor` tools) whose exits and filtered log events wake the agent without polling. By [GhabiX](https://github.com/GhabiX). Apache-2.0. `pi install npm:@spinejit/pi-background-job`
+- [pi-async-shell](https://github.com/Zhuocheng-Lang/pi-async-shell) - Async, background, and interactive shell executions that outlive the turn: session or workspace process ownership, readiness waits without polling, grep-searchable on-disk logs, real PTY keystrokes, and clean process-tree cancellation. Linux and macOS. By [Zhuocheng-Lang](https://github.com/Zhuocheng-Lang). MPL-2.0. `pi install npm:pi-async-shell`
 
 ---
 

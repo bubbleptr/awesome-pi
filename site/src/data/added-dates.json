@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T11:42:57.241Z",
+  "generatedAt": "2026-12-06T14:31:54.364Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@aliou/pi-guardrails|https://github.com/aliou/pi-guardrails": "2026-07-30",
@@ -118,6 +118,7 @@
     "pi-agent-python-sdk|https://github.com/cheenulabs/pi-agent-python-sdk": "2026-10-11",
     "pi-ansi-themes|https://github.com/leblancfg/pi-ansi-themes": "2026-05-30",
     "pi-ask-user|https://pi.dev/packages/pi-ask-user": "2026-05-30",
+    "pi-async-shell|https://github.com/Zhuocheng-Lang/pi-async-shell": "2026-12-06",
     "pi-attachments (qddfxp)|https://github.com/qddfxp/pi-attachments": "2026-10-12",
     "pi-better-web-search|https://github.com/zhexusun10/pi-better-web-search": "2026-10-23",
     "pi-btw|https://github.com/dbachelder/pi-btw": "2026-08-19",

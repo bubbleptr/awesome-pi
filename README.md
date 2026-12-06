@@ -268,6 +268,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 
 - [@aliou/pi-processes](https://github.com/aliou/pi-processes) - 不阻塞会话的后台进程：dev server、test watcher、日志，带 `/ps` 面板。`pi install npm:@aliou/pi-processes`
 - [@spinejit/pi-background-job](https://github.com/GhabiX/pi-background-job) - 后台进程与标准输出监控扩展（`background_job` 与 `monitor` 工具），进程退出或命中过滤的新日志行会自动唤醒智能体，无需轮询等待。作者：[GhabiX](https://github.com/GhabiX)。Apache-2.0。`pi install npm:@spinejit/pi-background-job`
+- [pi-async-shell](https://github.com/Zhuocheng-Lang/pi-async-shell) - 可跨轮次存活的异步、后台与交互式 shell 执行：session 或 workspace 两种进程归属、无需轮询的就绪等待、可用 grep 检索的磁盘日志、真实 PTY 按键输入、整棵进程树的干净取消。支持 Linux 与 macOS。作者：[Zhuocheng-Lang](https://github.com/Zhuocheng-Lang)。MPL-2.0。`pi install npm:pi-async-shell`
 
 ---
 
