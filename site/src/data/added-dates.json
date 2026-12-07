@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T11:42:57.241Z",
+  "generatedAt": "2026-12-07T03:11:58.964Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@aliou/pi-guardrails|https://github.com/aliou/pi-guardrails": "2026-07-30",
@@ -97,6 +97,7 @@
     "gentle-pi|https://pi.dev/packages/gentle-pi": "2026-05-30",
     "goal|https://github.com/mitsuhiko/agent-stuff": "2026-05-30",
     "ha-pi-durable (Hearth Pi)|https://github.com/cosmyo/ha-pi-durable": "2026-10-07",
+    "hardenship|https://github.com/TranHoaiPhu/hardenship": "2026-12-07",
     "hasit/pi-community-themes|https://github.com/hasit/pi-community-themes": "2026-05-30",
     "jayshah5696/pi-agent-extensions|https://github.com/jayshah5696/pi-agent-extensions": "2026-05-30",
     "mitsuhiko/agent-stuff|https://github.com/mitsuhiko/agent-stuff": "2026-05-30",

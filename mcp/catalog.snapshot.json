@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 146,
+      "count": 147,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -96,7 +96,7 @@
       "name": "Security & Permission",
       "nameZh": "安全与权限",
       "kind": "packages",
-      "count": 16,
+      "count": 17,
       "piindexUrl": "https://piindex.dev/?category=security-permission",
       "guideUrl": null
     },
@@ -2306,6 +2306,37 @@
       "weeklyTrendPercent": -36,
       "piindexUrl": "https://piindex.dev/?q=claude-bulkhead",
       "directoryUrl": "https://piindex.dev/?q=claude-bulkhead",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "hardenship-33732967",
+      "name": "hardenship",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Zero-dependency defensive SAST and secret scanner (UTF-8 and UTF-16-LE without printing matched values), dist/ release-artifact gate (sourcemaps, .pyc, .pdb, backups, signatures), STRIDE threat modeler, and 5-layer hardening planner. Ships native Pi tools (hardenship_map, hardenship_scan, hardenship_dist, hardenship_plan), TUI commands (/hardenship-scan, /hardenship-map, /hardenship-dist), 6 skills, and 5 prompt templates. Static analysis only; not a runtime sandbox. By TranHoaiPhu. MIT."
+        ],
+        "zh": [
+          "零依赖防御性静态安全与密钥扫描器（支持 UTF-8 与 UTF-16-LE，且不打印命中的原始密钥）、dist/ 发布产物门禁（检测 sourcemap、.pyc、.pdb、备份文件与签名）、STRIDE 威胁建模与 5 层加固规划。提供原生 Pi 工具（hardenship_map、hardenship_scan、hardenship_dist、hardenship_plan）、TUI 命令（/hardenship-scan、/hardenship-map、/hardenship-dist）、6 个技能与 5 个提示模板。仅做静态分析与打包检查，非运行时沙箱。作者：TranHoaiPhu。MIT。"
+        ]
+      },
+      "categories": [
+        "security-permission"
+      ],
+      "searchText": " hardenship Zero-dependency defensive SAST and secret scanner (UTF-8 and UTF-16-LE without printing matched values), dist/ release-artifact gate (sourcemaps, .pyc, .pdb, backups, signatures), STRIDE threat modeler, and 5-layer hardening planner. Ships native Pi tools (hardenship_map, hardenship_scan, hardenship_dist, hardenship_plan), TUI commands (/hardenship-scan, /hardenship-map, /hardenship-dist), 6 skills, and 5 prompt templates. Static analysis only; not a runtime sandbox. By TranHoaiPhu. MIT. 零依赖防御性静态安全与密钥扫描器（支持 UTF-8 与 UTF-16-LE，且不打印命中的原始密钥）、dist/ 发布产物门禁（检测 sourcemap、.pyc、.pdb、备份文件与签名）、STRIDE 威胁建模与 5 层加固规划。提供原生 Pi 工具（hardenship_map、hardenship_scan、hardenship_dist、hardenship_plan）、TUI 命令（/hardenship-scan、/hardenship-map、/hardenship-dist）、6 个技能与 5 个提示模板。仅做静态分析与打包检查，非运行时沙箱。作者：TranHoaiPhu。MIT。 Security & Permission packages pi install npm:hardenship 安全与权限",
+      "projectUrl": "https://github.com/TranHoaiPhu/hardenship",
+      "repoUrl": "https://github.com/TranHoaiPhu/hardenship",
+      "npmPackage": "hardenship",
+      "npmUrl": "https://www.npmjs.com/package/hardenship",
+      "install": "pi install npm:hardenship",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=hardenship",
+      "directoryUrl": "https://piindex.dev/?q=hardenship",
       "guideUrl": null,
       "guides": []
     },

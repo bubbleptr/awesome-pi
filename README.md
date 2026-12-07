@@ -159,6 +159,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [cc-safety-net](https://github.com/kenryu42/cc-safety-net) - 在工具调用执行前拦截破坏性 Git 与文件系统命令，例如 `git reset --hard` 和 `rm -rf`，并阻止访问 SSH 密钥、`.env` 文件等机密。按命令的实际行为判断，`bash -c` 中的命令同样会被检查；本身不是沙箱。`pi install npm:cc-safety-net`
 - [pi-github-app-auth](https://github.com/tonyputi/pi-github-app-auth) - 为 Pi Agent 的 `bash` 工具中的 `git` 和 `gh` 命令提供独立的 GitHub App 身份与短期安装令牌，不更改个人终端凭据。作者：[tonyputi](https://github.com/tonyputi)。`pi install npm:pi-github-app-auth`
 - [claude-bulkhead](https://github.com/dooly6276/claude-bulkhead) - Pi 扩展（`pi/extension.js`，同一套检查也作为 Claude Code、Codex 插件提供），在 Pi 执行 bash 命令前读取命令文本，拦截无法撤销的命令并给出原因和安全写法，例如变量可能为空的 `rm -rf $D/`、`rsync --delete`，以及 `pkill -f node` 误伤其他会话。无依赖，只检查命令文本，不检查脚本内部的删除，也不是沙箱。作者：[dooly6276](https://github.com/dooly6276)。`pi install npm:claude-bulkhead`
+- [hardenship](https://github.com/TranHoaiPhu/hardenship) - 零依赖防御性静态安全与密钥扫描器（支持 UTF-8 与 UTF-16-LE，且不打印命中的原始密钥）、`dist/` 发布产物门禁（检测 sourcemap、`.pyc`、`.pdb`、备份文件与签名）、STRIDE 威胁建模与 5 层加固规划。提供原生 Pi 工具（`hardenship_map`、`hardenship_scan`、`hardenship_dist`、`hardenship_plan`）、TUI 命令（`/hardenship-scan`、`/hardenship-map`、`/hardenship-dist`）、6 个技能与 5 个提示模板。仅做静态分析与打包检查，非运行时沙箱。作者：[TranHoaiPhu](https://github.com/TranHoaiPhu)。MIT。`pi install npm:hardenship`
 
 ---
 
