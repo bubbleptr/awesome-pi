@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T11:42:57.241Z",
+  "generatedAt": "2026-12-07T05:17:56.625Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@aliou/pi-guardrails|https://github.com/aliou/pi-guardrails": "2026-07-30",
@@ -196,6 +196,7 @@
     "pi-webman|https://github.com/steelburn/pi-webman": "2026-10-25",
     "pi-workstation|https://github.com/marv1nnnnn/pi-workstation": "2026-05-30",
     "pitago|https://github.com/cavaldos/pitago": "2026-10-11",
+    "Pots|https://github.com/Crokily/pi-durable-bot": "2026-12-07",
     "review|https://github.com/mitsuhiko/agent-stuff": "2026-05-30",
     "roach-pi|https://github.com/tmdgusya/roach-pi": "2026-05-30",
     "roamgate|https://github.com/powerfooI/roamgate": "2026-10-07",
