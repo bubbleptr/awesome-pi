@@ -30,6 +30,7 @@ pi list
 
 - [Packages](#packages)
   - [Web Access & Search](#web-access--search)
+  - [Creative & Media](#creative--media)
   - [MCP Adapter](#mcp-adapter)
   - [Subagents](#subagents)
   - [UI Enhancement](#ui-enhancement)
@@ -83,6 +84,14 @@ Web search and content fetching packages that give Pi access to internet informa
 - [webfox](https://github.com/mavam/webfox) - Multi-provider web search, page extraction, grounded answers and deep research as a CLI, library and Pi extension; the webfox/durable entry installs the same tools in a Pi Durable host. `pi install npm:webfox`
 - [@keenable/pi-search](https://pi.dev/packages/@keenable/pi-search) - Keenable web search and page fetch as native tools (`keenable_search`, `keenable_fetch`). Keyless by default on a rate-limited public tier; `KEENABLE_API_KEY` lifts the hourly cap. `pi install npm:@keenable/pi-search`
 - [youtube-transcript-skills](https://github.com/tubeagentkit/youtube-transcript-skills) - Agent skill that fetches YouTube video transcripts (available caption languages, optional timestamps) and searches videos and channels through the GetYouTubeTranscript API; needs a paid GetYouTubeTranscript API key (100 free credits on sign-up). `pi install git:github.com/tubeagentkit/youtube-transcript-skills`
+
+---
+
+### Creative & Media
+
+Pi packages for image and video creation workflows.
+
+- [kling-ai-pi](https://pi.dev/packages/kling-ai-pi) - Kling AI image and video generation for Pi, with a remote MCP connection, reusable creation skills, task lookup, and Global/China region support. `pi install npm:kling-ai-pi`
 
 ---
 
