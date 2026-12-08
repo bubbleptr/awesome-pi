@@ -166,7 +166,7 @@ Security and permission control packages.
 
 Development tools and code intelligence packages.
 
-- [pi-coding-harness](https://github.com/0xZeus1111/pi-harness) - Unofficial quality-gate harness template for the pi coding agent: exit-code verification gates (done = verify exit 0, not the agent's word), human-approval trails, guardrail memory, tool-call interception. Ships AGENTS.md + skills + scripts as one copy-in template. `pi install npm:pi-coding-harness`
+- [pi-coding-harness](https://github.com/0xZeus1111/pi-coding-harness) - Unofficial quality-gate harness template for the pi coding agent: exit-code verification gates (done = verify exit 0, not the agent's word), human-approval trails, guardrail memory, tool-call interception. Ships AGENTS.md + skills + scripts as one copy-in template. `pi install npm:pi-coding-harness`
 - [pi-jev (TheoOliveira)](https://github.com/TheoOliveira/pi-jev) - Task-based tool and Skill selection with Jev, plus structured judgments. Automatic routing is off by default; Jev requests require `TYPESAFE_API_KEY` or a local key file. `pi install npm:pi-jev`
 - [pi-jev-code](https://github.com/KamilPostrozny/pi-jev-code) - Single-agent Jev search ranking, pre-edit checks, and task-baseline diff review. Requires Pi 0.85+, Node 20+, and TYPESAFE_API_KEY. Clone the repository and run its install.sh first; replace the path below with that checkout. `pi install /absolute/path/to/pi-jev-code`
 - 🔥 [pi-lens](https://github.com/apmantza/pi-lens) - Real-time code feedback — LSP, linters, formatters, type checking, structural analysis. `pi install npm:pi-lens`

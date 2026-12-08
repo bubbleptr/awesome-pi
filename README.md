@@ -166,7 +166,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 
 开发工具与代码智能 Package。
 
-- [pi-coding-harness](https://github.com/0xZeus1111/pi-harness) - 非官方质量闸门 harness 模板：退出码验证闸门（完成 = verify exit 0，不由 agent 说了算）、人工审批留痕、护栏记忆、工具调用拦截；AGENTS.md + skills + scripts 整套拷入即用。`pi install npm:pi-coding-harness`
+- [pi-coding-harness](https://github.com/0xZeus1111/pi-coding-harness) - 非官方质量闸门 harness 模板：退出码验证闸门（完成 = verify exit 0，不由 agent 说了算）、人工审批留痕、护栏记忆、工具调用拦截；AGENTS.md + skills + scripts 整套拷入即用。`pi install npm:pi-coding-harness`
 - [pi-jev (TheoOliveira)](https://github.com/TheoOliveira/pi-jev) - 基于 Jev 按任务选择工具与 Skill，并提供结构化判定。自动路由默认关闭；Jev 请求需要 `TYPESAFE_API_KEY` 或本地 Key 文件。`pi install npm:pi-jev`
 - [pi-jev-code](https://github.com/KamilPostrozny/pi-jev-code) - 单 Agent 的 Jev 搜索重排、编辑前检查和任务基线 diff 审查。需要 Pi 0.85+、Node 20+ 和 TYPESAFE_API_KEY；先克隆仓库并运行其中的 install.sh，再将下方路径替换为本地目录。`pi install /absolute/path/to/pi-jev-code`
 - 🔥 [pi-lens](https://github.com/apmantza/pi-lens) - 实时代码反馈——LSP、linter、formatter、类型检查、结构分析。`pi install npm:pi-lens`
