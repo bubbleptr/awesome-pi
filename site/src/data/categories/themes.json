@@ -1,0 +1,346 @@
+{
+  "slug": "themes",
+  "title": {
+    "en": "Best Pi Themes & Auto-Sync Compared (2026)",
+    "zh": "Pi 主题选型：深浅配色、主题合集与自动切换"
+  },
+  "description": {
+    "en": "Compare Pi Coding Agent themes: built-in system & light/dark mode vs Tokyo Night, Catppuccin, 65-theme packs, ANSI & time-based sync.",
+    "zh": "对比 Pi 内置自适应主题与社区方案：Tokyo Night、Catppuccin 四色系、65 款主题合集、ANSI 继承与定时切换。"
+  },
+  "intro": {
+    "en": [
+      "Before installing a theme package, check what Pi includes natively: the default system theme queries your terminal’s foreground, background, and 16 ANSI colors while keeping at least 4.5:1 WCAG text contrast, and setting \"theme\": \"light/dark\" automatically switches between any light and dark pair when your terminal reports appearance changes.",
+      "Community theme packages make sense when you want a specific truecolor palette, a large curated pack, a custom startup header, or environment-variable and clock-based switching in terminals or SSH/tmux sessions that do not report appearance."
+    ],
+    "zh": [
+      "安装社区主题前，可以先看 Pi 的内置能力：默认的 system 主题会读取终端前景色、背景色与 16 个 ANSI 色彩，并在保障正文至少 4.5:1 WCAG 对比度的前提下自动生成配色；将配置设为 \"theme\": \"light/dark\" 时，只要终端上报明暗变化即可原生自动切换。",
+      "如果你想要特定的真彩色调、一次配齐多款主题、自定义启动页眉，或者在 SSH/tmux 等不上报系统明暗的终端里按环境变量与时间自动切换，再按需选择对应的社区包。"
+    ]
+  },
+  "sections": [
+    {
+      "id": "built-in-first",
+      "title": {
+        "en": "Built-in system & light/dark mode vs community packages",
+        "zh": "内置自适应主题与社区扩展的分工"
+      },
+      "paragraphs": {
+        "en": [
+          "Pi’s built-in system theme adapts to your terminal palette, and any two installed themes can be paired as \"lightTheme/darkTheme\" in settings.json or passed once via pi --use-theme light/dark.",
+          "Because Pi now handles terminal appearance notifications natively, older ANSI wrappers such as pi-terminal-theme have been sunsetted upstream. Use pi-theme-switcher only when you need PI_AGENT_THEME, THEME_MODE, or clock-based schedules rather than terminal appearance events."
+        ],
+        "zh": [
+          "Pi 内置的 system 主题会自动贴合终端本身配色，任意两套已安装主题都可以用 \"浅色/深色\" 的格式写进 settings.json 自动联动，或通过 pi --use-theme light/dark 临时试用。",
+          "正因为 Pi 已原生支持跟随终端明暗变化，pi-terminal-theme 等早期适配包已在上游标记落幕。只有当你需要通过 PI_AGENT_THEME、THEME_MODE 或系统时钟定时切换时，才需要 pi-theme-switcher 这类定时切换扩展。"
+        ]
+      }
+    },
+    {
+      "id": "pure-vs-extension",
+      "title": {
+        "en": "Pure theme JSONs vs packages with executable extensions",
+        "zh": "纯 JSON 主题与附带可执行扩展的区别"
+      },
+      "paragraphs": {
+        "en": [
+          "@sherif-fanous/pi-catppuccin ships static theme JSON files only, with zero runtime JS/TS hooks. @victor-software-house/pi-curated-themes likewise ships static JSON themes plus one local Ghostty-adaptation skill and no runtime extension.",
+          "By contrast, pi-tokyo-night bundles extensions/tokyo-night-header.ts, which replaces Pi’s default startup header on session_start (reversible via /default-header), and pi-theme-switcher runs a 60-second polling timer in TUI sessions. Review extension code when you only expected colors."
+        ],
+        "zh": [
+          "@sherif-fanous/pi-catppuccin 仅包含静态主题 JSON，没有任何运行时 JS/TS 钩子；@victor-software-house/pi-curated-themes 也只包含静态主题 JSON 与一个本地主题转换 Skill，不注入运行时代码。",
+          "相比之下，pi-tokyo-night 附带了 extensions/tokyo-night-header.ts，会在 session_start 时替换默认顶部页眉（可通过 /default-header 恢复）；pi-theme-switcher 则会在 TUI 会话中启动 60 秒轮询定时器。只想改配色时应先确认包内是否带扩展代码。"
+        ]
+      }
+    },
+    {
+      "id": "collisions-and-ansi",
+      "title": {
+        "en": "Theme name collisions, truecolor, and ANSI slots",
+        "zh": "名称冲突、真彩色与 ANSI 槽位陷阱"
+      },
+      "paragraphs": {
+        "en": [
+          "Pi requires every loaded theme name to be unique and reports duplicate names as resource collisions. Installing both @sherif-fanous/pi-catppuccin and @victor-software-house/pi-curated-themes collides on catppuccin-mocha.",
+          "Fixed hex palettes require a truecolor terminal for intended shades and are approximated on 256-color terminals. For ANSI-based themes, pi-terminal-theme’s terminal-tinted variant reads palette indices 16..23; if your terminal does not remap those slots, xterm’s 256-color cube can make panel backgrounds harsh or unreadable."
+        ],
+        "zh": [
+          "Pi 要求所有已加载主题的 name 必须唯一，同名会触发资源冲突提示。例如同时安装 @sherif-fanous/pi-catppuccin 与 @victor-software-house/pi-curated-themes 会在 catppuccin-mocha 上冲突。",
+          "固定 Hex 配色依赖支持真彩色的终端，256 色终端会做近似降级。若选用 ANSI 主题，pi-terminal-theme 中的 terminal-tinted 会读取 16..23 号调色板槽位；如果终端没有重映射这些槽位，xterm 256 色立方体可能导致面板背景刺眼或难以辨认。"
+        ]
+      }
+    },
+    {
+      "id": "verify",
+      "title": {
+        "en": "Preview a theme before saving settings",
+        "zh": "先临时预览，再写入配置"
+      },
+      "paragraphs": {
+        "en": [
+          "Use --use-theme to test a single theme or a light/dark pair for one invocation without modifying ~/.pi/agent/settings.json, or select it interactively in /settings.",
+          "Theme names cannot contain / because Pi reserves that character for automatic light/dark pairs."
+        ],
+        "zh": [
+          "建议先用 --use-theme 单次预览单主题或浅/深配对，确认在当前终端的对比度满意后再写入 ~/.pi/agent/settings.json 或在 /settings 中保存。",
+          "注意主题名称中不能包含 /，Pi 将该字符保留用于自动明暗配对语法。"
+        ]
+      },
+      "code": "pi --use-theme catppuccin-latte/catppuccin-mocha\n\n# ~/.pi/agent/settings.json\n{\n  \"theme\": \"catppuccin-latte/catppuccin-mocha\"\n}"
+    }
+  ],
+  "resources": [
+    {
+      "name": "pi-tokyo-night",
+      "summary": {
+        "en": "Tokyo Night dark palette (51 tokens) paired with a custom ASCII header extension.",
+        "zh": "Tokyo Night 深蓝配色（51 个色彩 Token）并附带自定义 ASCII 页眉扩展。"
+      },
+      "mechanism": {
+        "en": "Provides themes/tokyo-night.json (#1a1b26 background, #7aa2f7 accent, plus HTML export colors) and extensions/tokyo-night-header.ts, which calls ctx.ui.setHeader on session_start and registers /default-header.",
+        "zh": "同时提供 themes/tokyo-night.json（#1a1b26 背景、#7aa2f7 主强调色及 HTML 导出背景）与 extensions/tokyo-night-header.ts，在 session_start 时调用 ctx.ui.setHeader 替换顶部页眉并注册 /default-header。"
+      },
+      "prerequisites": {
+        "en": "Pi TUI with truecolor recommended for exact hex rendering.",
+        "zh": "建议使用支持真彩色的终端运行 Pi TUI 以还原 Hex 色彩。"
+      },
+      "limitations": {
+        "en": "Dark-only (no light variant). Despite README wording claiming automatic activation on install, tokyo-night-header.ts does not call setTheme; select tokyo-night in /settings or settings.json. Ships executable extension code alongside the theme JSON and omits explicit appearance and optional scrollbar/searchMatch fields.",
+        "zh": "仅提供深色版。尽管 README 称安装即自动生效，但源码中 tokyo-night-header.ts 并未调用 setTheme，仍需在 /settings 或 settings.json 中选用 tokyo-night。除主题 JSON 外还包含可执行扩展代码，且未显式声明 appearance 与部分可选槽位。"
+      },
+      "verification": {
+        "date": "2026-11-30",
+        "revision": "v1.0.0 · f1921b6dfc9b6cc851d8de94e09e308e685cf4be",
+        "status": "source-reviewed",
+        "sources": [
+          {
+            "label": "Theme token definitions",
+            "url": "https://github.com/MitoroMisaka/pi-tokyo-night/blob/f1921b6dfc9b6cc851d8de94e09e308e685cf4be/themes/tokyo-night.json"
+          },
+          {
+            "label": "Custom header extension",
+            "url": "https://github.com/MitoroMisaka/pi-tokyo-night/blob/f1921b6dfc9b6cc851d8de94e09e308e685cf4be/extensions/tokyo-night-header.ts"
+          },
+          {
+            "label": "Package manifest",
+            "url": "https://github.com/MitoroMisaka/pi-tokyo-night/blob/f1921b6dfc9b6cc851d8de94e09e308e685cf4be/package.json"
+          }
+        ]
+      },
+      "dataSent": {
+        "en": "None. Local theme JSON and local TUI header rendering only.",
+        "zh": "不外发数据。仅在本地加载主题 JSON 并渲染终端页眉。"
+      },
+      "failure": {
+        "en": "If the custom header clashes with terminal width (<60 cols), it drops the right-hand decoration box and renders the logo alone. Run /default-header to restore Pi’s built-in header.",
+        "zh": "终端宽度小于 60 列时会自动隐藏右侧装饰框仅保留标志；执行 /default-header 可恢复 Pi 默认页眉。"
+      }
+    },
+    {
+      "name": "@sherif-fanous/pi-catppuccin",
+      "summary": {
+        "en": "Pure theme package with all four Catppuccin flavors (Latte light + 3 dark).",
+        "zh": "纯 JSON 主题包，完整收录 Catppuccin 四种风味（浅色 Latte 与三款深色）。"
+      },
+      "mechanism": {
+        "en": "Theme-only package (pi.themes: [\"./themes\"], no JS/TS extensions) shipping catppuccin-latte (light), catppuccin-frappe, catppuccin-macchiato, and catppuccin-mocha (dark) with explicit appearance, optional UI tokens, and HTML export colors.",
+        "zh": "纯主题包（pi.themes: [\"./themes\"]，无任何 JS/TS 扩展），提供 catppuccin-latte（浅色）、catppuccin-frappe、catppuccin-macchiato 与 catppuccin-mocha（深色），显式声明 appearance、可选 UI 槽位与 HTML 导出色。"
+      },
+      "prerequisites": {
+        "en": "Pi. Pairs directly with Pi’s built-in \"theme\": \"catppuccin-latte/catppuccin-mocha\" automatic mode without an extra sync extension.",
+        "zh": "仅需 Pi。可直接搭配 Pi 原生的 \"theme\": \"catppuccin-latte/catppuccin-mocha\" 实现明暗自动切换，无需额外同步扩展。"
+      },
+      "limitations": {
+        "en": "Fixed hex palettes require truecolor terminals for accurate pastel tones and approximate on 256-color terminals. Note: the directory’s one-line summary highlights Mocha, whereas the actual v0.3.0 package includes all four flavors.",
+        "zh": "固定 Hex 调色板需真彩色终端以还原柔和过渡，256 色终端会近似映射。注：目录简述仅提及 Mocha，实际 v0.3.0 包内完整包含四种风味（含浅色 Latte）。"
+      },
+      "verification": {
+        "date": "2026-11-30",
+        "revision": "v0.3.0 · 8074c2df9d2f8e3126e610b7d36286dd119615ba",
+        "status": "source-reviewed",
+        "sources": [
+          {
+            "label": "Mocha dark theme",
+            "url": "https://github.com/sherif-fanous/pi-catppuccin/blob/8074c2df9d2f8e3126e610b7d36286dd119615ba/themes/catppuccin-mocha.json"
+          },
+          {
+            "label": "Latte light theme",
+            "url": "https://github.com/sherif-fanous/pi-catppuccin/blob/8074c2df9d2f8e3126e610b7d36286dd119615ba/themes/catppuccin-latte.json"
+          },
+          {
+            "label": "Package manifest",
+            "url": "https://github.com/sherif-fanous/pi-catppuccin/blob/8074c2df9d2f8e3126e610b7d36286dd119615ba/package.json"
+          }
+        ]
+      },
+      "dataSent": {
+        "en": "None. Static theme JSON files only; zero executable code.",
+        "zh": "不外发数据。仅含静态主题 JSON 文件，无可执行代码。"
+      },
+      "failure": {
+        "en": "Validated by Pi at startup and /reload. Installing another package that also defines catppuccin-mocha (such as @victor-software-house/pi-curated-themes) triggers a Pi resource collision warning.",
+        "zh": "由 Pi 在启动和 /reload 时校验 JSON；若同时安装同样定义 catppuccin-mocha 的包（如 @victor-software-house/pi-curated-themes），会触发名称冲突警告。"
+      }
+    },
+    {
+      "name": "@victor-software-house/pi-curated-themes",
+      "summary": {
+        "en": "65 dark iTerm2-adapted themes mapped semantically to Pi’s 51 color tokens.",
+        "zh": "65 款源自 iTerm2 的深色主题合集，按语义角色映射 Pi 的 51 个色彩槽位。"
+      },
+      "mechanism": {
+        "en": "Pure theme pack plus one skill (pi.themes: [\"./themes\"], pi.skills: [\"./skills\"], no runtime extension). Derives semantic roles (green/teal success, red error, amber warning with ≥25° hue separation) and leaves text/userMessageText as \"\" to inherit terminal foreground.",
+        "zh": "纯主题合集外加一个技能文件（pi.themes: [\"./themes\"]、pi.skills: [\"./skills\"]，无运行时扩展）。按语义规则映射成功/错误/警告色相（保障至少 25° 间隔），并将 text/userMessageText 留空以继承终端前景色。"
+      },
+      "prerequisites": {
+        "en": "Pi. The repository’s optional local preview TUI (mise run preview) uses mise and Bun, while installing the npm package into Pi needs only Pi.",
+        "zh": "安装到 Pi 仅需 Pi 本身。仓库内可选的交互式预览脚本（mise run preview）额外依赖 mise 与 Bun。"
+      },
+      "limitations": {
+        "en": "Dark-only collection (all 65 shipped JSON themes are dark, so automatic light/dark pairing requires another light theme). Adds 65 entries to /settings and automatically exposes its bundled adapt-ghostty-theme-to-pi skill.",
+        "zh": "仅收录深色主题（包内 65 个 JSON 均为深色，自动明暗切换需另配浅色主题）。会在 /settings 中增加 65 个选项，且会同时加载附带的 adapt-ghostty-theme-to-pi 技能。"
+      },
+      "verification": {
+        "date": "2026-11-30",
+        "revision": "v0.2.1 · ac8e0c8e890a8ee6ae926c6a195f16b9f0033bbb",
+        "status": "source-reviewed",
+        "sources": [
+          {
+            "label": "Package manifest and bundled assets",
+            "url": "https://github.com/victor-software-house/pi-curated-themes/blob/ac8e0c8e890a8ee6ae926c6a195f16b9f0033bbb/package.json"
+          },
+          {
+            "label": "Semantic mapping rules and theme list",
+            "url": "https://github.com/victor-software-house/pi-curated-themes/blob/ac8e0c8e890a8ee6ae926c6a195f16b9f0033bbb/README.md"
+          },
+          {
+            "label": "Sample generated theme (adwaita-dark)",
+            "url": "https://github.com/victor-software-house/pi-curated-themes/blob/ac8e0c8e890a8ee6ae926c6a195f16b9f0033bbb/themes/adwaita-dark.json"
+          }
+        ]
+      },
+      "dataSent": {
+        "en": "None. Static theme JSON files and a local skill markdown file; no network calls.",
+        "zh": "不外发数据。仅包含静态主题 JSON 与本地技能文档，无网络调用。"
+      },
+      "failure": {
+        "en": "Collides with standalone theme packages sharing the same slug (such as catppuccin-mocha or flexoki-dark). Invalid or missing custom terminal foreground falls back to Pi’s theme defaults.",
+        "zh": "与单独安装且同名的主题包（如 catppuccin-mocha、flexoki-dark）同时启用时会触发 Pi 重名冲突提示。"
+      }
+    },
+    {
+      "name": "pi-terminal-theme",
+      "summary": {
+        "en": "ANSI 0..15 terminal-palette theme plus optional slots 16..23 tinted variant.",
+        "zh": "基于终端 ANSI 0..15 调色板的极简主题（含 16..23 扩展槽位版本）。"
+      },
+      "mechanism": {
+        "en": "Pure theme package shipping terminal (maps UI tokens directly to ANSI indices 0..15 and \"\" default backgrounds) and terminal-tinted (adds indices 16..23 for message, tool, and selection backgrounds).",
+        "zh": "纯主题 JSON 包，包含 terminal（直接映射到 ANSI 0..15 且将消息/工具背景留空 \"\"）和 terminal-tinted（额外将 16..23 号色用于面板背景与工具标题）。"
+      },
+      "prerequisites": {
+        "en": "Pi and Node.js >= 20. terminal-tinted additionally requires a terminal profile that remaps palette slots 16..23.",
+        "zh": "需要 Pi 与 Node.js >= 20；其中 terminal-tinted 额外要求终端重映射了 16..23 号调色板。"
+      },
+      "limitations": {
+        "en": "Sunsetted upstream: the README recommends Pi >= 0.79.7’s native light/dark pairing instead (and Pi’s built-in system theme already checks contrast against terminal colors). Keep this only when you want raw ANSI 0..15 mapping without Pi’s contrast adjustment.",
+        "zh": "上游已发布落幕说明：README 建议改用 Pi >= 0.79.7 原生的浅/深配对（Pi 内置 system 主题也已支持自动对比度适配）。仅在明确需要无对比度改写的原生 ANSI 0..15 映射时选用。"
+      },
+      "verification": {
+        "date": "2026-11-30",
+        "revision": "v0.2.0 · 3bd1c02162d73b9af0c96a6cef59bc230b90c999",
+        "status": "source-reviewed",
+        "sources": [
+          {
+            "label": "Sunset notice and slot 16..23 warning",
+            "url": "https://github.com/mavam/pi-terminal-theme/blob/3bd1c02162d73b9af0c96a6cef59bc230b90c999/README.md"
+          },
+          {
+            "label": "ANSI 0..15 terminal theme",
+            "url": "https://github.com/mavam/pi-terminal-theme/blob/3bd1c02162d73b9af0c96a6cef59bc230b90c999/themes/terminal.json"
+          },
+          {
+            "label": "Custom-slot terminal-tinted theme",
+            "url": "https://github.com/mavam/pi-terminal-theme/blob/3bd1c02162d73b9af0c96a6cef59bc230b90c999/themes/terminal-tinted.json"
+          }
+        ]
+      },
+      "dataSent": {
+        "en": "None. Static theme JSON files only.",
+        "zh": "不外发数据。仅包含静态主题 JSON 文件。"
+      },
+      "failure": {
+        "en": "On terminals without custom slots 16..23, terminal-tinted resolves against the default xterm 256-color cube, which can produce harsh or unreadable panel backgrounds; switch to terminal instead.",
+        "zh": "在未重映射 16..23 槽位的终端中，terminal-tinted 会退回到 xterm 256 色立方体，导致面板背景刺眼或难以阅读，此时应切回 terminal。"
+      }
+    },
+    {
+      "name": "pi-theme-switcher",
+      "summary": {
+        "en": "Switches dark or light themes by env vars (PI_AGENT_THEME / THEME_MODE) or time of day.",
+        "zh": "按环境变量（PI_AGENT_THEME / THEME_MODE）或系统时段自动切换深浅主题。"
+      },
+      "mechanism": {
+        "en": "TUI extension evaluating PI_AGENT_THEME (dark/light) -> THEME_MODE (night/day) -> local clock (nightStart 23 to nightEnd 7) on session_start and every 60 seconds via setInterval(...).unref(), applying darkTheme/lightTheme with ctx.ui.setTheme. Skips RPC, print, and JSON sessions.",
+        "zh": "TUI 扩展在 session_start 时及每 60 秒轮询一次，按 PI_AGENT_THEME（dark/light）→ THEME_MODE（night/day）→ 本地时间段（默认 23–7 点为夜间）判定模式，再通过 ctx.ui.setTheme 应用配置的 darkTheme/lightTheme。非 TUI 模式（RPC/print/JSON）自动跳过。"
+      },
+      "prerequisites": {
+        "en": "Pi >= 0.86.0 < 2.0.0 in interactive TUI mode. Global configuration lives at <agent-dir>/theme-switcher.json.",
+        "zh": "需要 Pi >= 0.86.0 < 2.0.0 交互式 TUI 模式。全局配置路径为 <agent-dir>/theme-switcher.json。"
+      },
+      "limitations": {
+        "en": "Config path discrepancy: README documents .pi/theme-switcher.json for project-local config, whereas src/config.ts actually reads .pi/agent/theme-switcher.json. Does not subscribe to OS/terminal appearance events; prefer Pi’s native \"theme\": \"light/dark\" when your terminal supports appearance reports.",
+        "zh": "配置路径差异：README 将项目级配置写为 .pi/theme-switcher.json，但源码 src/config.ts 实际读取 .pi/agent/theme-switcher.json。不监听系统/终端外观事件；终端支持上报明暗时优先用 Pi 原生 \"light/dark\" 配对。"
+      },
+      "verification": {
+        "date": "2026-11-30",
+        "revision": "v1.3.0 · 2f30c28ab56dc239144a07ecd1207d02b6c2e71b",
+        "status": "source-reviewed",
+        "sources": [
+          {
+            "label": "Session lifecycle and 60s polling",
+            "url": "https://github.com/milanglacier/pi-theme-switcher/blob/2f30c28ab56dc239144a07ecd1207d02b6c2e71b/index.ts"
+          },
+          {
+            "label": "Config paths and validation",
+            "url": "https://github.com/milanglacier/pi-theme-switcher/blob/2f30c28ab56dc239144a07ecd1207d02b6c2e71b/src/config.ts"
+          },
+          {
+            "label": "Precedence and night-range logic",
+            "url": "https://github.com/milanglacier/pi-theme-switcher/blob/2f30c28ab56dc239144a07ecd1207d02b6c2e71b/src/theme.ts"
+          },
+          {
+            "label": "Usage and configuration README",
+            "url": "https://github.com/milanglacier/pi-theme-switcher/blob/2f30c28ab56dc239144a07ecd1207d02b6c2e71b/README.md"
+          }
+        ]
+      },
+      "dataSent": {
+        "en": "None. Reads local environment variables, local system clock, and local JSON config files only.",
+        "zh": "不外发数据。仅读取本地环境变量、系统时钟与本地 JSON 配置文件。"
+      },
+      "failure": {
+        "en": "Falls back to built-in dark/light if a custom theme fails to load and retries on later ticks. If ctx becomes stale after reload/session replacement, warns via notify and stops polling until next session_start. Partial nightStart/nightEnd configs are rejected with a warning.",
+        "zh": "自定义主题加载失败时回退内置 dark/light 并在后续轮询重试；重载或替换会话导致 ctx 失效时会发出警告并停止轮询。仅填写 nightStart 或 nightEnd 单项的配置会被拒绝并提示警告。"
+      }
+    }
+  ],
+  "alternatives": [
+    "@spences10/pi-themes",
+    "pi-themes-rose-pine",
+    "@smoose/pi-themes",
+    "pi-system-theme",
+    "@ogulcancelik/pi-ghostty-theme-sync",
+    "pi-ansi-themes"
+  ],
+  "sources": [
+    {
+      "label": "Pi official themes documentation (system theme & light/dark mode)",
+      "url": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/themes.md"
+    },
+    {
+      "label": "Pi theme JSON schema",
+      "url": "https://pi.dev/schemas/theme.schema.json"
+    }
+  ]
+}

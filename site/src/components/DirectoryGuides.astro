@@ -14,7 +14,7 @@ const wideTopics = topics.filter(([slug]) => slug !== featuredTopic);
 const topicCopy: Record<string, { title?: string; description: string }> = {
   'pi-durable': {
     description: zh
-      ? '在手机、团队聊天和 Home Assistant 中运行可恢复的 Agent，比较安装与数据边界。'
+      ? '在手机、聊天和 Home Assistant 运行可恢复 Agent，比较安装与边界。'
       : 'Recoverable agents on phone, chat, or Home Assistant. Compare setups & boundaries.',
   },
   jev: {
@@ -37,6 +37,14 @@ const copy: Record<string, { title: string; description: string }> = {
     title: zh ? '联网与搜索' : 'Web access & search',
     description: zh ? '从免 Key 搜索到自托管，找到合适的联网方式。' : 'Find your setup, from keyless search to self-hosted tools.',
   },
+  'ui-enhancement': {
+    title: zh ? '界面与交互增强' : 'UI & workflow polish',
+    description: zh ? '比较状态栏、/btw 旁路会话、工具折叠与精简模式。' : 'Compare status bars, /btw side threads, tool folding & terse modes.',
+  },
+  themes: {
+    title: zh ? '主题与自动切换' : 'Themes & auto-sync',
+    description: zh ? '对比深浅配色、65 款主题包、ANSI 继承与定时切换。' : 'Compare curated palettes, 65-theme packs, ANSI & scheduled sync.',
+  },
 };
 ---
 
@@ -45,14 +53,15 @@ const copy: Record<string, { title: string; description: string }> = {
     <h2 id="guides-heading">{zh ? '热门扩展选型指南' : 'Guides to popular extensions'}</h2>
     <div class="guides-heading-actions">
       <a class="guides-all-link" href={`${zh ? '/zh' : ''}/guides/`}>{zh ? '全部指南' : 'All guides'}<span aria-hidden="true">→</span></a>
-      <a class="guides-directory-link" href="#resources">{zh ? '浏览全部资源' : 'Browse all resources'}<span aria-hidden="true">↓</span></a>
     </div>
   </header>
   <nav class="guides-grid" aria-labelledby="guides-heading">
     {featured && <article class="guide-card guide-card--featured">
       <div class="guide-card-copy">
-        <span class="guide-kicker"><span aria-hidden="true"></span>{zh ? '热点专题' : 'In focus'}</span>
-        <h3>{topicTitle(featured)}</h3>
+        <div class="guide-card-head">
+          <h3>{topicTitle(featured)}</h3>
+          <span class="guide-kicker">{zh ? '热点专题' : 'In focus'}</span>
+        </div>
         <p>{topicCopy[featured]?.description ?? getEditorial('topics', featured).description[locale]}</p>
       </div>
       <a class="topic-link guide-card-link" data-guide={featured} data-placement="home_bento" href={routePath('topics', featured, locale)} aria-label={zh ? `查看专题：${topicTitle(featured)}` : `Explore the guide: ${topicTitle(featured)}`}>{zh ? '查看专题' : 'Explore the guide'}<span aria-hidden="true">↗</span></a>

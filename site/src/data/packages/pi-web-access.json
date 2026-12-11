@@ -1,11 +1,11 @@
 {
   "slug": "pi-web-access",
   "title": {
-    "en": "pi-web-access: Search Fallbacks, PDF & YouTube",
+    "en": "pi-web-access: Setup, Fallbacks & Alternatives",
     "zh": "pi-web-access：安装、搜索降级、PDF 与 YouTube"
   },
   "description": {
-    "en": "Set up pi-web-access with source-verified search routing, PDF extraction, YouTube dependencies and practical verification steps.",
+    "en": "Source-verified pi-web-access setup guide: Exa MCP keyless search, DuckDuckGo fallbacks, PDF/YouTube config, and alternatives for Pi.",
     "zh": "安装 pi-web-access，了解经源码核验的搜索降级、PDF 提取、YouTube 依赖与实际验证步骤。"
   },
   "intro": {

@@ -48,10 +48,12 @@ describe('theme controller', () => {
     const meta = win.document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
     applyTheme(win.document as unknown as Document, 'dark');
     expect(win.document.documentElement.dataset.theme).toBe('dark');
+    expect(win.document.documentElement.dataset.themeSwitching).toBeUndefined();
     expect(meta.getAttribute('content')).toBe('#121714');
 
     applyTheme(win.document as unknown as Document, 'light');
     expect(win.document.documentElement.dataset.theme).toBe('light');
+    expect(win.document.documentElement.dataset.themeSwitching).toBeUndefined();
     expect(meta.getAttribute('content')).toBe('#ffffff');
   });
 

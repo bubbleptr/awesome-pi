@@ -1,34 +1,84 @@
 ---
 import Analytics from './Analytics.astro';
+import HeadFonts from './HeadFonts.astro';
 import JsonLd from './JsonLd.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
 import ThemeInit from './ThemeInit.astro';
 import type { Locale } from '../lib/catalog';
+import { getEditorial } from '../lib/editorial';
+import { text } from '../lib/i18n';
+import { routePath, type RouteKind } from '../lib/published-routes';
 import { talks, talkPath, timestamp, type Talk } from '../lib/talks';
-import { talkGraph, talksIndexGraph } from '../lib/structured-data';
+import { pageHeadline, talkGraph, talksIndexGraph } from '../lib/structured-data';
 import '../styles/global.css';
 import '../styles/talks.css';
 
 const { locale, talk } = Astro.props as { locale: Locale; talk?: Talk };
 const zh = locale === 'zh';
+const t = text[locale];
 const base = zh ? '/zh/' : '/';
 const heading = zh ? '和 Pi 的创造者聊聊' : 'Conversations with the people behind Pi';
 const title = `${talk ? talk.title[locale] : heading} | Pi Index`;
+const withSentence = (value: string, punctuation: string) =>
+  /[.!?。！？]$/.test(value.trim()) ? value.trim() : `${value.trim()}${punctuation}`;
 const description = talk
-  ? (zh ? `观看 ${talk.date} 的 ${talk.series}：${talk.title.zh}。附中文滚动字幕、时间戳和 AI 总结。` : `Watch ${talk.series} from ${talk.date}: ${talk.title.en}. Includes a synchronized transcript, timestamps and an AI summary.`)
-  : (zh ? 'Mario Zechner 与 Armin Ronacher 聊 Pi、模型、代码质量和 agent 工程。五期播客，附中文字幕与 AI 总结。' : 'Mario Zechner and Armin Ronacher on Pi, models, code quality and agent engineering. Five conversations with transcripts and AI summaries.');
+  ? (zh
+      ? `观看 ${talk.date} 的 ${talk.series}：${withSentence(talk.title.zh, '。')}附中文滚动字幕、时间戳和 AI 总结。`
+      : `Watch ${talk.series} from ${talk.date}: ${withSentence(talk.title.en, '.')} Includes a synchronized transcript, timestamps and an AI summary.`)
+  : (zh
+      ? 'Mario Zechner 与 Armin Ronacher 聊 Pi、模型、代码质量和 agent 工程。五期播客，附中文字幕与 AI 总结。'
+      : 'Mario Zechner and Armin Ronacher on Pi, models, code quality and agent engineering. Five conversations with transcripts and AI summaries.');
 const canonical = new URL(talkPath(locale, talk?.slug), Astro.site).href;
 const homeUrl = new URL(base, Astro.site).href;
 const indexUrl = new URL(talkPath(locale), Astro.site).href;
 const indexName = zh ? '播客' : 'Talks';
-const image = new URL(talk?.poster ?? '/og-image-v4.png', Astro.site).href;
+const posterImage = new URL(talk?.poster ?? '/og-image-v4.png', Astro.site).href;
+const socialImage = talk?.portrait ? new URL('/og-image-v4.png', Astro.site).href : posterImage;
+const socialImageWidth = talk && !talk.portrait ? '960' : '1730';
+const socialImageHeight = talk && !talk.portrait ? '540' : '909';
 const date = (value: string) => new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(value));
+
+const sortedSummary = talk ? [...talk.summary[locale]].sort((a, b) => a.start - b.start) : [];
+const clips = talk
+  ? sortedSummary.map((point, idx) => {
+      const startOffset = Math.floor(point.start);
+      const nextStart = sortedSummary[idx + 1]?.start ?? talk.duration;
+      return {
+        name: point.title,
+        startOffset,
+        endOffset: Math.max(startOffset + 1, Math.floor(nextStart)),
+        url: `${canonical}?t=${startOffset}`,
+      };
+    })
+  : [];
+
+const relatedGuidesByTalk: Record<string, Array<{ kind: RouteKind; slug: string }>> = {
+  'pi-durable': [{ kind: 'topics', slug: 'pi-durable' }],
+  'agent-frustrations': [{ kind: 'categories', slug: 'subagents' }, { kind: 'topics', slug: 'pi-durable' }],
+  'harness-and-workflow': [{ kind: 'categories', slug: 'subagents' }, { kind: 'categories', slug: 'web-access-search' }],
+  'changing-models': [{ kind: 'topics', slug: 'pi-durable' }, { kind: 'categories', slug: 'web-access-search' }],
+  'slippery-slop': [{ kind: 'categories', slug: 'subagents' }, { kind: 'packages', slug: 'pi-mcp-adapter' }],
+};
+const relatedGuides = talk
+  ? (relatedGuidesByTalk[talk.slug] ?? []).map(({ kind, slug }) => {
+      const editorial = getEditorial(kind, slug);
+      return {
+        kind,
+        slug,
+        href: routePath(kind, slug, locale),
+        label: kind === 'topics' ? (zh ? '关联专题' : 'Related topic') : kind === 'categories' ? (zh ? '选型指南' : 'Selection guide') : (zh ? '插件指南' : 'Package guide'),
+        title: pageHeadline(editorial.title[locale]),
+        description: editorial.description[locale],
+      };
+    })
+  : [];
+
 const schema = talk ? talkGraph({
   locale, url: canonical, homeUrl, indexUrl, indexName, title: talk.title[locale], description,
-  thumbnailUrl: image, uploadDate: talk.uploadedAt, durationSeconds: talk.duration,
+  thumbnailUrl: posterImage, uploadDate: talk.uploadedAt, durationSeconds: talk.duration,
   contentUrl: talk.video, embedUrl: talk.youtube ? `https://www.youtube.com/embed/${talk.youtube}` : undefined,
-  sourceUrl: talk.source,
+  sourceUrl: talk.source, clips,
 }) : talksIndexGraph({
   locale, url: canonical, homeUrl, name: heading, description,
   items: talks.map(item => ({ name: item.title[locale], url: new URL(talkPath(locale, item.slug), Astro.site).href, uploadedAt: item.uploadedAt })),
@@ -40,27 +90,38 @@ const schema = talk ? talkGraph({
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <ThemeInit />
+    <HeadFonts />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="referrer" content="no-referrer" />
+    {talk && !talk.youtube && <meta name="referrer" content="no-referrer" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/logo-512.png" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={new URL(talkPath('en', talk?.slug), Astro.site)} />
     <link rel="alternate" hreflang="zh-CN" href={new URL(talkPath('zh', talk?.slug), Astro.site)} />
     <link rel="alternate" hreflang="x-default" href={new URL(talkPath('en', talk?.slug), Astro.site)} />
+    <meta property="og:site_name" content="Pi Index" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content={talk ? 'video.other' : 'website'} />
-    <meta property="og:image" content={image} />
+    <meta property="og:locale" content={zh ? 'zh_CN' : 'en_US'} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content={socialImageWidth} />
+    <meta property="og:image:height" content={socialImageHeight} />
+    <meta property="og:image:alt" content={talk ? talk.title[locale] : heading} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={talk ? talk.title[locale] : heading} />
     <JsonLd data={schema} />
     <Analytics />
   </head>
   <body>
     <a class="skip-link" href="#content">{zh ? '跳转到内容' : 'Skip to content'}</a>
     <SiteHeader locale={locale} active="talks" languageHref={talkPath(zh ? 'en' : 'zh', talk?.slug)} />
-    <main id="content" class="page-shell talks-shell">
+    <main id="content" class="page-shell talks-shell" data-interactions data-locale={locale} data-surface="talk">
       {talk ? <>
         <a class="talk-back" href={talkPath(locale)}>← {zh ? '全部播客' : 'All conversations'}</a>
         <header class="talk-heading">
@@ -105,11 +166,28 @@ const schema = talk ? talkGraph({
               <ol class="summary-list">{talk.summary[locale].map(point => <li><button type="button" class="summary-time" data-seek={point.start} aria-label={`${zh ? '跳转到' : 'Seek to'} ${timestamp(point.start)}`}>{timestamp(point.start)} ↗</button><h3>{point.title}</h3><p>{point.text}</p></li>)}</ol>
             </section>
         </div>
+        {relatedGuides.length > 0 && (
+          <section class="talk-related-guides" aria-labelledby="talk-guides-heading">
+            <div class="talk-guides-head">
+              <h2 id="talk-guides-heading">{zh ? '延展阅读与选型指南' : 'Related guides & ecosystem resources'}</h2>
+              <a href={`${base}guides/`}>{zh ? '全部指南' : 'All guides'} →</a>
+            </div>
+            <div class="talk-guides-grid">
+              {relatedGuides.map(guide => (
+                <a class="talk-guide-card" data-guide={guide.slug} data-placement="talk_related" href={guide.href}>
+                  <span class="talk-guide-kicker">{guide.label}</span>
+                  <strong>{guide.title} ↗</strong>
+                  <p>{guide.description}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
         <section class="more-talks"><h2>{zh ? '继续听' : 'Keep listening'}</h2><div class="talk-related">{talks.filter(item => item.slug !== talk.slug).map(item => <a href={talkPath(locale, item.slug)}><span>{date(item.date)} · {timestamp(item.duration)}</span><strong>{item.title[locale]} →</strong></a>)}</div></section>
       </> : <>
         <section class="talks-intro"><p class="eyebrow">PI CONVERSATIONS</p><h1>{heading}</h1><p>{zh ? '从 harness 到工作方式，从代码质量到模型变化。听 Mario 和 Armin 聊聊他们正在思考的问题。' : 'From harnesses and workflows to code quality and changing models. Listen to what Mario and Armin are thinking about.'}</p><div class="collection-meta"><span>{zh ? '5 期播客' : '5 conversations'}</span><span>{zh ? '约 74 分钟' : 'About 74 minutes'}</span><span>{zh ? '中文字幕 · AI 总结' : 'English transcripts · AI summaries'}</span></div></section>
         <div class="talk-list">{talks.map((item, index) => <article class="talk-card">
-          <a class="talk-cover" href={talkPath(locale, item.slug)} aria-label={`${zh ? '观看' : 'Watch'}: ${item.title[locale]}`}><img src={item.poster} alt="" width="960" height="540" loading={index === 0 ? 'eager' : 'lazy'} /><span class="cover-play" aria-hidden="true">▶</span><span class="cover-duration">{timestamp(item.duration)}</span></a>
+          <a class="talk-cover" href={talkPath(locale, item.slug)} aria-label={`${zh ? '观看' : 'Watch'}: ${item.title[locale]}`}><img src={item.poster} alt="" width="960" height={item.portrait ? '1704' : '540'} loading={index === 0 ? 'eager' : 'lazy'} /><span class="cover-play" aria-hidden="true">▶</span><span class="cover-duration">{timestamp(item.duration)}</span></a>
           <div class="talk-card-copy"><p class="talk-card-date"><time datetime={item.date}>{date(item.date)}</time> · {item.series}</p><h2><a href={talkPath(locale, item.slug)}>{item.title[locale]}</a></h2><p>{item.summary[locale][0]?.text}</p><div class="talk-tags">{item.tags.map(tag => <span>{tag}</span>)}</div><a class="talk-watch" href={talkPath(locale, item.slug)}>{zh ? '观看播客' : 'Watch conversation'} →</a></div>
         </article>)}</div>
       </>}
@@ -120,7 +198,9 @@ const schema = talk ? talkGraph({
       </SiteFooter>
     </main>
     <script>
+      import { initializeInteractions } from '../scripts/interactions';
       import { initializeTalkPlayer } from '../scripts/talk-player';
+      initializeInteractions(document, window);
       initializeTalkPlayer(document);
     </script>
   </body>

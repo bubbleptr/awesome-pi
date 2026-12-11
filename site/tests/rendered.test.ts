@@ -7,11 +7,20 @@ import { initializeDirectory } from '../src/scripts/directory';
 import { loadPublishedCatalog as loadCatalog, getPublishedSlugs, packagePath, publishedRoutes, resolvePublishedResource, routePath, type RouteKind } from '../src/lib/published-routes';
 import { getEditorial } from '../src/lib/editorial';
 
+// Static HTML checks must not fetch external iframes, stylesheets, or scripts over the network;
+// in-flight loads race with happyDOM.abort() and throw unhandled errors between tests.
+const offlineSettings = {
+  disableIframePageLoading: true,
+  disableCSSFileLoading: true,
+  disableJavaScriptFileLoading: true,
+};
+const createWindow = (url?: string) => new Window(url ? { url, settings: offlineSettings } : { settings: offlineSettings });
+
 
 describe('generated static pages', () => {
   for (const [locale, path] of [['en', '../dist/index.html'], ['zh', '../dist/zh/index.html']] as const) {
     test(`${locale} includes exactly one pageview tracker`, () => {
-      const win = new Window();
+      const win = createWindow();
       try {
         win.document.write(readFileSync(new URL(path, import.meta.url), 'utf8'));
         const trackers = win.document.querySelectorAll('script[data-domain]');
@@ -23,7 +32,7 @@ describe('generated static pages', () => {
 
     test(`${locale} contains the full directory and accessible controls before JavaScript runs`, () => {
       const html = readFileSync(new URL(path, import.meta.url), 'utf8');
-      const win = new Window();
+      const win = createWindow();
       win.document.write(html);
       expect(win.document.documentElement.lang).toBe(locale === 'zh' ? 'zh-CN' : 'en');
       expect(win.document.title).toContain('Pi Index');
@@ -60,7 +69,7 @@ describe('generated static pages', () => {
       expect(win.document.querySelector('[data-theme-toggle]')).not.toBeNull();
       expect(win.document.querySelector('meta[name="color-scheme"]')?.getAttribute('content')).toBe('light dark');
       expect(win.document.querySelector('.github-link')?.getAttribute('aria-label')).toBe('GitHub');
-      expect(win.document.querySelector('footer a[href="https://github.com/BubblePtr/awesome-pi/issues/new"]')).not.toBeNull();
+      expect(win.document.querySelector('footer a[href="https://github.com/bubbleptr/awesome-pi/issues/new"]')).not.toBeNull();
       const catalog = loadCatalog();
       const stats = loadStats();
       const addedSnapshot = loadAddedSnapshot();
@@ -90,7 +99,7 @@ describe('published editorial pages', () => {
   for (const kind of kinds) for (const slug of getPublishedSlugs(kind)) for (const locale of ['en', 'zh'] as const) {
     const path = routePath(kind, slug, locale);
     test(`${path} is an indexable translated page with working conversion controls`, () => {
-      const win = new Window();
+      const win = createWindow();
       try {
         const html = readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
         win.document.write(html);
@@ -129,7 +138,7 @@ describe('published editorial pages', () => {
   }
 
   test.each(['en', 'zh'] as const)('%s directory exposes published guides independently from filtering', locale => {
-    const win = new Window();
+    const win = createWindow();
     try {
       win.document.write(readFileSync(new URL(`../dist/${locale === 'zh' ? 'zh/' : ''}index.html`, import.meta.url), 'utf8'));
       for (const slug of getPublishedSlugs('topics')) expect(win.document.querySelector(`.topic-link[href="${routePath('topics', slug, locale)}"]`)).not.toBeNull();
@@ -154,7 +163,7 @@ describe('published editorial pages', () => {
   });
 
   test.each(['en', 'zh'] as const)('%s home bento features the Pi Durable topic', locale => {
-    const win = new Window();
+    const win = createWindow();
     try {
       win.document.write(readFileSync(new URL(`../dist/${locale === 'zh' ? 'zh/' : ''}index.html`, import.meta.url), 'utf8'));
       const featured = win.document.querySelector('.guide-card--featured');
@@ -166,7 +175,7 @@ describe('published editorial pages', () => {
   });
 
   test.each(['en', 'zh'] as const)('%s Bento tracks only guide activation and preserves native navigation and filters', locale => {
-    const win = new Window({ url: `https://example.com/${locale === 'zh' ? 'zh/' : ''}?q=Brave&category=web-access-search` });
+    const win = createWindow(`https://example.com/${locale === 'zh' ? 'zh/' : ''}?q=Brave&category=web-access-search`);
     try {
       win.document.write(readFileSync(new URL(`../dist/${locale === 'zh' ? 'zh/' : ''}index.html`, import.meta.url), 'utf8'));
       const events: Array<{ name: string; props: Record<string, string> }> = [];
@@ -199,7 +208,7 @@ describe('published editorial pages', () => {
   test('all generated internal links and fragment targets exist', () => {
     const dist = new URL('../dist/', import.meta.url);
     for (const filename of readdirSync(dist, { recursive: true }).filter(file => String(file).endsWith('.html'))) {
-      const win = new Window();
+      const win = createWindow();
       try {
         win.document.write(readFileSync(new URL(String(filename), dist), 'utf8'));
         const current = new URL(String(filename).replace(/index\.html$/, ''), 'https://piindex.dev/');
@@ -227,30 +236,34 @@ describe('published editorial pages', () => {
 
 describe('conversation pages', () => {
   const slugs = ['pi-durable', 'changing-models', 'agent-frustrations', 'slippery-slop', 'harness-and-workflow'];
-  // happy-dom would otherwise fetch the YouTube embed page over the network and keep
-  // loading its stylesheets after abort(), failing the run with errors between tests.
-  const offline = { settings: { disableIframePageLoading: true } };
   for (const locale of ['en', 'zh']) {
     const base = locale === 'zh' ? '/zh/talks/' : '/talks/';
     test(`${base} lists all five conversations`, () => {
-      const win = new Window();
+      const win = createWindow();
       try {
         win.document.write(readFileSync(new URL(`../dist${base}index.html`, import.meta.url), 'utf8'));
         expect(win.document.querySelectorAll('.talk-card')).toHaveLength(5);
         for (const slug of slugs) expect(win.document.querySelector(`a[href="${base}${slug}/"]`)).not.toBeNull();
       } finally { win.happyDOM.abort(); }
     });
-    test(`${base} pages suppress the Referer header so twimg videos play`, () => {
-      for (const path of [base, ...slugs.map(slug => `${base}${slug}/`)]) {
-        const win = new Window(offline);
+    test(`${base} pages suppress the Referer header only on direct twimg video pages`, () => {
+      const indexWin = createWindow();
+      try {
+        indexWin.document.write(readFileSync(new URL(`../dist${base}index.html`, import.meta.url), 'utf8'));
+        expect(indexWin.document.querySelector('meta[name="referrer"]')).toBeNull();
+      } finally { indexWin.happyDOM.abort(); }
+      for (const slug of slugs) {
+        const win = createWindow();
         try {
-          win.document.write(readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8'));
-          expect(win.document.querySelector('meta[name="referrer"]')?.getAttribute('content')).toBe('no-referrer');
+          win.document.write(readFileSync(new URL(`../dist${base}${slug}/index.html`, import.meta.url), 'utf8'));
+          const data = JSON.parse(readFileSync(new URL(`../src/data/talks/${slug}.json`, import.meta.url), 'utf8'));
+          const referrer = win.document.querySelector('meta[name="referrer"]')?.getAttribute('content') ?? null;
+          expect(referrer).toBe(data.youtube ? null : 'no-referrer');
         } finally { win.happyDOM.abort(); }
       }
     });
     for (const slug of slugs) test(`${base}${slug}/ serves captions and summaries without client rendering`, () => {
-      const win = new Window(offline);
+      const win = createWindow();
       try {
         win.document.write(readFileSync(new URL(`../dist${base}${slug}/index.html`, import.meta.url), 'utf8'));
         expect(win.document.querySelectorAll('h1')).toHaveLength(1);
@@ -293,7 +306,7 @@ describe('conversation pages', () => {
   test('structured data and the new pages are present in both languages', () => {
     const dist = new URL('../dist/', import.meta.url);
     const page = (file: string) => {
-      const win = new Window();
+      const win = createWindow();
       win.document.write(readFileSync(new URL(file, dist), 'utf8'));
       const scripts = win.document.querySelectorAll('script[type="application/ld+json"]');
       expect(scripts).toHaveLength(1);
@@ -349,7 +362,7 @@ describe('conversation pages', () => {
 
   test.each(['en', 'zh'] as const)('%s guides index page lists every active topic, category, and package guide', locale => {
     const base = locale === 'zh' ? '/zh' : '';
-    const win = new Window();
+    const win = createWindow();
     try {
       const html = readFileSync(new URL(`../dist${base}/guides/index.html`, import.meta.url), 'utf8');
       win.document.write(html);
@@ -372,10 +385,107 @@ describe('conversation pages', () => {
   });
 
   test('non-talk pages keep the default referrer policy', () => {
-    const win = new Window();
+    const win = createWindow();
     try {
       win.document.write(readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'));
       expect(win.document.querySelector('meta[name="referrer"]')).toBeNull();
     } finally { win.happyDOM.abort(); }
+  });
+
+  test('SEO metadata, sprite icons, single description markup, and home HTML budget', () => {
+    const dist = new URL('../dist/', import.meta.url);
+    const htmlFiles = readdirSync(dist, { recursive: true }).map(String).filter(file => file.endsWith('.html'));
+    for (const file of htmlFiles) {
+      const win = createWindow();
+      try {
+        win.document.write(readFileSync(new URL(file, dist), 'utf8'));
+        expect(win.document.querySelector('meta[property="og:site_name"]')?.getAttribute('content'), file).toBe('Pi Index');
+        expect(win.document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href'), file).toBe('/logo-512.png');
+        if (file !== '404.html') {
+          expect(win.document.querySelector('meta[property="og:locale"]')?.getAttribute('content'), file).toBeTruthy();
+          expect(win.document.querySelector('meta[name="twitter:title"]')?.getAttribute('content'), file).toBeTruthy();
+          expect(win.document.querySelector('meta[name="twitter:description"]')?.getAttribute('content'), file).toBeTruthy();
+          expect(win.document.querySelector('meta[name="twitter:image"]')?.getAttribute('content'), file).toBeTruthy();
+        }
+        if (file.startsWith('talks/') || file.startsWith('zh/talks/')) {
+          const desc = win.document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';
+          expect(desc, file).not.toContain('?.');
+          expect(desc, file).not.toContain('？。');
+        }
+      } finally { win.happyDOM.abort(); }
+    }
+
+    for (const locale of ['en', 'zh'] as const) {
+      const homeHtml = readFileSync(new URL(locale === 'zh' ? 'zh/index.html' : 'index.html', dist), 'utf8');
+      expect(Buffer.byteLength(homeHtml, 'utf8')).toBeLessThan(450 * 1024);
+      const win = createWindow();
+      try {
+        win.document.write(homeHtml);
+        expect(win.document.querySelectorAll('.description-preview')).toHaveLength(0);
+        expect(win.document.querySelectorAll('.description-full')).toHaveLength(0);
+        expect(win.document.querySelectorAll('.description-collapsible .description-text').length).toBeGreaterThan(0);
+        expect(win.document.querySelectorAll('svg use[href^="#icon-"]').length).toBeGreaterThan(100);
+      } finally { win.happyDOM.abort(); }
+    }
+  });
+
+  test('conversion UI, editorial links, talk-to-guide backlinks, sitemap lastmod, 404 and llms.txt', () => {
+    const dist = new URL('../dist/', import.meta.url);
+    for (const locale of ['en', 'zh'] as const) {
+      const base = locale === 'zh' ? '/zh' : '';
+      const prefix = locale === 'zh' ? 'zh/' : '';
+      const talkWin = createWindow();
+      try {
+        talkWin.document.write(readFileSync(new URL(`${prefix}talks/pi-durable/index.html`, dist), 'utf8'));
+        expect(talkWin.document.querySelector('main[data-interactions]')).not.toBeNull();
+        const relatedTopic = talkWin.document.querySelector(`a[data-guide="pi-durable"][data-placement="talk_related"]`);
+        expect(relatedTopic?.getAttribute('href')).toBe(`${base}/topics/pi-durable/`);
+      } finally { talkWin.happyDOM.abort(); }
+
+      for (const slug of getPublishedSlugs('packages')) {
+        const pkgWin = createWindow();
+        try {
+          pkgWin.document.write(readFileSync(new URL(`${prefix}packages/${slug}/index.html`, dist), 'utf8'));
+          const quickInstall = pkgWin.document.querySelector('.editorial-intro .quick-install');
+          expect(quickInstall, `${base}/packages/${slug}/`).not.toBeNull();
+          expect(quickInstall!.querySelector('[data-copy][data-package]')).not.toBeNull();
+          expect(quickInstall!.querySelector('[data-repo-link]')).not.toBeNull();
+          expect(pkgWin.document.querySelector(`.breadcrumbs a[href="${base}/guides/"]`)).not.toBeNull();
+        } finally { pkgWin.happyDOM.abort(); }
+      }
+
+      for (const slug of getPublishedSlugs('categories')) {
+        const catWin = createWindow();
+        try {
+          catWin.document.write(readFileSync(new URL(`${prefix}categories/${slug}/index.html`, dist), 'utf8'));
+          expect(catWin.document.querySelector(`.editorial-resource-links a.resource-tag[href="${base}/categories/${slug}/"]`)).not.toBeNull();
+          expect(catWin.document.querySelector(`.editorial-resource-links a.resource-tag[href*="?category=${slug}"]`)).toBeNull();
+          const relatedThemes = catWin.document.querySelector(`.related-guides a[href="${base}/categories/themes/"]`);
+          expect(relatedThemes?.textContent?.trim()).toBe(locale === 'zh' ? '主题 →' : 'Themes →');
+        } finally { catWin.happyDOM.abort(); }
+      }
+    }
+
+    const sitemapXml = readFileSync(new URL('sitemap-0.xml', dist), 'utf8');
+    const urlBlocks = sitemapXml.match(/<url>[\s\S]*?<\/url>/g) ?? [];
+    expect(urlBlocks).toHaveLength(38);
+    for (const block of urlBlocks) expect(block).toContain('<lastmod>');
+    expect(sitemapXml).not.toContain('/404');
+    expect(sitemapXml).not.toContain('llms.txt');
+    expect(sitemapXml).not.toContain('catalog.json');
+
+    const notFoundHtml = readFileSync(new URL('404.html', dist), 'utf8');
+    const notFoundWin = createWindow();
+    try {
+      notFoundWin.document.write(notFoundHtml);
+      expect(notFoundWin.document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex, follow');
+    } finally { notFoundWin.happyDOM.abort(); }
+
+    const llms = readFileSync(new URL('llms.txt', dist), 'utf8');
+    expect(llms).toContain('https://piindex.dev/topics/pi-durable/');
+    expect(llms).toContain('https://piindex.dev/categories/ui-enhancement/');
+    expect(llms).toContain('https://piindex.dev/categories/themes/');
+    expect(llms).toContain('https://piindex.dev/catalog.json');
+    expect(llms).toContain('https://piindex.dev/talks/pi-durable/');
   });
 });

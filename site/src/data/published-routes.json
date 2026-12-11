@@ -75,6 +75,14 @@
     "web-access-search": {
       "status": "active",
       "slug": "web-access-search"
+    },
+    "ui-enhancement": {
+      "status": "active",
+      "slug": "ui-enhancement"
+    },
+    "themes": {
+      "status": "active",
+      "slug": "themes"
     }
   },
   "topics": {

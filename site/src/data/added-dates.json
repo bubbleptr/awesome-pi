@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T11:21:35.202Z",
+  "generatedAt": "2026-12-11T01:07:16.720Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@aliou/pi-guardrails|https://github.com/aliou/pi-guardrails": "2026-07-30",
@@ -108,6 +108,7 @@
     "oh-my-pi|https://github.com/can1357/oh-my-pi": "2026-05-30",
     "omp packages|https://omppackages.com": "2026-10-21",
     "oppi|https://github.com/duh17/oppi": "2026-10-07",
+    "Ordewell|https://github.com/ordewell/ordewell": "2026-12-04",
     "Pace|https://github.com/bubbleptr/pace": "2026-10-11",
     "Pi GPUI|https://github.com/bytesbay/pi-gpui": "2026-11-29",
     "pi-acp|https://github.com/svkozak/pi-acp": "2026-05-30",

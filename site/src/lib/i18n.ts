@@ -1,6 +1,6 @@
 import type { Locale, ResourceKind } from './catalog';
 
-export const repository = 'https://github.com/BubblePtr/awesome-pi';
+export const repository = 'https://github.com/bubbleptr/awesome-pi';
 export const kindOrder: ResourceKind[] = ['packages', 'themes', 'integrations', 'durable', 'clients', 'distributions', 'community'];
 export function infoPath(page: 'about' | 'methodology', locale: Locale): string {
   return `${locale === 'zh' ? '/zh' : ''}/${page}/`;
@@ -9,7 +9,7 @@ export const text = {
   en: {
     title: 'Pi Index — A curated directory for Pi Coding Agent',
     description: 'Discover community packages, themes, and tools for Pi Coding Agent. Browse by category, search in English or Chinese, and copy installation commands.',
-    eyebrow: 'THE COMMUNITY DIRECTORY', heading: 'Make Pi your own.',
+    eyebrow: 'The community directory', heading: 'Pi Coding Agent extensions & tools.',
     intro: 'Discover packages, themes, and tools for Pi Coding Agent. Curated by the community, ready for your workflow.',
     contribute: 'Suggest a resource', github: 'GitHub', skip: 'Skip to resources',
     mainNav: 'Main navigation', navDirectory: 'Directory', navGuides: 'Guides', navTalks: 'Talks',
@@ -39,7 +39,7 @@ export const text = {
   zh: {
     title: 'Pi Index — Pi Coding Agent 社区资源精选',
     description: '发现 Pi Coding Agent 的社区扩展、主题与工具。按功能分类浏览，使用中英文搜索，一键复制安装命令。社区维护的精选资源目录。',
-    eyebrow: 'PI 社区资源目录', heading: '让 Pi 更适合你。',
+    eyebrow: 'Pi 社区资源目录', heading: 'Pi Coding Agent 扩展与工具精选',
     intro: '发现 Pi Coding Agent 的扩展、主题与工具。由社区精选，为你的工作方式找到合适的搭配。',
     contribute: '推荐资源', github: 'GitHub', skip: '跳转到资源列表',
     mainNav: '主要导航', navDirectory: '资源目录', navGuides: '选型指南', navTalks: '播客',

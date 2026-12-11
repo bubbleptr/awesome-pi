@@ -54,9 +54,10 @@ describe('structured data graph', () => {
     const organization = byType(home, 'Organization');
     expect(organization.sameAs).toEqual(['https://github.com/bubbleptr/awesome-pi']);
     expect(organization.contactPoint).toMatchObject({ url: 'https://github.com/bubbleptr/awesome-pi/issues' });
-    expect(organization.logo).toMatchObject({ url: 'https://piindex.dev/favicon.svg' });
+    expect(organization.logo).toMatchObject({ url: 'https://piindex.dev/logo-512.png', width: 512, height: 512 });
     const person = byType(home, 'Person');
     expect(person.name).toBe('Kieran');
+    expect(person.url).toBe('https://piindex.dev/about/');
     expect(person.sameAs).toEqual(['https://github.com/bubbleptr', 'https://x.com/ninthbit_ai']);
     const page = byType(home, 'CollectionPage');
     expect(page.dateModified).toBe(loadStats().generatedAt);
@@ -64,8 +65,7 @@ describe('structured data graph', () => {
     const list = byType(home, 'ItemList');
     expect(list.numberOfItems).toBe(catalog.resources.length);
     expect(list.itemListElement).toHaveLength(catalog.resources.length);
-    const breadcrumb = byType(home, 'BreadcrumbList');
-    expect(breadcrumb.itemListElement).toHaveLength(1);
+    expect(home['@graph'].some(item => item['@type'] === 'BreadcrumbList')).toBe(false);
     expect(new Set(idsOf(home)).size).toBe(idsOf(home).length);
   });
 
@@ -74,10 +74,13 @@ describe('structured data graph', () => {
       const editorial = getEditorial('packages', slug);
       const resource = resolvePublishedResource(slug, catalog);
       const url = `https://piindex.dev${routePath('packages', slug, locale)}`;
+      const guidesUrl = locale === 'zh' ? 'https://piindex.dev/zh/guides/' : 'https://piindex.dev/guides/';
+      const guidesName = locale === 'zh' ? '选型指南' : 'Guides';
       const codeRepository = resource?.url;
       expect(codeRepository).toStartWith('https://github.com/');
       const graph = editorialGraph({
         kind: 'packages', locale, url, homeUrl: locale === 'zh' ? 'https://piindex.dev/zh/' : 'https://piindex.dev/',
+        guidesUrl, guidesName,
         title: editorial.title[locale], description: editorial.description[locale], image: 'https://piindex.dev/og-image-v4.png',
         dates: editorial.resources.map(review => review.verification.date),
         items: editorial.resources.map(review => ({ name: review.name, url: `${url}#${review.name}` })),
@@ -85,7 +88,11 @@ describe('structured data graph', () => {
       });
       expect(JSON.parse(serializeJsonLd(graph))).toEqual(graph);
       for (const term of forbidden) expect(JSON.stringify(graph)).not.toContain(term);
+      const person = byType(graph, 'Person');
+      expect(person.url).toBe(`https://piindex.dev${locale === 'zh' ? '/zh' : ''}/about/`);
       const article = byType(graph, 'TechArticle');
+      expect(article['@id']).toBe(`${url}#article`);
+      expect(article.mainEntityOfPage).toEqual({ '@id': `${url}#webpage` });
       expect(article.headline).toBe(pageHeadline(editorial.title[locale]));
       expect(String(article.headline)).not.toContain('| Pi Index');
       expect(article.author).toEqual({ '@id': ids.person });
@@ -93,13 +100,19 @@ describe('structured data graph', () => {
       expect(article.datePublished).toBe(editorial.resources[0].verification.date);
       expect(article.dateModified).toBe(editorial.resources[0].verification.date);
       expect(article.image).toBe('https://piindex.dev/og-image-v4.png');
+      const webpage = byType(graph, 'WebPage');
+      expect(webpage['@id']).toBe(`${url}#webpage`);
+      expect(webpage.breadcrumb).toEqual({ '@id': `${url}#breadcrumb` });
+      expect(webpage.mainEntity).toEqual({ '@id': `${url}#article` });
       const software = byType(graph, 'SoftwareSourceCode');
       expect(article.about).toEqual({ '@id': software['@id'] });
       expect(software.codeRepository).toBe(codeRepository);
       expect(software.version).toBe(versionFromRevision(editorial.resources[0].verification.revision));
       expect(software.author).toEqual(repositoryAuthor(codeRepository!));
       expect(JSON.stringify(software.author)).not.toContain('Kieran');
-      expect(graph['@graph'].some(item => item['@type'] === 'BreadcrumbList')).toBe(true);
+      const crumbs = byType(graph, 'BreadcrumbList').itemListElement as { position: number; name: string; item: string }[];
+      expect(crumbs.map(crumb => crumb.position)).toEqual([1, 2, 3]);
+      expect(crumbs.map(crumb => crumb.name)).toEqual(['Pi Index', guidesName, pageHeadline(editorial.title[locale])]);
     }
     const web = getEditorial('packages', 'pi-web-access');
     expect(web.resources[0].verification.date).toBe('2026-09-21');
@@ -111,18 +124,25 @@ describe('structured data graph', () => {
     const expectations = [
       ['categories', 'subagents', '2026-09-21'],
       ['categories', 'web-access-search', '2026-09-21'],
+      ['categories', 'ui-enhancement', '2026-11-30'],
+      ['categories', 'themes', '2026-11-30'],
       ['topics', 'jev', '2026-09-22'],
       ['topics', 'pi-durable', '2026-10-07'],
     ] as const;
     for (const [kind, slug, date] of expectations) for (const locale of ['en', 'zh'] as const) {
       const editorial = getEditorial(kind, slug);
       const url = `https://piindex.dev${routePath(kind, slug, locale)}`;
+      const guidesUrl = locale === 'zh' ? 'https://piindex.dev/zh/guides/' : 'https://piindex.dev/guides/';
+      const guidesName = locale === 'zh' ? '选型指南' : 'Guides';
       const items = editorial.resources.map(review => ({ name: review.name, url: `${url}#${review.name}` }));
       const graph = editorialGraph({
-        kind, locale, url, homeUrl: 'https://piindex.dev/', title: editorial.title[locale],
+        kind, locale, url, homeUrl: locale === 'zh' ? 'https://piindex.dev/zh/' : 'https://piindex.dev/',
+        guidesUrl, guidesName, title: editorial.title[locale],
         description: editorial.description[locale], image: 'https://piindex.dev/og-image-v4.png',
         dates: editorial.resources.map(review => review.verification.date), items,
       });
+      const person = byType(graph, 'Person');
+      expect(person.url).toBe(`https://piindex.dev${locale === 'zh' ? '/zh' : ''}/about/`);
       const page = byType(graph, 'CollectionPage');
       expect(String(page.name)).not.toContain('| Pi Index');
       expect(page.dateModified).toBe(date);
@@ -131,9 +151,10 @@ describe('structured data graph', () => {
       expect(list.numberOfItems).toBe(editorial.resources.length);
       expect(list.itemListElement).toEqual(items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, url: item.url })));
       const crumbs = byType(graph, 'BreadcrumbList').itemListElement as { position: number; name: string }[];
-      expect(crumbs.map(crumb => crumb.position)).toEqual([1, 2]);
+      expect(crumbs.map(crumb => crumb.position)).toEqual([1, 2, 3]);
       expect(crumbs[0].name).toBe('Pi Index');
-      expect(crumbs[1].name).toBe(String(page.name));
+      expect(crumbs[1].name).toBe(guidesName);
+      expect(crumbs[2].name).toBe(String(page.name));
     }
   });
 
@@ -145,12 +166,21 @@ describe('structured data graph', () => {
     expect(byType(index, 'ItemList').numberOfItems).toBe(talks.length);
     expect(byType(index, 'CollectionPage').dateModified).toBe([...talks].map(talk => talk.uploadedAt).sort().at(-1));
     for (const talk of talks) {
+      const talkUrl = `https://piindex.dev/zh/talks/${talk.slug}/`;
+      const sortedSummary = [...talk.summary.zh].sort((a, b) => a.start - b.start);
+      const clips = sortedSummary.map((point, idx) => ({
+        name: point.title,
+        startOffset: Math.floor(point.start),
+        endOffset: Math.floor(sortedSummary[idx + 1]?.start ?? talk.duration),
+        url: `${talkUrl}?t=${Math.floor(point.start)}`,
+      }));
       const graph = talkGraph({
-        locale: 'zh', url: `https://piindex.dev/zh/talks/${talk.slug}/`, homeUrl: 'https://piindex.dev/zh/',
+        locale: 'zh', url: talkUrl, homeUrl: 'https://piindex.dev/zh/',
         indexUrl: 'https://piindex.dev/zh/talks/', indexName: '播客', title: `${talk.title.zh} | Pi Index`,
         description: 'A conversation', thumbnailUrl: `https://piindex.dev${talk.poster}`, uploadDate: talk.uploadedAt,
         durationSeconds: talk.duration, contentUrl: talk.video,
         embedUrl: talk.youtube ? `https://www.youtube.com/embed/${talk.youtube}` : undefined, sourceUrl: talk.source,
+        clips,
       });
       const video = byType(graph, 'VideoObject');
       expect(video.name).toBe(talk.title.zh);
@@ -159,9 +189,22 @@ describe('structured data graph', () => {
       expect(video.thumbnailUrl).toBe(`https://piindex.dev${talk.poster}`);
       expect(video.uploadDate).toBe(talk.uploadedAt);
       expect(video.duration).toBe(`PT${Math.floor(talk.duration)}S`);
-      expect(video.contentUrl).toBe(talk.video);
-      if (talk.youtube) expect(video.embedUrl).toBe(`https://www.youtube.com/embed/${talk.youtube}`);
-      else expect(video.embedUrl).toBeUndefined();
+      if (talk.youtube) {
+        expect(video.embedUrl).toBe(`https://www.youtube.com/embed/${talk.youtube}`);
+        expect(video.contentUrl).toBeUndefined();
+      } else {
+        expect(video.embedUrl).toBeUndefined();
+        expect(video.contentUrl).toBe(talk.video);
+      }
+      const hasPart = video.hasPart as Array<Record<string, unknown>>;
+      expect(hasPart).toHaveLength(clips.length);
+      expect(hasPart[0]).toMatchObject({
+        '@type': 'Clip',
+        name: clips[0].name,
+        startOffset: clips[0].startOffset,
+        endOffset: clips[0].endOffset,
+        url: clips[0].url,
+      });
       expect(byType(graph, 'WebPage').publisher).toEqual({ '@id': ids.organization });
     }
   });
@@ -188,7 +231,7 @@ describe('structured data graph', () => {
     for (const term of forbidden) expect(JSON.stringify(graph)).not.toContain(term);
     const page = byType(graph, 'CollectionPage');
     expect(page.url).toBe('https://piindex.dev/guides/');
-    expect(page.dateModified).toBe('2026-10-07');
+    expect(page.dateModified).toBe('2026-11-30');
     const list = byType(graph, 'ItemList');
     expect(list.numberOfItems).toBe(items.length);
     const crumbs = byType(graph, 'BreadcrumbList').itemListElement as { position: number; name: string }[];
