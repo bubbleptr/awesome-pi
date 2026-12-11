@@ -110,6 +110,7 @@ Subagent packages for task delegation, parallel execution, and multi-agent orche
 - [roach-pi](https://github.com/tmdgusya/roach-pi) - Strict engineering discipline multi-agent orchestration suite (clarify→goal→verifier→subagent→review→LSP→MCP). `pi install git:github.com/tmdgusya/roach-pi`
 - 🔥 [pi-fabric](https://github.com/monotykamary/pi-fabric) - Programmable tool runtime: compose core tools, MCP, agents, and workflows in checked TypeScript. `pi install npm:pi-fabric`
 - 🔥 [@quintinshaw/pi-dynamic-workflows](https://github.com/QuintinShaw/pi-dynamic-workflows) - Fan one request across isolated subagents, route models per task, and cross-check results. `pi install npm:@quintinshaw/pi-dynamic-workflows`
+- [@gagansd/pi-subagents](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-subagents) - Lightweight subagent extension that runs parallel tasks in separate native Pi sessions, with read-only and edit modes and batched reports. By [GaganSD](https://github.com/GaganSD). MIT. `pi install npm:@gagansd/pi-subagents`
 
 ---
 
