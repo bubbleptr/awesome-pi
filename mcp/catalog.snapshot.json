@@ -123,7 +123,7 @@
       "name": "Context Management",
       "nameZh": "上下文管理",
       "kind": "packages",
-      "count": 12,
+      "count": 13,
       "piindexUrl": "https://piindex.dev/?category=context-management",
       "guideUrl": null
     },
@@ -3281,6 +3281,37 @@
       "weeklyTrendPercent": 24,
       "piindexUrl": "https://piindex.dev/?q=pi-compaction-recall",
       "directoryUrl": "https://piindex.dev/?q=pi-compaction-recall",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "cachescope-b9b84bc5",
+      "name": "cachescope",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Offline prompt cache analyzer, root-cause waste debugger (ttl_expired, prefix_mutation, uncached_tail, model_switch), and 5m vs 1h TTL break-even simulator for Pi, Claude Code, and Codex CLI sessions. Adds a live footer indicator (cache % | waste $ | ttl), /cache-audit command, /cache-fix prompt template, skill, and zero-dependency CLI/MCP server. By TranHoaiPhu. MIT."
+        ],
+        "zh": [
+          "离线提示词缓存分析、根因浪费定位（ttl_expired、prefix_mutation、uncached_tail、model_switch）与 5m vs 1h TTL 盈亏平衡模拟器，支持 Pi、Claude Code 与 Codex CLI 会话日志。提供实时底栏状态（cache % | waste $ | ttl）、/cache-audit 命令、/cache-fix 提示模板、技能与零依赖 CLI/MCP 服务器。作者：TranHoaiPhu。MIT。"
+        ]
+      },
+      "categories": [
+        "context-management"
+      ],
+      "searchText": " cachescope Offline prompt cache analyzer, root-cause waste debugger (ttl_expired, prefix_mutation, uncached_tail, model_switch), and 5m vs 1h TTL break-even simulator for Pi, Claude Code, and Codex CLI sessions. Adds a live footer indicator (cache % | waste $ | ttl), /cache-audit command, /cache-fix prompt template, skill, and zero-dependency CLI/MCP server. By TranHoaiPhu. MIT. 离线提示词缓存分析、根因浪费定位（ttl_expired、prefix_mutation、uncached_tail、model_switch）与 5m vs 1h TTL 盈亏平衡模拟器，支持 Pi、Claude Code 与 Codex CLI 会话日志。提供实时底栏状态（cache % | waste $ | ttl）、/cache-audit 命令、/cache-fix 提示模板、技能与零依赖 CLI/MCP 服务器。作者：TranHoaiPhu。MIT。 Context Management packages pi install npm:cachescope 上下文管理",
+      "projectUrl": "https://github.com/TranHoaiPhu/cachescope",
+      "repoUrl": "https://github.com/TranHoaiPhu/cachescope",
+      "npmPackage": "cachescope",
+      "npmUrl": "https://www.npmjs.com/package/cachescope",
+      "install": "pi install npm:cachescope",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=cachescope",
+      "directoryUrl": "https://piindex.dev/?q=cachescope",
       "guideUrl": null,
       "guides": []
     },
