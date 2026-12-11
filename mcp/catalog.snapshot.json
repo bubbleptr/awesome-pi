@@ -29,7 +29,7 @@
       "id": "durable",
       "name": "Built on Pi Durable",
       "nameZh": "基于 Pi Durable",
-      "count": 14,
+      "count": 15,
       "piindexUrl": "https://piindex.dev/?category=durable"
     },
     {
@@ -267,7 +267,7 @@
       "name": "Built on Pi Durable",
       "nameZh": "基于 Pi Durable",
       "kind": "durable",
-      "count": 14,
+      "count": 15,
       "piindexUrl": "https://piindex.dev/?category=built-on-pi-durable",
       "guideUrl": null
     },
@@ -6401,6 +6401,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=Elflodge",
       "directoryUrl": "https://piindex.dev/?q=Elflodge",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pots-4ea28442",
+      "name": "Pots",
+      "kind": "durable",
+      "kindName": "Built on Pi Durable",
+      "kindNameZh": "基于 Pi Durable",
+      "descriptions": {
+        "en": [
+          "The full personal agent, right inside the chat apps you already use, on the AI subscription you already pay for. By Crokily."
+        ],
+        "zh": [
+          "完整的个人 AI 助理，就在你已经在用的聊天软件里，用你已经在付的 AI 订阅。作者：Crokily。"
+        ]
+      },
+      "categories": [
+        "built-on-pi-durable"
+      ],
+      "searchText": " Pots The full personal agent, right inside the chat apps you already use, on the AI subscription you already pay for. By Crokily. 完整的个人 AI 助理，就在你已经在用的聊天软件里，用你已经在付的 AI 订阅。作者：Crokily。 Built on Pi Durable durable npm install -g pi-durable-bot 基于 Pi Durable",
+      "projectUrl": "https://github.com/Crokily/pi-durable-bot",
+      "repoUrl": "https://github.com/Crokily/pi-durable-bot",
+      "npmPackage": "pi-durable-bot",
+      "npmUrl": "https://www.npmjs.com/package/pi-durable-bot",
+      "install": "npm install -g pi-durable-bot",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Pots",
+      "directoryUrl": "https://piindex.dev/?q=Pots",
       "guideUrl": null,
       "guides": []
     },
