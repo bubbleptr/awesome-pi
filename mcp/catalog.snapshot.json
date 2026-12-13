@@ -6988,16 +6988,16 @@
       "kindNameZh": "客户端与 SDK",
       "descriptions": {
         "en": [
-          "Desktop workbench with Pi bundled. Direct mode puts diffs and a terminal alongside the conversation. Compile mode runs independent Pi tasks in parallel and passes file changes to dependent tasks. Download the macOS or Windows installer or the local browser build for Linux."
+          "Review diffs and run tests beside Pi, or run Pi tasks in parallel and pass changed files to the next task. Download the macOS or Windows app or the local browser build for Linux."
         ],
         "zh": [
-          "内置 Pi 的桌面工作台。Direct 模式可在对话旁查看文件差异、打开终端。Compile 模式按依赖并行运行多个 Pi，下游任务直接使用上游改过的文件。下载 macOS、Windows 安装包或 Linux 本地浏览器版。"
+          "内置 Pi 的桌面工作台。对照 diff 跑测试，或让多个 Pi 并行开发、把代码交给下游任务验证。下载 macOS、Windows 桌面版或 Linux 本地浏览器版。"
         ]
       },
       "categories": [
         "clients-sdks"
       ],
-      "searchText": " Pi^n Desktop workbench with Pi bundled. Direct mode puts diffs and a terminal alongside the conversation. Compile mode runs independent Pi tasks in parallel and passes file changes to dependent tasks. Download the macOS or Windows installer or the local browser build for Linux. 内置 Pi 的桌面工作台。Direct 模式可在对话旁查看文件差异、打开终端。Compile 模式按依赖并行运行多个 Pi，下游任务直接使用上游改过的文件。下载 macOS、Windows 安装包或 Linux 本地浏览器版。 Clients & SDKs clients  客户端与 SDK",
+      "searchText": " Pi^n Review diffs and run tests beside Pi, or run Pi tasks in parallel and pass changed files to the next task. Download the macOS or Windows app or the local browser build for Linux. 内置 Pi 的桌面工作台。对照 diff 跑测试，或让多个 Pi 并行开发、把代码交给下游任务验证。下载 macOS、Windows 桌面版或 Linux 本地浏览器版。 Clients & SDKs clients  客户端与 SDK",
       "projectUrl": "https://github.com/zhexusun10/Pi-n",
       "repoUrl": "https://github.com/zhexusun10/Pi-n",
       "npmPackage": null,
