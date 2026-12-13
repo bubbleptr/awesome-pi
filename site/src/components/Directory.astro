@@ -198,7 +198,7 @@ const structuredData = directoryGraph({
                 const description = descriptions.join(' ');
                 const long = description.length > (locale === 'zh' ? 110 : 220);
                 const otherLocale: Locale = locale === 'zh' ? 'en' : 'zh';
-                const search = `${resource.descriptions[otherLocale].join(' ')} ${resource.categories.map(id => categoryLabel(categoryMap.get(id)!.name, otherLocale)).join(' ')} ${resource.kind}`;
+                const search = `${resource.descriptions[otherLocale].join(' ')} ${resource.categories.map(id => categoryLabel(categoryMap.get(id)!.name, otherLocale)).join(' ')}`;
                 const metrics = statsFor(resource, stats);
                 const addedDate = addedDateFor(resource, addedSnapshot);
                 const isNew = isRecentlyAdded(addedDate, addedReferenceDate, 14);
