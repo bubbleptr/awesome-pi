@@ -36,7 +36,7 @@
       "id": "clients",
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
-      "count": 6,
+      "count": 7,
       "piindexUrl": "https://piindex.dev/?category=clients"
     },
     {
@@ -276,7 +276,7 @@
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
       "kind": "clients",
-      "count": 6,
+      "count": 7,
       "piindexUrl": "https://piindex.dev/?category=clients-sdks",
       "guideUrl": null
     },
@@ -6977,6 +6977,37 @@
       "weeklyTrendPercent": -54,
       "piindexUrl": "https://piindex.dev/?q=Pi+GPUI",
       "directoryUrl": "https://piindex.dev/?q=Pi+GPUI",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-n-26faa894",
+      "name": "Pi^n",
+      "kind": "clients",
+      "kindName": "Clients & SDKs",
+      "kindNameZh": "客户端与 SDK",
+      "descriptions": {
+        "en": [
+          "Desktop workbench with Pi bundled. Direct mode puts diffs and a terminal alongside the conversation. Compile mode runs independent Pi tasks in parallel and passes file changes to dependent tasks. Download the macOS or Windows installer or the local browser build for Linux."
+        ],
+        "zh": [
+          "内置 Pi 的桌面工作台。Direct 模式可在对话旁查看文件差异、打开终端。Compile 模式按依赖并行运行多个 Pi，下游任务直接使用上游改过的文件。下载 macOS、Windows 安装包或 Linux 本地浏览器版。"
+        ]
+      },
+      "categories": [
+        "clients-sdks"
+      ],
+      "searchText": " Pi^n Desktop workbench with Pi bundled. Direct mode puts diffs and a terminal alongside the conversation. Compile mode runs independent Pi tasks in parallel and passes file changes to dependent tasks. Download the macOS or Windows installer or the local browser build for Linux. 内置 Pi 的桌面工作台。Direct 模式可在对话旁查看文件差异、打开终端。Compile 模式按依赖并行运行多个 Pi，下游任务直接使用上游改过的文件。下载 macOS、Windows 安装包或 Linux 本地浏览器版。 Clients & SDKs clients  客户端与 SDK",
+      "projectUrl": "https://github.com/zhexusun10/Pi-n",
+      "repoUrl": "https://github.com/zhexusun10/Pi-n",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Pi%5En",
+      "directoryUrl": "https://piindex.dev/?q=Pi%5En",
       "guideUrl": null,
       "guides": []
     },
