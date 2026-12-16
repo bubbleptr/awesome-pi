@@ -1,4 +1,4 @@
-import { directoryPath, PAGE_SIZE } from '../lib/directory-paths';
+import { directoryOrder, directoryPath, PAGE_SIZE } from '../lib/directory-paths';
 import { filterResources, readFilters, sortResources, writeFilters, type SortOrder } from '../lib/filter';
 import { searchable, type SearchIndex } from '../lib/search-index';
 import { initializeInteractions } from './interactions';
@@ -37,6 +37,10 @@ export function initializeDirectory(document: Document, window: Window, renderCa
   const empty = layout.querySelector<HTMLElement>('#empty-state')!;
   const error = layout.querySelector<HTMLElement>('#search-error')!;
   const options = [...select.options];
+  // A search or custom sort replaces the static page, including its page number and examples.
+  const pageLabels = [...root.querySelectorAll<HTMLElement>('[data-filtered-text]')].map(element => ({
+    element, original: element.textContent, filtered: element.dataset.filteredText!,
+  }));
   const staticPage = {
     rows: [...list.children], links: [...pager.children], heading: heading.textContent, count: count.textContent,
   };
@@ -96,6 +100,9 @@ export function initializeDirectory(document: Document, window: Window, renderCa
     const revision = ++generation;
     const search = query(page);
     const active = Boolean(search);
+    for (const { element, original, filtered } of pageLabels) {
+      element.textContent = active ? filtered : original;
+    }
     if (history) {
       window.history[history === 'push' ? 'pushState' : 'replaceState'](null, '', window.location.pathname + search);
     }
@@ -130,7 +137,8 @@ export function initializeDirectory(document: Document, window: Window, renderCa
       const { entries, categories } = await loadIndex();
       if (revision !== generation) return;
       const sort = sortSelect.value as SortOrder;
-      const matches = sortResources(filterResources(entries, { q: input.value, category: scope }), sort);
+      const filtered = filterResources(entries, { q: input.value, category: scope });
+      const matches = scope === 'all' && sort === 'default' ? directoryOrder(filtered) : sortResources(filtered, sort);
       const pages = Math.ceil(matches.length / PAGE_SIZE);
       const lastPage = Math.max(1, pages);
       if (page > lastPage) {
@@ -228,12 +236,15 @@ export function initializeDirectory(document: Document, window: Window, renderCa
   window.addEventListener('popstate', restore);
   restore();
 
-  // The former single page also exposed #resource-id URLs in its structured data.
+  // Resource fragments from the former home or an earlier listing may now be on another page.
   const id = window.location.hash.slice(1);
-  if (home && !query() && id && !document.getElementById(id)) {
+  if (scope === 'all' && !query() && id && !document.getElementById(id)) {
     void loadIndex().then(({ entries }) => {
-      const match = entries.find(entry => entry.id === id);
-      if (match && !query()) window.location.replace(directoryPath(locale, 'all', Math.floor(match.index / PAGE_SIZE) + 1) + '#' + id);
+      if (query() || window.location.hash.slice(1) !== id) return;
+      const index = directoryOrder(entries).findIndex(entry => entry.id === id);
+      if (index < 0) return;
+      const path = directoryPath(locale, 'all', Math.floor(index / PAGE_SIZE) + 1);
+      if (path !== window.location.pathname) window.location.replace(path + '#' + id);
     }).catch(() => {});
   }
 }

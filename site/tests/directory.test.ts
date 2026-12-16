@@ -34,6 +34,12 @@ const searchIndex: SearchIndex = {
   ],
 };
 
+// One extra kind lands halfway through a full page of packages, moving the final package to page two.
+const packages = Array.from({ length: PAGE_SIZE }, (_, index) => ({ ...searchIndex.entries[0], id: `web-${index}`, index }));
+const mixedIndex = async () => Response.json({
+  ...searchIndex, entries: [...packages, { ...searchIndex.entries[1], index: PAGE_SIZE }],
+});
+
 const renderCard: typeof renderSearchCard = (document, locale, entry) => {
   const row = document.createElement('article');
   row.id = entry.id;
@@ -210,6 +216,15 @@ describe('directory interactions', () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
+  test('locates old resource fragments by their current page instead of their source index', async () => {
+    const lastPackage = packages.at(-1)!.id;
+    const home = setup(`/#${lastPackage}`, { fetch: mixedIndex });
+    const directory = setup('/zh/directory/page/2/#r2', { fetch: mixedIndex });
+    await settle();
+    expect(home.location.pathname + home.location.hash).toBe(`/directory/page/2/#${lastPackage}`);
+    expect(directory.location.pathname + directory.location.hash).toBe('/zh/directory/#r2');
+  });
+
   test('keeps the static page when a pending search is cleared', async () => {
     let complete!: (response: Response) => void;
     const pending = new Promise<Response>(resolve => { complete = resolve; });
@@ -241,6 +256,21 @@ describe('directory interactions', () => {
     expect(error.hidden).toBe(true);
     expect(resultIds(win)).toEqual(['r2']);
     expect(win.location.search).toBe('?q=workflow');
+  });
+
+  test('interleaves default global matches before pagination without changing scoped or explicit sorts', async () => {
+    const all = setup('/directory/?q=pi', { fetch: mixedIndex });
+    const scoped = setup('/directory/packages/?q=pi', { scope: 'packages', fetch: mixedIndex });
+    const sorted = setup('/directory/?q=pi&sort=downloads', { fetch: mixedIndex });
+    await settle();
+    const ids = packages.map(item => item.id);
+    expect(resultIds(scoped)).toEqual(ids);
+    expect(resultIds(sorted)).toEqual(ids);
+    const first = resultIds(all);
+    expect(first).toHaveLength(PAGE_SIZE);
+    all.document.querySelector<HTMLAnchorElement>('.pagination [rel=next]')!.click();
+    await settle();
+    expect([...first, ...resultIds(all)]).toEqual([...ids.slice(0, PAGE_SIZE / 2), 'r2', ...ids.slice(PAGE_SIZE / 2)]);
   });
 
   test('sorts the complete index and restores search and sort through history', async () => {

@@ -4,7 +4,7 @@ import { Window, type HTMLAnchorElement, type HTMLInputElement } from 'happy-dom
 import { loadStats, statsFor } from '../src/lib/stats';
 import { addedDateFor, loadAddedSnapshot } from '../src/lib/added';
 import type { Locale } from '../src/lib/catalog';
-import { directoryPages, directoryPath, PAGE_SIZE } from '../src/lib/directory-paths';
+import { directoryOrder, directoryPages, directoryPath, PAGE_SIZE } from '../src/lib/directory-paths';
 import { initializeDirectory } from '../src/scripts/directory';
 import { loadPublishedCatalog as loadCatalog, getPublishedSlugs, packagePath, publishedRoutes, resolvePublishedResource, routePath, type RouteKind } from '../src/lib/published-routes';
 import { getEditorial } from '../src/lib/editorial';
@@ -23,6 +23,11 @@ const resourcesById = new Map(catalog.resources.map(resource => [resource.id, re
 const stats = loadStats();
 const addedSnapshot = loadAddedSnapshot();
 const listings = directoryPages(catalog);
+const allResources = directoryOrder(catalog.resources);
+const directoryGuides = [
+  ...getPublishedSlugs('categories').map(slug => ({ kind: 'categories' as const, slug, category: slug })),
+  { kind: 'topics' as const, slug: 'pi-durable', category: 'durable' },
+];
 
 function checkResourceCards(document: Window['document'], locale: Locale) {
   const cards = [...document.querySelectorAll('#resources .resource[data-resource]')];
@@ -124,7 +129,7 @@ describe('generated static pages', () => {
       win.happyDOM.abort();
     });
 
-    test(`${locale} directory pages contain every resource exactly once in catalog order`, () => {
+    test(`${locale} directory pages contain every resource exactly once in mixed directory order`, () => {
       const ids: string[] = [];
       let collapsible = 0;
       for (let page = 1; page <= Math.ceil(catalog.resources.length / PAGE_SIZE); page++) {
@@ -142,18 +147,21 @@ describe('generated static pages', () => {
           collapsible += win.document.querySelectorAll('.description-collapsible .description-text').length;
         } finally { win.happyDOM.abort(); }
       }
-      expect(ids).toEqual(catalog.resources.map(resource => resource.id));
+      expect(ids).toEqual(allResources.map(resource => resource.id));
+      expect([...ids].sort()).toEqual(catalog.resources.map(resource => resource.id).sort());
       expect(collapsible).toBeGreaterThan(0);
     });
 
     test(`${locale} category and pagination links work without JavaScript`, () => {
       const route = (category: string, page: number) => directoryPath(locale, category, page, catalog.categories);
       const links = new Set<string>();
+      const pageSets = new Set<string>();
+      const packageIds: string[] = [];
       for (const { category, page } of listings) {
         const path = route(category, page);
         const html = readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
-        const matching = catalog.resources.filter(resource =>
-          category === 'all' || resource.kind === category || resource.categories.includes(category));
+        const matching = category === 'all' ? allResources : catalog.resources.filter(resource =>
+          resource.kind === category || resource.categories.includes(category));
         const ids: string[] = [];
         const pagination: string[] = [];
         const canonical: string[] = [];
@@ -176,12 +184,66 @@ describe('generated static pages', () => {
         expect(language, path).toEqual([directoryPath(locale === 'en' ? 'zh' : 'en', category, page, catalog.categories)]);
         expect([...active], path).toEqual([category]);
         expect(ids, path).toEqual(matching.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(resource => resource.id));
+        if (category === 'all' || category === 'packages') {
+          // Changing only the order would still leave two pages with identical resources.
+          const key = [...ids].sort().join(',');
+          expect(pageSets.has(key), path).toBe(false);
+          pageSets.add(key);
+          if (category === 'packages') packageIds.push(...ids);
+        }
         if (page > 1) expect(pagination, path).toContain(route(category, page - 1));
         if (page * PAGE_SIZE < matching.length) expect(pagination, path).toContain(route(category, page + 1));
       }
+      expect(packageIds).toEqual(catalog.resources.filter(resource => resource.kind === 'packages').map(resource => resource.id));
       for (const { kind, id } of catalog.categories) {
         expect(links).toContain(route(kind, 1));
         expect(links).toContain(route(id, 1));
+      }
+    });
+
+    test(`${locale} directory pages have distinct Pi titles, breadcrumbs and links to matching guides`, () => {
+      const titles = new Set<string>();
+      const headings = new Set<string>();
+      const descriptions = new Set<string>();
+      for (const { category, page } of listings) {
+        const path = directoryPath(locale, category, page, catalog.categories);
+        const html = readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
+        const breadcrumbs: string[] = [];
+        const guides: string[] = [];
+        let title = '';
+        let heading = '';
+        let description = '';
+        let schema = '';
+        new HTMLRewriter()
+          .on('head title', { text(chunk) { title += chunk.text; } })
+          .on('h1', { text(chunk) { heading += chunk.text; } })
+          .on('meta[name="description"]', { element(el) { description = el.getAttribute('content')?.trim() ?? ''; } })
+          .on('script[type="application/ld+json"]', { text(chunk) { schema += chunk.text; } })
+          .on('nav.breadcrumbs:not([hidden]):not([aria-hidden="true"]) a[href]', {
+            element(el) { breadcrumbs.push(el.getAttribute('href')!); },
+          })
+          .on('a[data-directory-guide]', { element(el) { guides.push(el.getAttribute('href')!); } })
+          .transform(html);
+        expect(title.replace(/\s*\| Pi Index$/, ''), path).toMatch(/\bPi\b/);
+        expect(heading, path).toMatch(/\bPi\b/);
+        expect(description, path).toBeTruthy();
+        expect(titles.has(title), path).toBe(false);
+        expect(headings.has(heading), path).toBe(false);
+        expect(descriptions.has(description), path).toBe(false);
+        titles.add(title);
+        headings.add(heading);
+        descriptions.add(description);
+
+        const graph = JSON.parse(schema)['@graph'];
+        const trail = graph.find((item: { '@type': string }) => item['@type'] === 'BreadcrumbList');
+        const home = locale === 'zh' ? '/zh/' : '/';
+        expect(breadcrumbs[0], path).toBe(home);
+        // The current page is plain text in the visible trail and its canonical URL in JSON-LD.
+        expect(trail?.itemListElement.map((crumb: { item: string }) => crumb.item), path)
+          .toEqual([...breadcrumbs, path].map(href => `https://piindex.dev${href}`));
+
+        const guide = directoryGuides.find(item => item.category === category);
+        if (guide) expect(guides, path).toContain(routePath(guide.kind, guide.slug, locale));
       }
     });
   }
@@ -206,6 +268,11 @@ describe('published editorial pages', () => {
         expect(win.document.querySelector('[data-interactions]')?.getAttribute('data-surface')).toBe(kind === 'packages' ? 'detail' : kind === 'topics' ? 'topic' : 'category');
         expect(win.document.querySelectorAll('[data-repo-link]').length).toBeGreaterThan(0);
         expect(win.document.querySelectorAll('[data-copy][data-package]').length).toBeGreaterThan(0);
+        const listing = directoryGuides.find(guide => guide.kind === kind && guide.slug === slug);
+        if (listing) {
+          const target = directoryPath(locale, listing.category, 1, catalog.categories);
+          expect(win.document.querySelector('a[data-browse-directory]')?.getAttribute('href')).toBe(target);
+        }
         if (slug === 'jev') {
           expect(win.document.title).toContain('TypeSafe AI');
           expect(win.document.title).toContain('Jev');
@@ -244,6 +311,13 @@ describe('published editorial pages', () => {
         expect(card.getAttribute('href')).toBe(routePath(kind, slug, locale));
       }
       expect(win.document.querySelector('.guides-all-link')?.getAttribute('href')).toBe(locale === 'zh' ? '/zh/guides/' : '/guides/');
+      const featured = ['pi-mcp-adapter', 'tintinweb-pi-subagents', 'pi-web-access']
+        .filter(slug => publishedRoutes.packages[slug]?.status === 'active');
+      const packageLinks = [...win.document.querySelectorAll('a[data-package-guide]')];
+      expect(packageLinks.map(link => link.getAttribute('href')).sort()).toEqual(
+        featured.map(slug => routePath('packages', slug, locale)).sort(),
+      );
+      for (const link of packageLinks) expect(link.closest('[data-resource]')).toBeNull();
       expect(win.document.querySelectorAll('.guide-link[data-category], .package-link[data-category], .topic-link[data-category]')).toHaveLength(0);
       for (const link of win.document.querySelectorAll('.directory-guides a')) {
         const visible = link.cloneNode(true) as HTMLAnchorElement;
@@ -308,10 +382,41 @@ describe('published editorial pages', () => {
       initializeDirectory(win.document as unknown as Document, win as unknown as globalThis.Window);
       await win.happyDOM.waitUntilComplete();
       expect(requests).toEqual(['/search-index.json']);
-      expect(win.document.querySelector<HTMLInputElement>('#search')!.value).toBe('Brave');
-      const expected = catalog.resources.filter(resource => /brave/i.test(resource.searchText));
+      const input = win.document.querySelector<HTMLInputElement>('#search')!;
+      expect(input.value).toBe('Brave');
+      const expected = directoryOrder(catalog.resources.filter(resource => /brave/i.test(resource.searchText)));
       expect(expected.length).toBeGreaterThan(0);
       expect(checkResourceCards(win.document, locale)).toEqual(expected.map(resource => resource.id));
+
+      input.value = 'code';
+      input.dispatchEvent(new win.Event('input', { bubbles: true }));
+      await win.happyDOM.waitUntilComplete();
+      const mixed = directoryOrder(catalog.resources.filter(resource => resource.searchText.toLowerCase().includes(input.value)));
+      expect(new Set(mixed.map(resource => resource.kind)).size).toBeGreaterThan(1);
+      expect(checkResourceCards(win.document, locale)).toEqual(mixed.slice(0, PAGE_SIZE).map(resource => resource.id));
+    } finally { win.happyDOM.abort(); }
+  });
+
+  test('searching from a later page replaces the static page number and examples until cleared', async () => {
+    const path = '/directory/page/2/';
+    const win = createWindow(`https://example.com${path}`);
+    try {
+      win.document.write(readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8'));
+      Object.assign(win, { fetch: async () => new Response(readFileSync(new URL('../dist/search-index.json', import.meta.url), 'utf8')) });
+      initializeDirectory(win.document as unknown as Document, win as unknown as globalThis.Window);
+      const input = win.document.querySelector<HTMLInputElement>('#search')!;
+      const labels = () => ['h1', '.breadcrumbs [aria-current]', '.intro-description'].map(selector => win.document.querySelector(selector)!.textContent);
+      const original = labels();
+      expect(original[0]).toContain('Page 2');
+      input.value = 'Brave';
+      input.dispatchEvent(new win.Event('input'));
+      await win.happyDOM.waitUntilComplete();
+      const filtered = labels();
+      expect(filtered[0]).not.toContain('Page 2');
+      expect(filtered[1]).toBe('Filtered results');
+      expect(filtered[2]).not.toBe(original[2]);
+      win.document.querySelector('#clear-search')!.dispatchEvent(new win.MouseEvent('click'));
+      expect(labels()).toEqual(original);
     } finally { win.happyDOM.abort(); }
   });
 

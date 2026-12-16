@@ -61,12 +61,14 @@
 .guide-card-link > span { display: inline-block; font-size: var(--text-lg); }
 .guide-card-link:active { opacity: .7; }
 .guide-card:focus-within { box-shadow: var(--card-shadow-hover); }
+.package-guides { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 10px; font-size: var(--text-base); font-weight: 550; color: var(--ink-secondary); }
+.package-guides a { display: inline-flex; align-items: center; min-height: 36px; font-family: var(--mono); font-size: var(--text-sm); color: var(--accent); overflow-wrap: anywhere; }
 .resource-guide-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--ink-muted); font-size: var(--text-sm); }
 .resource-guide-links a { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; }
 .resource-guide-links .package-link { color: var(--accent); font-weight: 550; }
 @media (hover: hover) and (pointer: fine) {
   .guide-card:hover { box-shadow: var(--card-shadow-hover); }
-  .guide-card:hover .guide-card-link, .guide-card-link:hover, .guides-all-link:hover, .resource-guide-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+  .guide-card:hover .guide-card-link, .guide-card-link:hover, .guides-all-link:hover, .package-guides a:hover, .resource-guide-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .guide-card-link > span { transition: transform 150ms ease; }
@@ -93,7 +95,7 @@
     scroll-snap-align: start;
     padding: 14px 16px 10px;
   }
-  .guide-card-link { min-height: 40px; }
+  .guide-card-link, .package-guides a { min-height: 40px; }
   .resource-guide-links a { min-height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {

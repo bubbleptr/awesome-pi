@@ -9,11 +9,15 @@ import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
 import ThemeInit from './ThemeInit.astro';
 import type { Locale } from '../lib/catalog';
+import { directoryCopy } from '../lib/directory-copy';
 import { addedReferenceDate, catalog, homeSections, stats } from '../lib/directory-data';
-import { directoryPath, PAGE_SIZE } from '../lib/directory-paths';
+import { guideForCategory } from '../lib/directory-guides';
+import { directoryOrder, directoryPath, PAGE_SIZE } from '../lib/directory-paths';
+import { getEditorial } from '../lib/editorial';
 import { filterResources } from '../lib/filter';
 import { categoryLabel, kindOrder, repository, text } from '../lib/i18n';
-import { directoryGraph } from '../lib/structured-data';
+import { routePath } from '../lib/published-routes';
+import { directoryGraph, pageHeadline } from '../lib/structured-data';
 import '../styles/global.css';
 import '../styles/directory.css';
 
@@ -40,20 +44,37 @@ const showSidebar = !home && sidebarGroups.length > 0;
 const group = groups.find(item => item.kind === category);
 const label = child ? categoryLabel(child.name, locale) : group ? t.kinds[group.kind] : t.all;
 const sections = home ? homeSections() : [];
-const listing = home ? [] : filterResources(resources, { category, q: '' });
+const listing = home ? [] : category === 'all' ? directoryOrder(resources) : filterResources(resources, { category, q: '' });
 const visible = home ? sections.flatMap(section => section.resources) : listing.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 const pageCount = Math.ceil(listing.length / PAGE_SIZE);
 const pageLabel = zh ? `第 ${page} 页，共 ${pageCount} 页` : `Page ${page} of ${pageCount}`;
-const pagination = page > 1 ? (zh ? ` · 第 ${page} 页` : ` · Page ${page}`) : '';
-const title = home ? t.title : `${label}${pagination} | Pi Index`;
-const description = home ? t.description : zh
-  ? `浏览 Pi Index 中的${label}（共 ${listing.length} 项），查看项目介绍、下载量和安装命令。${pagination}`
-  : `Browse ${listing.length} resources in ${label} on Pi Index, with project descriptions, downloads and install commands.${pagination}`;
+const pageName = zh ? `第 ${page} 页` : `Page ${page}`;
+const copy = directoryCopy[category]?.[locale] ?? {
+  heading: `Pi ${label}`,
+  intro: zh ? `浏览「${label}」分类下的 Pi 项目，查看项目介绍和源码。`
+    : `Browse Pi projects in ${label}, with descriptions and links to the source code.`,
+};
+const heading = home ? t.heading : page > 1 ? `${copy.heading} · ${pageName}` : copy.heading;
+const title = home ? t.title : `${heading} | Pi Index`;
+const examples = new Intl.ListFormat(locale).format(visible.slice(0, 3).map(item => item.name));
+const intro = home ? t.intro : page === 1 ? copy.intro : zh
+  ? `本页收录 ${visible.length} 个项目，包括 ${examples}。`
+  : `Browse ${visible.length} ${visible.length === 1 ? 'project' : 'projects'} on this page, including ${examples}.`;
+const description = home ? t.description : page === 1 ? intro : `${heading}${zh ? '。' : '. '}${intro}`;
+const guide = guideForCategory(category);
+const breadcrumbs = home ? [] : [
+  { name: 'Pi Index', path: base },
+  { name: t.navDirectory, path: categoryUrl('all') },
+  ...(child ? [{ name: t.kinds[child.kind], path: categoryUrl(child.kind) }] : []),
+  ...(category !== 'all' ? [{ name: label, path: categoryUrl(category) }] : []),
+  ...(page > 1 ? [{ name: pageName, path: path(locale) }] : []),
+];
 const statsDate = stats.generatedAt
   ? new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US', { dateStyle: 'medium' }).format(new Date(stats.generatedAt))
   : null;
 const structuredData = directoryGraph({
   locale, url: canonicalUrl.href, name: title, description, dateModified: stats.generatedAt,
+  breadcrumbs: breadcrumbs.map(crumb => ({ name: crumb.name, url: new URL(crumb.path, Astro.site).href })),
   items: visible.map(resource => ({ name: resource.name, url: new URL(`#${resource.id}`, canonicalUrl).href })),
 });
 ---
@@ -101,9 +122,18 @@ const structuredData = directoryGraph({
       data-total={total} data-scope={category} data-reference-date={addedReferenceDate}>
       <section class="intro" aria-labelledby="page-title">
         <div class="intro-copy">
-          <p class="eyebrow">{home ? t.eyebrow : t.navDirectory}</p>
-          <h1 id="page-title">{home ? t.heading : label}</h1>
-          {home && <p class="intro-description">{t.intro}</p>}
+          {home ? <p class="eyebrow">{t.eyebrow}</p> : (
+            <nav class="breadcrumbs" aria-label={zh ? '面包屑导航' : 'Breadcrumbs'}>
+              {breadcrumbs.map((crumb, index) => index === breadcrumbs.length - 1
+                ? <span aria-current="page" data-filtered-text={page > 1 ? (zh ? '筛选结果' : 'Filtered results') : undefined}>{crumb.name}</span>
+                : <><a href={crumb.path}>{crumb.name}</a><span aria-hidden="true">›</span></>)}
+            </nav>
+          )}
+          <h1 id="page-title" data-filtered-text={page > 1 ? copy.heading : undefined}>{heading}</h1>
+          <p class="intro-description" data-filtered-text={page > 1 ? copy.intro : undefined}>{intro}</p>
+          {guide && <a class="directory-guide-link" data-directory-guide={guide.slug} href={routePath(guide.kind, guide.slug, locale)}>
+            {pageHeadline(getEditorial(guide.kind, guide.slug).title[locale])} <span aria-hidden="true">→</span>
+          </a>}
         </div>
         <div class="intro-stats" aria-label={zh ? '目录统计' : 'Directory statistics'}>
           <div><strong>{total}</strong><span>{t.resources}</span></div>

@@ -13,7 +13,7 @@
 - 两种语言的名称、项目链接、分类及安装命令必须对应。除已发布包整条记录缺失可由归档补齐外，翻译冲突、重复行、安装命令不一致或无法解析的资源行会阻止构建，避免静默丢失内容。
 - `Editor Integration` 兼容现有的三级标题。编辑器集成、主题、扩展、基于 Pi Durable 的项目、客户端与 SDK 和独立发行版分别展示；`Built on Pi Durable` 是独立类型（`durable`），与 Packages 下同名同链接的 Pi Package（如 pi-fabric、webfox）不冲突，后者仍留在 Packages 下。`Clients & SDKs` 是独立类型（`clients`）：不 fork Pi agent 核心的前端与 SDK。`Community Resources` 是独立类型（`community`）：网站、目录和其他非 fork 的社区资源，不是 Pi Package。`Web UI` 不再作为 Packages 子分类。
 - 资源链接须使用 HTTP 或 HTTPS。安装命令可省略；有命令时原样展示，网站只复制文本，不执行命令。
-- 新增功能分类时，英文标题会自动成为分类；可在 `site/src/lib/i18n.ts` 中补充中文分类标签。
+- 新增功能分类时，英文标题会自动成为分类。可在 `site/src/lib/i18n.ts` 中补充中文分类标签，在 `site/src/lib/directory-copy.ts` 中补充中英文页面标题和导语。暂缺文案时使用分类名称生成标题和简介。
 
 ## 本地开发
 
@@ -51,7 +51,9 @@ bun run --cwd site preview
 ## 首页、目录和搜索
 
 - 首页最多展示 18 条不同的资源和 6 张指南卡片。`site/src/lib/directory-data.ts` 先选周下载量最高的 6 个扩展，再按收录日期选 6 个新条目，为主题和客户端各保留 3 个名额。主题优先取自精选分类，客户端和同组主题按 Star 数排序。
-- 完整目录和各分类都按 README 顺序生成静态页面，每页最多 24 项。比如 `/zh/directory/page/2/`、`/directory/packages/`、`/directory/packages/subagents/`。只有一个子类的大类共用一个列表。关闭 JavaScript 后仍可翻页、打开项目、展开长介绍和手动复制命令。
+- 首页指南区另有 3 个固定的插件指南链接，分别指向 `pi-mcp-adapter`、`@tintinweb/pi-subagents` 和 `pi-web-access`。它们只在对应指南处于发布状态时显示，不受下载量或收录日期影响。
+- 完整目录和各分类生成静态页面，每页最多 24 项。比如 `/zh/directory/page/2/`、`/directory/packages/`、`/directory/packages/subagents/`。全部资源按各大类占比交错展示，避免连续多页与扩展包列表重复。分类内保留 README 顺序。只有一个子类的大类共用一个列表。关闭 JavaScript 后仍可翻页、打开项目、展开长介绍和手动复制命令。
+- 每个目录分页都有独立标题、简介、canonical 和中英文互链。面包屑导航与 `BreadcrumbList` 结构化数据共用同一路径。分类选型指南和 Pi Durable 专题与对应的资源列表互相链接，映射在 `site/src/lib/directory-guides.ts` 中维护。
 - 首页搜索覆盖全部资源，分类页搜索覆盖该类的所有分页。聚焦搜索框、打开带搜索词的链接或切换排序时，浏览器按需加载 `/search-index.json`，复用中英文介绍、分类及安装命令。多个关键词需全部匹配，忽略大小写。按 `/` 或 `Ctrl/Cmd+K` 聚焦搜索框，按 `Esc` 清空搜索词。
 - `q`、`sort` 和动态结果的 `page` 保留在地址中，切换语言、分享链接和浏览器前进后退时可恢复。旧链接如 `/?q=browser&category=packages` 会进入对应分类并保留搜索词。首页上已移走的资源锚点会定位到相应的默认目录分页。
 - `/catalog.json` 仍为 MCP 提供完整公开目录。页面搜索索引随站点构建生成，无需另行提交。

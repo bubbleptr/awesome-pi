@@ -62,11 +62,28 @@ describe('structured data graph', () => {
     const page = byType(home, 'CollectionPage');
     expect(page.dateModified).toBe(loadStats().generatedAt);
     expect(page.mainEntity).toEqual({ '@id': 'https://piindex.dev/#itemlist' });
+    expect(page).not.toHaveProperty('breadcrumb');
     const list = byType(home, 'ItemList');
     expect(list.numberOfItems).toBe(catalog.resources.length);
     expect(list.itemListElement).toHaveLength(catalog.resources.length);
     expect(home['@graph'].some(item => item['@type'] === 'BreadcrumbList')).toBe(false);
     expect(new Set(idsOf(home)).size).toBe(idsOf(home).length);
+  });
+
+  test('directory collection pages link to their localized breadcrumb trail', () => {
+    const url = 'https://piindex.dev/zh/directory/themes/';
+    const breadcrumbs = [
+      { name: 'Pi Index', url: 'https://piindex.dev/zh/' },
+      { name: '资源目录', url: 'https://piindex.dev/zh/directory/' },
+      { name: '主题', url },
+    ];
+    const graph = directoryGraph({ locale: 'zh', url, name: 'Pi 终端主题', description: '主题', items: [], breadcrumbs });
+    const trail = byType(graph, 'BreadcrumbList');
+    expect(trail['@id']).toBe(`${url}#breadcrumb`);
+    expect(byType(graph, 'CollectionPage').breadcrumb).toEqual({ '@id': trail['@id'] });
+    expect(trail.itemListElement).toEqual(breadcrumbs.map(({ name, url }, i) => ({
+      '@type': 'ListItem', position: i + 1, name, item: url,
+    })));
   });
 
   test('package guides are tech articles about the upstream package, not the maintainer', () => {
