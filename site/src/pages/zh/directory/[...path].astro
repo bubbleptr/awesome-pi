@@ -1,0 +1,12 @@
+---
+import Directory from '../../../components/Directory.astro';
+import { catalog } from '../../../lib/directory-data';
+import { directoryStaticPaths } from '../../../lib/directory-paths';
+
+export function getStaticPaths() {
+  return directoryStaticPaths(catalog);
+}
+
+const { category, page } = Astro.props;
+---
+<Directory locale="zh" category={category} page={page} />

@@ -1,6 +1,6 @@
 # 静态资源目录
 
-网站将仓库中已有的资源清单转换为可搜索、可筛选的静态目录。默认英文，`/zh/` 提供中文；搜索会同时匹配中英文介绍。
+网站从双语 README 生成精选首页和可搜索的静态目录。英文首页为 `/`，中文首页为 `/zh/`。完整目录分别位于 [英文目录](https://piindex.dev/directory/) 和 [中文目录](https://piindex.dev/zh/directory/)。
 
 网站地址：<https://piindex.dev/>，中文入口：<https://piindex.dev/zh/>。`www.piindex.dev` 在 Vercel 侧 308 到裸域，旧域名 `awesome-pi-list.vercel.app` 通过 `vercel.json` 中的 `has` 规则 308 跳转到正式域名。
 
@@ -38,7 +38,9 @@ bun run --cwd site stats
 bun run --cwd site validate
 ```
 
-验证顺序为数据与交互测试、Astro 类型检查、静态构建、生成页面完整性检查。最后一项会核对两种语言中每项资源的名称、链接、完整介绍与安装命令。
+验证依次运行数据与交互测试、Astro 类型检查、静态构建和产物测试。产物测试限制每种语言的首页 HTML 小于 120 KiB，并逐页核对完整目录中的名称、链接、介绍、统计数据和安装命令。每个资源在同一语言的默认分页中只出现一次。
+
+新增条目时先同步 `README.md` 和 `README.en.md`，在 `site/` 下运行 `bun run added`、`bun run export-catalog`。核对并提交 `site/src/data/added-dates.json` 与 `mcp/catalog.snapshot.json` 中的新记录和相关计数，避免混入无关统计变化。
 
 构建产物位于 `site/dist/`。可使用以下命令预览：
 
@@ -46,13 +48,13 @@ bun run --cwd site validate
 bun run --cwd site preview
 ```
 
-## 页面行为
+## 首页、目录和搜索
 
-- 搜索实时更新，多个关键词按“全部匹配”处理，忽略大小写。
-- 搜索词保存在 `q` 参数，分类保存在 `category` 参数。例如 `/?q=browser&category=packages`。
-- 语言切换保留搜索和分类，浏览器后退与前进会恢复筛选状态。
-- 桌面端使用侧边分类，手机端使用原生选择器。较长介绍可以展开，长安装命令可横向滚动。
-- JavaScript 不可用时，完整资源仍存在于静态 HTML 中，项目链接与介绍展开功能仍然可用。
+- 首页最多展示 18 条不同的资源和 6 张指南卡片。`site/src/lib/directory-data.ts` 先选周下载量最高的 6 个扩展，再按收录日期选 6 个新条目，为主题和客户端各保留 3 个名额。主题优先取自精选分类，客户端和同组主题按 Star 数排序。
+- 完整目录和各分类都按 README 顺序生成静态页面，每页最多 24 项。比如 `/zh/directory/page/2/`、`/directory/packages/`、`/directory/packages/subagents/`。只有一个子类的大类共用一个列表。关闭 JavaScript 后仍可翻页、打开项目、展开长介绍和手动复制命令。
+- 首页搜索覆盖全部资源，分类页搜索覆盖该类的所有分页。聚焦搜索框、打开带搜索词的链接或切换排序时，浏览器按需加载 `/search-index.json`，复用中英文介绍、分类及安装命令。多个关键词需全部匹配，忽略大小写。按 `/` 或 `Ctrl/Cmd+K` 聚焦搜索框，按 `Esc` 清空搜索词。
+- `q`、`sort` 和动态结果的 `page` 保留在地址中，切换语言、分享链接和浏览器前进后退时可恢复。旧链接如 `/?q=browser&category=packages` 会进入对应分类并保留搜索词。首页上已移走的资源锚点会定位到相应的默认目录分页。
+- `/catalog.json` 仍为 MCP 提供完整公开目录。页面搜索索引随站点构建生成，无需另行提交。
 
 ## Vercel 部署
 
@@ -67,7 +69,7 @@ bun run --cwd site preview
 - `.vercel/`、`site/dist/`、依赖与本地截图不纳入版本控制。
 - 正式域名为 `piindex.dev`，DNS 托管在 Cloudflare，记录需设为 DNS only（关闭 CF 代理）供 Vercel 签发证书。canonical、OG 链接、sitemap 与 hreflang 均由 `site/astro.config.mjs` 的 `site` 派生；`site/public/robots.txt` 指向 `sitemap-index.xml`（由 `@astrojs/sitemap` 生成）。
 
-分支验证通过后再合入 `main`。后续只需通过 PR 修改 README，合并后 Vercel 即会重新生成网站。
+分支验证通过后再合入 `main`，Vercel 会重新生成网站。
 
 ## 访问统计
 
@@ -98,7 +100,7 @@ bun run --cwd site preview
 
 ## 指南、专题与稳定地址
 
-- 首页的「热门扩展选型指南」由 `DirectoryGuides.astro` 展示为 Bento 卡片：Jev 为主卡，分类指南为紧凑卡；文案随语言切换，入口仍以发布注册表为准。使用独立 CTA，卡片正文可选择复制；「浏览全部资源」可跳过指南区直达目录。
+- 首页的「热门扩展选型指南」由 `DirectoryGuides.astro` 展示，Pi Durable 为主卡。文案随语言切换，入口取自发布注册表。「全部指南」列出更多指南，「浏览全部资源」进入完整目录。
 - `GuideIllustration.astro` 提供决策分流、子任务派发与网页来源三种装饰 SVG。仅支持精细指针悬停且未请求减少动态效果时播放一次，使用 transform / opacity；触摸与键盘操作不触发插图动画。禁止加入循环播放或动画运行依赖。
 - 专题数据的 `resources` 用于完整比较与安装说明，`alternatives` 用于“更多实现”。Jev 专题采用 5 个主推、3 个补充实现；同名项目以作者区分，并与双语 README 中的资源名称完全一致。
 - 发布注册表：`site/src/data/published-routes.json`；只有 active 包获得目录详情入口，Jev 候选不会自动生成详情页。

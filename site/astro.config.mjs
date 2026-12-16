@@ -74,7 +74,7 @@ export default defineConfig({
   vite: { server: { proxy: mediaProxy } },
   integrations: [
     sitemap({
-      filter: page => !page.includes('catalog.json') && !page.includes('llms.txt') && !page.endsWith('/404/') && !page.endsWith('/404.html'),
+      filter: page => !page.includes('catalog.json') && !page.includes('search-index.json') && !page.includes('llms.txt') && !page.endsWith('/404/') && !page.endsWith('/404.html'),
       i18n: {
         defaultLocale: 'en',
         locales: {

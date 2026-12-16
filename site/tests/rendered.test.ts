@@ -3,6 +3,8 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { Window, type HTMLAnchorElement, type HTMLInputElement } from 'happy-dom';
 import { loadStats, statsFor } from '../src/lib/stats';
 import { addedDateFor, loadAddedSnapshot } from '../src/lib/added';
+import type { Locale } from '../src/lib/catalog';
+import { directoryPages, directoryPath, PAGE_SIZE } from '../src/lib/directory-paths';
 import { initializeDirectory } from '../src/scripts/directory';
 import { loadPublishedCatalog as loadCatalog, getPublishedSlugs, packagePath, publishedRoutes, resolvePublishedResource, routePath, type RouteKind } from '../src/lib/published-routes';
 import { getEditorial } from '../src/lib/editorial';
@@ -16,6 +18,41 @@ const offlineSettings = {
 };
 const createWindow = (url?: string) => new Window(url ? { url, settings: offlineSettings } : { settings: offlineSettings });
 
+const catalog = loadCatalog();
+const resourcesById = new Map(catalog.resources.map(resource => [resource.id, resource]));
+const stats = loadStats();
+const addedSnapshot = loadAddedSnapshot();
+const listings = directoryPages(catalog);
+
+function checkResourceCards(document: Window['document'], locale: Locale) {
+  const cards = [...document.querySelectorAll('#resources .resource[data-resource]')];
+  expect(cards).toHaveLength(document.querySelectorAll('[data-resource]').length);
+  for (const row of cards) {
+    const resource = resourcesById.get(row.id)!;
+    expect(resource, row.id).toBeDefined();
+    expect(row.hasAttribute('hidden')).toBe(false);
+    expect(row.hasAttribute('data-search')).toBe(false);
+    expect(row.getAttribute('data-kind')).toBe(resource.kind);
+    expect(row.getAttribute('data-categories')).toBe(resource.categories.join(' '));
+    const detail = packagePath(resource, locale);
+    const title = row.querySelector('h3 a');
+    expect(title?.getAttribute('href')).toBe(detail ?? resource.url);
+    if (detail) expect(title?.classList.contains('package-link')).toBe(true);
+    if (['github.com', 'www.github.com', 'www.npmjs.com', 'npmjs.com'].includes(new URL(resource.url).hostname)) {
+      expect(row.querySelector('[data-repo-link]')?.getAttribute('href')).toBe(resource.url);
+    }
+    expect(row.querySelector('[data-copy]')?.getAttribute('data-copy') ?? null).toBe(resource.install);
+    expect(row.querySelector('.install-command code')?.textContent ?? null).toBe(resource.install);
+    for (const description of resource.descriptions[locale]) expect(row.textContent).toContain(description);
+    const metrics = statsFor(resource, stats);
+    expect(row.getAttribute('data-stars')).toBe(metrics.stars === null ? null : String(metrics.stars));
+    expect(row.getAttribute('data-downloads')).toBe(metrics.weekly === null ? null : String(metrics.weekly));
+    expect(row.getAttribute('data-trend')).toBe(metrics.trend === null ? null : String(metrics.trend));
+    expect(row.getAttribute('data-added')).toBe(addedDateFor(resource, addedSnapshot));
+    expect(row.querySelector('.resource-stats') !== null).toBe(metrics.stars !== null || metrics.weekly !== null);
+  }
+  return cards.map(card => card.id);
+}
 
 describe('generated static pages', () => {
   for (const [locale, path] of [['en', '../dist/index.html'], ['zh', '../dist/zh/index.html']] as const) {
@@ -30,7 +67,7 @@ describe('generated static pages', () => {
       }
     });
 
-    test(`${locale} contains the full directory and accessible controls before JavaScript runs`, () => {
+    test(`${locale} home features a selection and links to the full directory before JavaScript runs`, () => {
       const html = readFileSync(new URL(path, import.meta.url), 'utf8');
       const win = createWindow();
       win.document.write(html);
@@ -64,32 +101,88 @@ describe('generated static pages', () => {
       expect(pageEntity.url).toBe(canonical);
       expect(pageEntity.inLanguage).toBe(locale === 'zh' ? 'zh-CN' : 'en');
       expect(win.document.querySelector('label[for="search"]')).not.toBeNull();
+      expect(win.document.querySelector('input#search')).not.toBeNull();
       expect(win.document.querySelector('label[for="mobile-category"]')).not.toBeNull();
       expect(win.document.querySelector('[data-language]')?.getAttribute('href')).toBe(locale === 'en' ? '/zh/' : '/');
       expect(win.document.querySelector('[data-theme-toggle]')).not.toBeNull();
       expect(win.document.querySelector('meta[name="color-scheme"]')?.getAttribute('content')).toBe('light dark');
       expect(win.document.querySelector('.github-link')?.getAttribute('aria-label')).toBe('GitHub');
       expect(win.document.querySelector('footer a[href="https://github.com/bubbleptr/awesome-pi/issues/new"]')).not.toBeNull();
-      const catalog = loadCatalog();
-      const stats = loadStats();
-      const addedSnapshot = loadAddedSnapshot();
       expect(win.document.querySelector('#sort-select option[value="newest"]')).not.toBeNull();
-      expect(win.document.querySelectorAll('[data-resource]').length).toBe(catalog.resources.length);
-      for (const resource of catalog.resources) {
-        const row = win.document.getElementById(resource.id)!;
-        expect(row).not.toBeNull();
-        expect(row.querySelector<HTMLAnchorElement>('h3 a')?.getAttribute('href')).toBe(packagePath(resource, locale) ?? resource.url);
-        expect(row.querySelector('[data-copy]')?.getAttribute('data-copy') ?? null).toBe(resource.install);
-        for (const description of resource.descriptions[locale]) expect(row.textContent).toContain(description);
-        const metrics = statsFor(resource, stats);
-        expect(row.getAttribute('data-stars')).toBe(metrics.stars === null ? null : String(metrics.stars));
-        expect(row.getAttribute('data-downloads')).toBe(metrics.weekly === null ? null : String(metrics.weekly));
-        expect(row.getAttribute('data-added')).toBe(addedDateFor(resource, addedSnapshot));
-        expect(row.querySelector('.resource-stats') !== null).toBe(metrics.stars !== null || metrics.weekly !== null);
+      expect(win.document.querySelector(`.browse-all a[href="${directoryPath(locale)}"]`)).not.toBeNull();
+      for (const section of ['newest', 'popular', 'clients', 'themes']) {
+        expect(win.document.querySelector(`#resources [data-section="${section}"] [data-resource]`)).not.toBeNull();
       }
+      const ids = checkResourceCards(win.document, locale);
+      expect(ids.length).toBeLessThan(PAGE_SIZE);
+      expect(new Set(ids).size).toBe(ids.length);
+      const itemList = ldJson['@graph'].find((item: { '@type': string }) => item['@type'] === 'ItemList');
+      expect(itemList?.numberOfItems).toBe(ids.length);
+      expect(itemList.itemListElement.map((item: { url: string }) => item.url)).toEqual(ids.map(id => `${canonical}#${id}`));
       expect(win.document.querySelectorAll('.resource-stats').length).toBeGreaterThan(0);
       expect(win.document.querySelector('.stats-updated')).not.toBeNull();
       win.happyDOM.abort();
+    });
+
+    test(`${locale} directory pages contain every resource exactly once in catalog order`, () => {
+      const ids: string[] = [];
+      let collapsible = 0;
+      for (let page = 1; page <= Math.ceil(catalog.resources.length / PAGE_SIZE); page++) {
+        const path = directoryPath(locale, 'all', page);
+        const win = createWindow();
+        try {
+          win.document.write(readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8'));
+          expect(win.document.querySelector('label[for="search"]')).not.toBeNull();
+          expect(win.document.querySelector('label[for="mobile-category"]')).not.toBeNull();
+          expect(win.document.querySelector('#sort-select option[value="newest"]')).not.toBeNull();
+          expect(win.document.querySelectorAll('script[data-domain]')).toHaveLength(1);
+          const pageIds = checkResourceCards(win.document, locale);
+          expect(pageIds, path).toHaveLength(Math.min(PAGE_SIZE, catalog.resources.length - ids.length));
+          ids.push(...pageIds);
+          collapsible += win.document.querySelectorAll('.description-collapsible .description-text').length;
+        } finally { win.happyDOM.abort(); }
+      }
+      expect(ids).toEqual(catalog.resources.map(resource => resource.id));
+      expect(collapsible).toBeGreaterThan(0);
+    });
+
+    test(`${locale} category and pagination links work without JavaScript`, () => {
+      const route = (category: string, page: number) => directoryPath(locale, category, page, catalog.categories);
+      const links = new Set<string>();
+      for (const { category, page } of listings) {
+        const path = route(category, page);
+        const html = readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
+        const matching = catalog.resources.filter(resource =>
+          category === 'all' || resource.kind === category || resource.categories.includes(category));
+        const ids: string[] = [];
+        const pagination: string[] = [];
+        const canonical: string[] = [];
+        const language: string[] = [];
+        const active = new Set<string>();
+        // Stream the category variants without building a full DOM for every copy of a card.
+        new HTMLRewriter()
+          .on('[data-resource]', { element(el) { ids.push(el.getAttribute('id')!); } })
+          .on('link[rel="canonical"]', { element(el) { canonical.push(el.getAttribute('href')!); } })
+          .on('a[data-language]', { element(el) { language.push(el.getAttribute('href')!); } })
+          .on('.pagination a[href]', { element(el) { pagination.push(el.getAttribute('href')!); } })
+          .on('a[data-category]', { element(el) {
+            const target = route(el.getAttribute('data-category')!, 1);
+            expect(el.getAttribute('href'), path).toBe(target);
+            if (el.getAttribute('aria-current') === 'true') active.add(el.getAttribute('data-category')!);
+            links.add(target);
+          } })
+          .transform(html);
+        expect(canonical, path).toEqual([`https://piindex.dev${path}`]);
+        expect(language, path).toEqual([directoryPath(locale === 'en' ? 'zh' : 'en', category, page, catalog.categories)]);
+        expect([...active], path).toEqual([category]);
+        expect(ids, path).toEqual(matching.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(resource => resource.id));
+        if (page > 1) expect(pagination, path).toContain(route(category, page - 1));
+        if (page * PAGE_SIZE < matching.length) expect(pagination, path).toContain(route(category, page + 1));
+      }
+      for (const { kind, id } of catalog.categories) {
+        expect(links).toContain(route(kind, 1));
+        expect(links).toContain(route(id, 1));
+      }
     });
   }
 });
@@ -126,7 +219,6 @@ describe('published editorial pages', () => {
           expect(href).toBe(expected);
         }
         for (const button of win.document.querySelectorAll('[data-copy][data-package]')) {
-          const catalog = loadCatalog();
           const name = button.getAttribute('data-package');
           const resource = catalog.resources.find(resource => resource.name === name)
             ?? getPublishedSlugs('packages').map(slug => resolvePublishedResource(slug, catalog)).find(resource => resource?.name === name);
@@ -137,27 +229,27 @@ describe('published editorial pages', () => {
     });
   }
 
-  test.each(['en', 'zh'] as const)('%s directory exposes published guides independently from filtering', locale => {
+  test.each(['en', 'zh'] as const)('%s home features up to six published guides independently from filtering', locale => {
     const win = createWindow();
     try {
       win.document.write(readFileSync(new URL(`../dist/${locale === 'zh' ? 'zh/' : ''}index.html`, import.meta.url), 'utf8'));
-      for (const slug of getPublishedSlugs('topics')) expect(win.document.querySelector(`.topic-link[href="${routePath('topics', slug, locale)}"]`)).not.toBeNull();
-      for (const slug of getPublishedSlugs('topics')) expect(win.document.querySelector(`.guide-card-link[data-guide="${slug}"]`)?.getAttribute('href')).toBe(routePath('topics', slug, locale));
-      if (publishedRoutes.packages['pi-mcp-adapter']?.status === 'active') expect(win.document.querySelector(`.package-link[href="${routePath('packages', 'pi-mcp-adapter', locale)}"]`)).not.toBeNull();
-      for (const slug of getPublishedSlugs('categories')) expect(win.document.querySelector(`.guide-link[href="${routePath('categories', slug, locale)}"]`)).not.toBeNull();
+      const cards = [...win.document.querySelectorAll('.directory-guides .guide-card-link')];
+      const count = getPublishedSlugs('topics').length + getPublishedSlugs('categories').length;
+      expect(cards).toHaveLength(Math.min(6, count));
+      expect(new Set(cards.map(card => card.getAttribute('href'))).size).toBe(cards.length);
+      for (const card of cards) {
+        const kind = card.classList.contains('topic-link') ? 'topics' : 'categories';
+        const slug = card.getAttribute('data-guide')!;
+        expect(getPublishedSlugs(kind)).toContain(slug);
+        expect(card.getAttribute('href')).toBe(routePath(kind, slug, locale));
+      }
+      expect(win.document.querySelector('.guides-all-link')?.getAttribute('href')).toBe(locale === 'zh' ? '/zh/guides/' : '/guides/');
       expect(win.document.querySelectorAll('.guide-link[data-category], .package-link[data-category], .topic-link[data-category]')).toHaveLength(0);
       for (const link of win.document.querySelectorAll('.directory-guides a')) {
         const visible = link.cloneNode(true) as HTMLAnchorElement;
         visible.querySelectorAll('[aria-hidden="true"]').forEach(node => node.remove());
         const label = visible.textContent.trim();
         expect(link.getAttribute('aria-label') ?? label).toContain(label);
-      }
-      for (const resource of loadCatalog().resources) {
-        const row = win.document.getElementById(resource.id)!;
-        const path = packagePath(resource, locale);
-        expect(row.querySelector('h3 a')?.getAttribute('href')).toBe(path ?? resource.url);
-        const repoLink = row.querySelector<HTMLAnchorElement>('[data-repo-link]');
-        if (['github.com', 'www.npmjs.com', 'npmjs.com'].includes(new URL(resource.url).hostname)) expect(repoLink?.getAttribute('href')).toBe(resource.url);
       }
     } finally { win.happyDOM.abort(); }
   });
@@ -174,8 +266,8 @@ describe('published editorial pages', () => {
     } finally { win.happyDOM.abort(); }
   });
 
-  test.each(['en', 'zh'] as const)('%s Bento tracks only guide activation and preserves native navigation and filters', locale => {
-    const win = createWindow(`https://example.com/${locale === 'zh' ? 'zh/' : ''}?q=Brave&category=web-access-search`);
+  test.each(['en', 'zh'] as const)('%s Bento tracks only guide activation and preserves native navigation', locale => {
+    const win = createWindow(`https://example.com/${locale === 'zh' ? 'zh/' : ''}`);
     try {
       win.document.write(readFileSync(new URL(`../dist/${locale === 'zh' ? 'zh/' : ''}index.html`, import.meta.url), 'utf8'));
       const events: Array<{ name: string; props: Record<string, string> }> = [];
@@ -200,27 +292,47 @@ describe('published editorial pages', () => {
         expect(events).toHaveLength(index + 1);
         expect(events[index]).toEqual({ name: 'guide_clicked', props: { guide: href.split('/').filter(Boolean).at(-1)!, locale, placement: 'home_bento' } });
       }
+    } finally { win.happyDOM.abort(); }
+  });
+
+  test.each(['en', 'zh'] as const)('%s shared home search renders cards from the built index', async locale => {
+    const base = locale === 'zh' ? '/zh/' : '/';
+    const win = createWindow(`https://example.com${base}?q=Brave`);
+    try {
+      win.document.write(readFileSync(new URL(`../dist${base}index.html`, import.meta.url), 'utf8'));
+      const requests: string[] = [];
+      Object.assign(win, { fetch: async (url: string) => {
+        requests.push(new URL(url, win.location.href).pathname);
+        return new Response(readFileSync(new URL('../dist/search-index.json', import.meta.url), 'utf8'));
+      } });
+      initializeDirectory(win.document as unknown as Document, win as unknown as globalThis.Window);
+      await win.happyDOM.waitUntilComplete();
+      expect(requests).toEqual(['/search-index.json']);
       expect(win.document.querySelector<HTMLInputElement>('#search')!.value).toBe('Brave');
-      expect(win.document.querySelector('[data-category="web-access-search"]')!.getAttribute('aria-current')).toBe('true');
+      const expected = catalog.resources.filter(resource => /brave/i.test(resource.searchText));
+      expect(expected.length).toBeGreaterThan(0);
+      expect(checkResourceCards(win.document, locale)).toEqual(expected.map(resource => resource.id));
     } finally { win.happyDOM.abort(); }
   });
 
   test('all generated internal links and fragment targets exist', () => {
     const dist = new URL('../dist/', import.meta.url);
     for (const filename of readdirSync(dist, { recursive: true }).filter(file => String(file).endsWith('.html'))) {
-      const win = createWindow();
-      try {
-        win.document.write(readFileSync(new URL(String(filename), dist), 'utf8'));
-        const current = new URL(String(filename).replace(/index\.html$/, ''), 'https://piindex.dev/');
-        for (const anchor of win.document.querySelectorAll('a[href]')) {
-          const target = new URL(anchor.getAttribute('href')!, current);
-          if (target.origin !== current.origin) continue;
-          const pathname = decodeURIComponent(target.pathname);
-          const targetFile = new URL(`.${pathname}${pathname.endsWith('/') ? 'index.html' : ''}`, dist);
-          expect(existsSync(targetFile), `${filename} → ${target.href}`).toBe(true);
-          if (target.hash && target.pathname === current.pathname) expect(win.document.getElementById(decodeURIComponent(target.hash.slice(1))), `${filename} → ${target.hash}`).not.toBeNull();
-        }
-      } finally { win.happyDOM.abort(); }
+      const ids = new Set<string>();
+      const links = new Set<string>();
+      new HTMLRewriter()
+        .on('[id]', { element(el) { ids.add(el.getAttribute('id')!); } })
+        .on('a[href]', { element(el) { links.add(el.getAttribute('href')!); } })
+        .transform(readFileSync(new URL(String(filename), dist), 'utf8'));
+      const current = new URL(String(filename).replace(/index\.html$/, ''), 'https://piindex.dev/');
+      for (const href of links) {
+        const target = new URL(href, current);
+        if (target.origin !== current.origin) continue;
+        const pathname = decodeURIComponent(target.pathname);
+        const targetFile = new URL(`.${pathname}${pathname.endsWith('/') ? 'index.html' : ''}`, dist);
+        expect(existsSync(targetFile), `${filename} → ${target.href}`).toBe(true);
+        if (target.hash && target.pathname === current.pathname) expect(ids, `${filename} → ${target.hash}`).toContain(decodeURIComponent(target.hash.slice(1)));
+      }
     }
   });
 
@@ -398,7 +510,8 @@ describe('conversation pages', () => {
     for (const file of htmlFiles) {
       const win = createWindow();
       try {
-        win.document.write(readFileSync(new URL(file, dist), 'utf8'));
+        const html = readFileSync(new URL(file, dist), 'utf8');
+        win.document.write(html.split('</head>', 1)[0] + '</head>');
         expect(win.document.querySelector('meta[property="og:site_name"]')?.getAttribute('content'), file).toBe('Pi Index');
         expect(win.document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href'), file).toBe('/logo-512.png');
         if (file !== '404.html') {
@@ -417,14 +530,17 @@ describe('conversation pages', () => {
 
     for (const locale of ['en', 'zh'] as const) {
       const homeHtml = readFileSync(new URL(locale === 'zh' ? 'zh/index.html' : 'index.html', dist), 'utf8');
-      expect(Buffer.byteLength(homeHtml, 'utf8')).toBeLessThan(450 * 1024);
+      expect(Buffer.byteLength(homeHtml, 'utf8')).toBeLessThan(120 * 1024);
       const win = createWindow();
       try {
         win.document.write(homeHtml);
         expect(win.document.querySelectorAll('.description-preview')).toHaveLength(0);
         expect(win.document.querySelectorAll('.description-full')).toHaveLength(0);
-        expect(win.document.querySelectorAll('.description-collapsible .description-text').length).toBeGreaterThan(0);
-        expect(win.document.querySelectorAll('svg use[href^="#icon-"]').length).toBeGreaterThan(100);
+        const resources = win.document.querySelectorAll('[data-resource]');
+        expect(win.document.querySelectorAll('.resource-description p')).toHaveLength(resources.length);
+        const icons = win.document.querySelectorAll('svg use[href^="#icon-"]');
+        expect(icons.length).toBeGreaterThan(resources.length);
+        for (const icon of icons) expect(win.document.getElementById(icon.getAttribute('href')!.slice(1))).not.toBeNull();
       } finally { win.happyDOM.abort(); }
     }
   });
@@ -468,11 +584,15 @@ describe('conversation pages', () => {
 
     const sitemapXml = readFileSync(new URL('sitemap-0.xml', dist), 'utf8');
     const urlBlocks = sitemapXml.match(/<url>[\s\S]*?<\/url>/g) ?? [];
-    expect(urlBlocks).toHaveLength(38);
+    const pages = readdirSync(dist, { recursive: true }).map(String)
+      .filter(file => file.endsWith('index.html'))
+      .map(file => `https://piindex.dev/${file.replace(/index\.html$/, '')}`);
+    expect(urlBlocks.map(block => block.match(/<loc>(.*?)<\/loc>/)?.[1]).sort()).toEqual(pages.sort());
     for (const block of urlBlocks) expect(block).toContain('<lastmod>');
     expect(sitemapXml).not.toContain('/404');
     expect(sitemapXml).not.toContain('llms.txt');
     expect(sitemapXml).not.toContain('catalog.json');
+    expect(sitemapXml).not.toContain('search-index.json');
 
     const notFoundHtml = readFileSync(new URL('404.html', dist), 'utf8');
     const notFoundWin = createWindow();
