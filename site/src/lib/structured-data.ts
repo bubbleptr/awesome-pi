@@ -131,9 +131,12 @@ export function directoryGraph(input: {
   description: string;
   dateModified?: string;
   items: ListEntry[];
+  breadcrumbs?: ListEntry[];
 }): JsonLdGraph {
   const list = itemList(input.url, input.items);
+  const trail = input.breadcrumbs?.length ? breadcrumbList(input.url, input.breadcrumbs) : undefined;
   return siteGraph(input.locale, [
+    ...(trail ? [trail] : []),
     list,
     node({
       '@type': 'CollectionPage',
@@ -145,6 +148,7 @@ export function directoryGraph(input: {
       isPartOf: { '@id': ids.website },
       publisher: { '@id': ids.organization },
       dateModified: input.dateModified || undefined,
+      breadcrumb: trail ? { '@id': trail['@id'] } : undefined,
       mainEntity: { '@id': list['@id'] },
       about: {
         '@type': 'SoftwareApplication',

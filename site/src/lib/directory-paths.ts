@@ -4,6 +4,23 @@ export const PAGE_SIZE = 24;
 
 type DirectoryCategory = Pick<Category, 'id' | 'kind'>;
 
+function kindCounts(items: readonly { kind: string }[]) {
+  const counts = new Map<string, number>();
+  for (const { kind } of items) counts.set(kind, (counts.get(kind) ?? 0) + 1);
+  return counts;
+}
+
+// Spread each kind evenly across the full listing. Ties keep the original catalog order.
+export function directoryOrder<T extends { kind: string }>(items: readonly T[]): T[] {
+  const counts = kindCounts(items);
+  const seen = new Map<string, number>();
+  return items.map(item => {
+    const index = seen.get(item.kind) ?? 0;
+    seen.set(item.kind, index + 1);
+    return { item, position: (index + 0.5) / counts.get(item.kind)! };
+  }).sort((a, b) => a.position - b.position).map(({ item }) => item);
+}
+
 // A kind with a single category has one listing, including for old ?category= links.
 function hasSiblings(category: DirectoryCategory, categories: DirectoryCategory[]): boolean {
   return categories.some(other => other.kind === category.kind && other.id !== category.id);
@@ -28,8 +45,7 @@ export function directoryPath(locale: Locale, category = 'all', page = 1, catego
 
 export function directoryPages(catalog: Catalog): { category: string; page: number }[] {
   // A resource can be in several subcategories but only counts once in its kind.
-  const counts = new Map([['all', catalog.resources.length]]);
-  for (const { kind } of catalog.resources) counts.set(kind, (counts.get(kind) ?? 0) + 1);
+  const counts = new Map([['all', catalog.resources.length], ...kindCounts(catalog.resources)]);
   for (const category of catalog.categories) {
     if (hasSiblings(category, catalog.categories)) counts.set(category.id, category.count);
   }

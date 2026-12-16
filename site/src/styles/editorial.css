@@ -5,6 +5,8 @@
 .byline { margin: 16px 0 0; color: var(--ink-muted); font-size: .95rem; }
 .byline a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-border); }
 .byline a:hover { text-decoration-color: currentColor; }
+.browse-directory { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 20px; padding: 8px 14px; border: 1px solid var(--accent-border); border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: var(--text-md); font-weight: 550; }
+.browse-directory:hover { background: var(--accent-soft-hover); }
 .quick-install { margin-top: 22px; padding: 16px 18px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-subtle); display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
 .quick-install .install-command { background: var(--bg-surface); }
 .quick-install-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: .84rem; color: var(--ink-muted); min-width: 0; }

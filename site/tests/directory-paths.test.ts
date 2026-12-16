@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { createCatalog } from '../src/lib/catalog';
-import { directoryPages, directoryPath, directoryStaticPaths, PAGE_SIZE } from '../src/lib/directory-paths';
+import { directoryOrder, directoryPages, directoryPath, directoryStaticPaths, PAGE_SIZE } from '../src/lib/directory-paths';
 import { loadPublishedCatalog } from '../src/lib/published-routes';
 
 function packageCatalog(size: number) {
@@ -12,6 +12,31 @@ function packageCatalog(size: number) {
   ].join('\n');
   return createCatalog({ en: markdown, zh: markdown });
 }
+
+describe('all-resources order', () => {
+  test('interleaves kinds proportionally without changing the input or breaking ties', () => {
+    const items = Object.freeze(['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'c1'].map(id => ({ id, kind: id[0] })));
+    expect(directoryOrder(items).map(item => item.id)).toEqual(['a1', 'b1', 'a2', 'c1', 'a3', 'b2', 'a4']);
+    // Both c1 and a2 are at the midpoint. Keep their input order.
+    const tied = [items[0], items[6], items[1], items[2]];
+    expect(directoryOrder(tied)).toEqual(tied);
+    expect(directoryOrder([])).toEqual([]);
+  });
+
+  test('lists every published resource once, keeps each kind in order and avoids duplicate package pages', () => {
+    const { resources } = loadPublishedCatalog();
+    const ordered = directoryOrder(resources);
+    expect(ordered).toHaveLength(resources.length);
+    expect(new Set(ordered.map(item => item.id)).size).toBe(resources.length);
+    for (const kind of new Set(resources.map(item => item.kind))) {
+      expect(ordered.filter(item => item.kind === kind)).toEqual(resources.filter(item => item.kind === kind));
+    }
+    const packages = resources.filter(item => item.kind === 'packages');
+    for (let start = 0; start < packages.length; start += PAGE_SIZE) {
+      expect(ordered.slice(start, start + PAGE_SIZE)).not.toEqual(packages.slice(start, start + PAGE_SIZE));
+    }
+  });
+});
 
 describe('directory paths', () => {
   test('uses localized paths at each depth and omits page one', () => {
