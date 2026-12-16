@@ -1,197 +1,239 @@
-import { matchesResource, readFilters, sortResources, writeFilters, type Filters, type SortOrder } from '../lib/filter';
-import { text } from '../lib/i18n';
+import { directoryPath, PAGE_SIZE } from '../lib/directory-paths';
+import { filterResources, readFilters, sortResources, writeFilters, type SortOrder } from '../lib/filter';
+import { searchable, type SearchIndex } from '../lib/search-index';
 import { initializeInteractions } from './interactions';
+import { renderSearchCard } from './search-card';
 
-function parseMetric(value: string | undefined): number | null {
-  if (value === undefined || value === '') return null;
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : null;
+async function fetchIndex(window: Window) {
+  const response = await window.fetch('/search-index.json');
+  if (!response.ok) throw new Error(`Search index unavailable (${response.status})`);
+  const { entries, categories }: SearchIndex = await response.json();
+  return { entries: entries.map(entry => searchable(entry, categories)), categories };
 }
 
-function isEditableElement(target: EventTarget | null): boolean {
-  if (!target || typeof target !== 'object') return false;
-  const element = target as { tagName?: string; isContentEditable?: boolean };
-  if (element.isContentEditable) return true;
-  const tag = element.tagName?.toUpperCase();
-  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-}
-
-export function initializeDirectory(document: Document, window: Window): void {
+export function initializeDirectory(document: Document, window: Window, renderCard = renderSearchCard): void {
   const root = document.querySelector<HTMLElement>('[data-directory]');
   if (!root) return;
+  initializeInteractions(document, window);
+
   const locale = root.dataset.locale === 'zh' ? 'zh' : 'en';
-  const t = text[locale];
-  const input = document.querySelector<HTMLInputElement>('#search')!;
-  const select = document.querySelector<HTMLSelectElement>('#mobile-category')!;
-  const sortSelect = document.querySelector<HTMLSelectElement>('#sort-select');
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-category]')];
-  const kindTabs = [...document.querySelectorAll<HTMLAnchorElement>('[data-kind-tab]')];
-  const sidebar = document.querySelector<HTMLElement>('aside[data-sidebar]');
-  const sidebarGroups = [...document.querySelectorAll<HTMLElement>('[data-sidebar-group]')];
-  const layout = document.querySelector<HTMLElement>('.directory-layout');
-  const resourceList = document.querySelector<HTMLElement>('.resource-list');
+  const zh = locale === 'zh';
+  const scope = root.dataset.scope ?? 'all';
+  const referenceDate = root.dataset.referenceDate ?? '';
+  const nav = root.querySelectorAll<HTMLElement>('.kind-tabs, .sidebar');
+  const input = root.querySelector<HTMLInputElement>('#search');
+  const layout = root.querySelector<HTMLElement>('.directory-layout');
+  if (!input || !layout || !layout.querySelector('.results')) return;
+  const select = root.querySelector<HTMLSelectElement>('#mobile-category')!;
+  const sortSelect = root.querySelector<HTMLSelectElement>('#sort-select')!;
+  const clear = root.querySelector<HTMLButtonElement>('#clear-search')!;
+  const language = document.querySelector<HTMLAnchorElement>('[data-language]')!;
+  const languagePath = new URL(language.href).pathname;
+  const home = root.querySelector<HTMLElement>('[data-home-sections]');
+  const list = layout.querySelector<HTMLElement>('.results .resource-list')!;
+  const pager = layout.querySelector<HTMLElement>('.pagination')!;
+  const heading = layout.querySelector<HTMLElement>('#results-heading')!;
+  const count = layout.querySelector<HTMLElement>('#result-count')!;
+  const empty = layout.querySelector<HTMLElement>('#empty-state')!;
+  const error = layout.querySelector<HTMLElement>('#search-error')!;
+  const options = [...select.options];
+  const staticPage = {
+    rows: [...list.children], links: [...pager.children], heading: heading.textContent, count: count.textContent,
+  };
 
-  const rows = [...document.querySelectorAll<HTMLElement>('[data-resource]')].map((element, index) => ({
-    element,
-    index,
-    kind: element.dataset.kind!,
-    categories: (element.dataset.categories ?? '').split(' ').filter(Boolean),
-    searchText: `${element.dataset.search ?? ''} ${element.textContent ?? ''}`,
-    stars: parseMetric(element.dataset.stars),
-    downloads: parseMetric(element.dataset.downloads),
-    trend: parseMetric(element.dataset.trend),
-    added: element.dataset.added || null,
-  }));
-
-  const categoryToKind = new Map<string, string>();
-  for (const row of rows) {
-    categoryToKind.set(row.kind, row.kind);
-    for (const category of row.categories) {
-      if (!categoryToKind.has(category)) categoryToKind.set(category, row.kind);
-    }
-  }
-  for (const tab of kindTabs) {
-    const kind = tab.dataset.kindTab;
-    if (kind && kind !== 'all') categoryToKind.set(kind, kind);
-  }
-
-  const categories = [...new Set([
-    ...links.map(link => link.dataset.category!).filter(Boolean),
-    ...rows.flatMap(row => row.categories),
-  ])];
-  let filters = readFilters(window.location.search, categories);
-  const languageLink = document.querySelector<HTMLAnchorElement>('[data-language]')!;
-  const languagePath = new URL(languageLink.href).pathname;
-  const count = document.querySelector<HTMLElement>('#result-count')!;
-  const empty = document.querySelector<HTMLElement>('#empty-state')!;
-  const heading = document.querySelector<HTMLElement>('#results-heading')!;
-  const clear = document.querySelector<HTMLButtonElement>('#clear-search')!;
-
-  const sidebarKinds = new Set(sidebarGroups.map(group => group.dataset.sidebarGroup!).filter(Boolean));
-
-  function render(history: 'replace' | 'push' | false = false): void {
-    const sort: SortOrder = filters.sort ?? 'default';
-    if (resourceList) {
-      const sorted = sortResources(rows, sort);
-      const currentChildren = [...resourceList.children];
-      const orderChanged = sorted.length === currentChildren.length
-        ? sorted.some((row, idx) => currentChildren[idx] !== row.element)
-        : true;
-      if (orderChanged) {
-        for (const row of sorted) resourceList.appendChild(row.element);
-      }
-    }
-
-    let visible = 0;
-    for (const row of rows) {
-      row.element.hidden = !matchesResource(row, filters);
-      if (!row.element.hidden) visible++;
-    }
-
-    input.value = filters.q;
-    clear.hidden = !filters.q;
-    if (sortSelect) sortSelect.value = sort;
-    const filtered = filters.category !== 'all' || filters.q.length > 0;
-    count.textContent = filtered
-      ? (locale === 'zh' ? `${visible} / ${rows.length} 项资源` : `${visible} of ${rows.length} resources`)
-      : (locale === 'zh' ? `${rows.length} 项资源` : `${rows.length} resources`);
-    empty.hidden = visible !== 0;
-
-    const activeKind = filters.category === 'all' ? 'all' : (categoryToKind.get(filters.category) ?? filters.category);
-    const hasExactCategoryLink = links.some(link => link.dataset.category === filters.category);
-
-    const hasSelectOption = [...select.options].some(option => option.value === filters.category);
-    select.value = hasSelectOption ? filters.category : activeKind;
-
-    heading.textContent = t.all;
-    for (const link of links) {
-      const linkCategory = link.dataset.category!;
-      const kindTab = link.dataset.kindTab;
-      const isLeafAliasMatch = !hasExactCategoryLink && kindTab !== undefined && kindTab === activeKind;
-      const active = linkCategory === filters.category || isLeafAliasMatch;
-      const parentActive = !active && kindTab !== undefined && kindTab !== 'all' && kindTab === activeKind;
-
-      if (active) {
-        link.setAttribute('aria-current', 'true');
-        heading.textContent = link.dataset.label ?? link.textContent?.trim() ?? t.all;
-      } else {
-        link.removeAttribute('aria-current');
-      }
-
-      if (kindTab !== undefined) {
-        if (parentActive) link.setAttribute('data-parent-active', 'true');
-        else link.removeAttribute('data-parent-active');
-      }
-
-      link.href = `${window.location.pathname}${writeFilters({ ...filters, category: linkCategory })}`;
-    }
-
-    if (sidebar && layout) {
-      const showSidebar = activeKind === 'all' || sidebarKinds.has(activeKind);
-      sidebar.hidden = !showSidebar;
-      layout.dataset.sidebarState = showSidebar ? 'visible' : 'hidden';
-      for (const group of sidebarGroups) {
-        const groupKind = group.dataset.sidebarGroup;
-        group.hidden = activeKind !== 'all' && groupKind !== activeKind;
-      }
-    }
-
-    const query = writeFilters(filters);
-    languageLink.href = `${languagePath}${query}`;
-    if (history) window.history[history === 'push' ? 'pushState' : 'replaceState'](null, '', `${window.location.pathname}${query}${window.location.hash}`);
+  // Preserve direct links created by the original directory and by MCP.
+  const legacyCategory = new URLSearchParams(window.location.search).get('category');
+  const legacy = legacyCategory && options.find(o => o.value === legacyCategory || o.dataset.alias === legacyCategory);
+  if (legacy && legacy.dataset.path) {
+    const params = new URLSearchParams(window.location.search);
+    params.delete('category');
+    window.location.replace(legacy.dataset.path + (params.size ? `?${params}` : '') + window.location.hash);
+    return;
   }
 
-  function update(next: Filters, history: 'replace' | 'push' = 'replace') { filters = next; render(history); }
+  let request: ReturnType<typeof fetchIndex> | undefined;
+  function loadIndex() {
+    return request ??= fetchIndex(window).catch(reason => {
+      request = undefined;
+      throw reason;
+    });
+  }
 
-  input.addEventListener('input', () => {
-    const start = input.selectionStart;
-    const end = input.selectionEnd;
-    update({ ...filters, q: input.value });
-    if (start !== null && end !== null) {
-      try { input.setSelectionRange(start, end); } catch { /* Search inputs do not expose selection in every browser. */ }
+  let generation = 0;
+  let page = 1;
+  const query = (number = 1) => {
+    const search = writeFilters({ q: input.value, category: 'all', sort: sortSelect.value as SortOrder });
+    return number > 1 && search ? `${search}&page=${number}` : search;
+  };
+
+  function updateCategoryLinks(parent: HTMLElement) {
+    for (const link of parent.querySelectorAll<HTMLAnchorElement>('a[data-category]')) {
+      link.search = query();
     }
-  });
-  input.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    if (input.value) {
-      event.preventDefault();
-      update({ ...filters, q: '' });
-    } else {
-      input.blur();
+  }
+
+  function renderPager(pages: number) {
+    pager.replaceChildren();
+    pager.hidden = pages < 2;
+    if (pages < 2) return;
+    const link = (number: number, label: string, rel?: string) => {
+      const anchor = document.createElement('a');
+      anchor.textContent = label;
+      anchor.href = window.location.pathname + query(number);
+      anchor.dataset.page = String(number);
+      if (rel) anchor.rel = rel;
+      if (page === number) anchor.setAttribute('aria-current', 'page');
+      pager.append(anchor);
+    };
+    if (page > 1) link(page - 1, zh ? '上一页' : 'Previous', 'prev');
+    for (let i = 1; i <= pages; i++) link(i, String(i));
+    if (page < pages) link(page + 1, zh ? '下一页' : 'Next', 'next');
+  }
+
+  // Only a text query or a non-default sort needs the full index. With neither,
+  // use the original static markup, including its ordinary, crawlable page links.
+  const render = async (history?: 'replace' | 'push') => {
+    const revision = ++generation;
+    const search = query(page);
+    const active = Boolean(search);
+    if (history) {
+      window.history[history === 'push' ? 'pushState' : 'replaceState'](null, '', window.location.pathname + search);
     }
-  });
-  clear.addEventListener('click', () => { update({ ...filters, q: '' }); input.focus(); });
-  select.addEventListener('change', () => update({ ...filters, category: select.value }, 'push'));
-  sortSelect?.addEventListener('change', () => update({ ...filters, sort: sortSelect.value as SortOrder }, 'push'));
-
-  for (const link of links) link.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    event.preventDefault();
-    update({ ...filters, category: link.dataset.category! }, 'push');
-  });
-
-  document.querySelectorAll<HTMLButtonElement>('[data-reset]').forEach(button => {
-    button.addEventListener('click', () => { update({ q: '', category: 'all', sort: 'default' }, 'push'); input.focus(); });
-  });
-
-  document.addEventListener('keydown', event => {
-    const isSlash = event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey;
-    const isPalette = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
-    if (isPalette) {
-      event.preventDefault();
-      input.focus();
-      input.select();
+    language.href = languagePath + search;
+    clear.hidden = !input.value;
+    if (home) {
+      if (active) home.remove();
+      else if (!home.isConnected) layout.before(home);
+      layout.hidden = !active;
+      select.parentElement!.hidden = !active;
+      sortSelect.parentElement!.hidden = !active;
+    }
+    for (const parent of nav) updateCategoryLinks(parent);
+    empty.hidden = error.hidden = true;
+    if (!active) {
+      list.removeAttribute('aria-busy');
+      if (revision > 1) {
+        list.replaceChildren(...staticPage.rows);
+        pager.replaceChildren(...staticPage.links);
+        pager.hidden = staticPage.links.length < 2;
+        heading.textContent = staticPage.heading;
+        count.textContent = staticPage.count;
+      }
       return;
     }
-    if (isSlash && !isEditableElement(event.target)) {
-      event.preventDefault();
-      input.focus();
-      input.select();
+
+    try {
+      list.setAttribute('aria-busy', 'true');
+      heading.textContent = zh ? '正在加载…' : 'Loading…';
+      count.textContent = '';
+      pager.hidden = true;
+      const { entries, categories } = await loadIndex();
+      if (revision !== generation) return;
+      const sort = sortSelect.value as SortOrder;
+      const matches = sortResources(filterResources(entries, { q: input.value, category: scope }), sort);
+      const pages = Math.ceil(matches.length / PAGE_SIZE);
+      const lastPage = Math.max(1, pages);
+      if (page > lastPage) {
+        page = lastPage;
+        window.history.replaceState(null, '', window.location.pathname + query(page));
+        language.href = languagePath + query(page);
+      }
+      const slice = matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+      list.replaceChildren(...slice.map(entry => renderCard(document, locale, entry, categories, referenceDate)));
+      updateCategoryLinks(list);
+      renderPager(pages);
+      heading.textContent = input.value.trim()
+        ? (zh ? '搜索结果' : 'Search results')
+        : sortSelect.selectedOptions[0].textContent;
+      count.textContent = zh ? `${matches.length} / ${entries.length} 项资源` : `${matches.length} of ${entries.length} resources`;
+      empty.hidden = matches.length !== 0;
+    } catch {
+      if (revision !== generation) return;
+      heading.textContent = '';
+      list.replaceChildren();
+      error.hidden = false;
+    } finally {
+      if (revision === generation) list.removeAttribute('aria-busy');
     }
+  };
+
+  const restore = () => {
+    const filters = readFilters(window.location.search, []);
+    input.value = filters.q;
+    sortSelect.value = filters.sort ?? 'default';
+    select.value = scope;
+    const requested = Number(new URLSearchParams(window.location.search).get('page'));
+    page = Number.isSafeInteger(requested) && requested > 0 ? requested : 1;
+    void render();
+  };
+
+  function update(history: 'replace' | 'push' = 'replace') {
+    page = 1;
+    void render(history);
+  }
+
+  const reset = () => {
+    input.value = '';
+    sortSelect.value = 'default';
+    update();
+    input.focus();
+  };
+
+  input.addEventListener('focus', () => { void loadIndex().catch(() => {}); });
+  input.addEventListener('input', () => update());
+  input.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    if (input.value) clear.click();
+    else input.blur();
   });
+  input.form?.addEventListener('submit', event => {
+    event.preventDefault();
+    if (home) window.location.assign(directoryPath(locale) + query());
+    else update();
+  });
+  clear.addEventListener('click', () => {
+    input.value = '';
+    update();
+    input.focus();
+  });
+  select.addEventListener('change', () => {
+    const target = select.selectedOptions[0].dataset.path;
+    if (target) window.location.assign(target + query());
+  });
+  sortSelect.addEventListener('change', () => update('push'));
+  root.querySelector('[data-reset]')!.addEventListener('click', reset);
+  root.querySelector('[data-retry]')!.addEventListener('click', () => { void render(); });
+  pager.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const link = (event.target as Element).closest<HTMLElement>('a[data-page]');
+    if (!link) return;
+    event.preventDefault();
+    page = Number(link.dataset.page);
+    void render('push').then(() => {
+      heading.focus();
+      heading.scrollIntoView?.({ block: 'start' });
+    });
+  });
+  document.addEventListener('keydown', event => {
+    const slash = event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey;
+    const palette = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
+    if (!slash && !palette) return;
+    const target = event.target as HTMLElement;
+    if (!palette && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
+    event.preventDefault();
+    input.focus();
+    input.select();
+  });
+  window.addEventListener('popstate', restore);
+  restore();
 
-  window.addEventListener('popstate', () => { filters = readFilters(window.location.search, categories); render(); });
-
-  initializeInteractions(document, window);
-  render();
+  // The former single page also exposed #resource-id URLs in its structured data.
+  const id = window.location.hash.slice(1);
+  if (home && !query() && id && !document.getElementById(id)) {
+    void loadIndex().then(({ entries }) => {
+      const match = entries.find(entry => entry.id === id);
+      if (match && !query()) window.location.replace(directoryPath(locale, 'all', Math.floor(match.index / PAGE_SIZE) + 1) + '#' + id);
+    }).catch(() => {});
+  }
 }

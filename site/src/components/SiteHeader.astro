@@ -6,7 +6,7 @@ import { repository, text } from '../lib/i18n';
 
 type Props = {
   locale: Locale;
-  active: 'directory' | 'guides' | 'talks' | 'info';
+  active: 'home' | 'directory' | 'guides' | 'talks' | 'info';
   languageHref: string;
 };
 
@@ -20,7 +20,7 @@ const guidesHref = `${base}guides/`;
   <div class="header-inner">
     <a class="brand" href={base} aria-label="Pi Index"><span class="brand-mark" aria-hidden="true">π</span><span><span class="brand-muted">pi</span>index</span></a>
     <nav class="header-nav" aria-label={t.mainNav}>
-      <a href={base} aria-current={active === 'directory' ? 'page' : undefined}>{t.navDirectory}</a>
+      <a href={`${base}directory/`} aria-current={active === 'directory' ? 'page' : undefined}>{t.navDirectory}</a>
       <a href={guidesHref} aria-current={active === 'guides' ? 'page' : undefined}>{t.navGuides}</a>
       <a href={`${base}talks/`} aria-current={active === 'talks' ? 'page' : undefined}>{t.navTalks}</a>
     </nav>

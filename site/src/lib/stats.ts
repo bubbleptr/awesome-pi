@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
-import type { Locale, Resource } from './catalog';
+import type { Resource } from './catalog';
+export { formatCount } from './card-format';
 
 export type GitHubStats = { stars: number };
 export type NpmStats = { weekly: number; trend: number | null; repo?: string | null };
@@ -46,10 +47,6 @@ export function weeklyTrend(days: number[]): NpmStats | null {
   const prior = sum(days.slice(-14, -7));
   const weekly = sum(days.slice(-7));
   return { weekly, trend: prior > 0 ? Math.round(((weekly - prior) / prior) * 100) : null };
-}
-
-export function formatCount(value: number, locale: Locale): string {
-  return new Intl.NumberFormat(locale === 'zh' ? 'zh-CN' : 'en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(value);
 }
 
 export function emptySnapshot(): StatsSnapshot {

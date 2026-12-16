@@ -17,10 +17,13 @@ export function initializeInteractions(document: Document, window: Window): void
     statusTimeout = window.setTimeout(() => { status.textContent = ''; }, 4000);
   }
 
-  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
-    const label = button.querySelector<HTMLElement>('[data-copy-label]');
-    const originalLabel = label?.textContent ?? t.copy;
-    button.addEventListener('click', async () => {
+  // Search replaces a page of cards at a time. One listener also handles newly inserted cards.
+  root.addEventListener('click', async event => {
+    const target = event.target as Element;
+    const button = target.closest<HTMLButtonElement>('[data-copy]');
+    if (button) {
+      const label = button.querySelector<HTMLElement>('[data-copy-label]');
+      const originalLabel = label?.textContent ?? t.copy;
       button.disabled = true;
       try {
         await window.navigator.clipboard.writeText(button.dataset.copy!);
@@ -40,16 +43,15 @@ export function initializeInteractions(document: Document, window: Window): void
       if (button.dataset.package) {
         track(window, 'command_copied', { package: button.dataset.package, locale, surface });
       }
-    });
-  }
+      return;
+    }
 
-  for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-repo-link][data-package]')) {
-    const destination = link.dataset.destination;
-    if (destination !== 'github' && destination !== 'npm') continue;
-    link.addEventListener('click', () => {
+    const link = target.closest<HTMLAnchorElement>('[data-repo-link][data-package]');
+    const destination = link?.dataset.destination;
+    if (link && (destination === 'github' || destination === 'npm')) {
       track(window, 'repo_clicked', { package: link.dataset.package!, locale, surface, destination });
-    });
-  }
+    }
+  });
 
   for (const link of root.querySelectorAll<HTMLAnchorElement>('a[data-guide][data-placement]')) {
     const trackGuide = () => {

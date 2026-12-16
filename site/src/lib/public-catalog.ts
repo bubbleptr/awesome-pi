@@ -44,7 +44,7 @@ export function absolute(path: string): string {
   return new URL(path, `${SITE}/`).href;
 }
 
-/** Haystack copied onto each directory card (`data-search` in Directory.astro). */
+/** Bilingual search text shared by the website and MCP catalog. */
 export function directorySearchText(resource: Resource, categories: Category[]): string {
   const names = new Map(categories.map(category => [category.id, category.name]));
   return `${resource.searchText} ${resource.categories.map(id => categoryLabel(names.get(id) ?? id, 'zh')).join(' ')}`;
