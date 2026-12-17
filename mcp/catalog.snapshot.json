@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 152,
+      "count": 153,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -123,7 +123,7 @@
       "name": "Context Management",
       "nameZh": "上下文管理",
       "kind": "packages",
-      "count": 12,
+      "count": 13,
       "piindexUrl": "https://piindex.dev/?category=context-management",
       "guideUrl": null
     },
@@ -3374,6 +3374,37 @@
       "weeklyTrendPercent": 24,
       "piindexUrl": "https://piindex.dev/?q=pi-compaction-recall",
       "directoryUrl": "https://piindex.dev/?q=pi-compaction-recall",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "cachescope-b9b84bc5",
+      "name": "cachescope",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Inspect Pi session logs offline to estimate the causes and costs of prompt cache misses. Compare simulated costs of 5-minute and 1-hour caching for Anthropic models with tiered pricing. By TranHoaiPhu."
+        ],
+        "zh": [
+          "离线分析 Pi 会话日志，推测提示词缓存未命中的原因并估算成本。对支持分档计费的 Anthropic 模型，可模拟比较 5 分钟和 1 小时的缓存成本。 作者：TranHoaiPhu。"
+        ]
+      },
+      "categories": [
+        "context-management"
+      ],
+      "searchText": " cachescope Inspect Pi session logs offline to estimate the causes and costs of prompt cache misses. Compare simulated costs of 5-minute and 1-hour caching for Anthropic models with tiered pricing. By TranHoaiPhu. 离线分析 Pi 会话日志，推测提示词缓存未命中的原因并估算成本。对支持分档计费的 Anthropic 模型，可模拟比较 5 分钟和 1 小时的缓存成本。 作者：TranHoaiPhu。 Context Management packages pi install npm:cachescope 上下文管理",
+      "projectUrl": "https://github.com/TranHoaiPhu/cachescope",
+      "repoUrl": "https://github.com/TranHoaiPhu/cachescope",
+      "npmPackage": "cachescope",
+      "npmUrl": "https://www.npmjs.com/package/cachescope",
+      "install": "pi install npm:cachescope",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=cachescope",
+      "directoryUrl": "https://piindex.dev/?q=cachescope",
       "guideUrl": null,
       "guides": []
     },

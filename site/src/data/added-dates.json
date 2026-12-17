@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T08:44:32.188Z",
+  "generatedAt": "2026-12-17T08:44:32.733Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@accodev/hairline|https://github.com/accodev/hairline": "2026-12-17",
@@ -90,6 +90,7 @@
     "antiburn|https://github.com/antiburn/antiburn": "2026-10-11",
     "antiproton|https://github.com/botiverse/antiproton": "2026-10-07",
     "betterwright|https://github.com/BetterWright/betterwright": "2026-08-19",
+    "cachescope|https://github.com/TranHoaiPhu/cachescope": "2026-12-07",
     "cc-safety-net|https://github.com/kenryu42/cc-safety-net": "2026-10-21",
     "chord-postgres|https://github.com/Tctcl/chord-postgres": "2026-12-17",
     "claude-bulkhead|https://github.com/dooly6276/claude-bulkhead": "2026-11-29",
