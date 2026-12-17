@@ -29,7 +29,7 @@
       "id": "durable",
       "name": "Built on Pi Durable",
       "nameZh": "基于 Pi Durable",
-      "count": 16,
+      "count": 17,
       "piindexUrl": "https://piindex.dev/?category=durable"
     },
     {
@@ -267,7 +267,7 @@
       "name": "Built on Pi Durable",
       "nameZh": "基于 Pi Durable",
       "kind": "durable",
-      "count": 16,
+      "count": 17,
       "piindexUrl": "https://piindex.dev/?category=built-on-pi-durable",
       "guideUrl": null
     },
@@ -6587,6 +6587,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=Elflodge",
       "directoryUrl": "https://piindex.dev/?q=Elflodge",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pots-4ea28442",
+      "name": "Pots",
+      "kind": "durable",
+      "kindName": "Built on Pi Durable",
+      "kindNameZh": "基于 Pi Durable",
+      "descriptions": {
+        "en": [
+          "Self-host a Pi Durable assistant for WeChat and Feishu with SQLite sessions. Requires Node.js 24+ and, on Windows, Git for Windows. Run pots init to set up the background service. The agent can access local files and the shell. By Crokily."
+        ],
+        "zh": [
+          "基于 Pi Durable 的自托管聊天助手，支持微信和飞书，用 SQLite 保存会话。需 Node.js 24+，Windows 另需 Git for Windows。运行 pots init 配置后台服务，可访问本机文件和终端。 作者：Crokily。"
+        ]
+      },
+      "categories": [
+        "built-on-pi-durable"
+      ],
+      "searchText": " Pots Self-host a Pi Durable assistant for WeChat and Feishu with SQLite sessions. Requires Node.js 24+ and, on Windows, Git for Windows. Run pots init to set up the background service. The agent can access local files and the shell. By Crokily. 基于 Pi Durable 的自托管聊天助手，支持微信和飞书，用 SQLite 保存会话。需 Node.js 24+，Windows 另需 Git for Windows。运行 pots init 配置后台服务，可访问本机文件和终端。 作者：Crokily。 Built on Pi Durable durable npm install -g pi-durable-bot 基于 Pi Durable",
+      "projectUrl": "https://github.com/Crokily/pi-durable-bot",
+      "repoUrl": "https://github.com/Crokily/pi-durable-bot",
+      "npmPackage": "pi-durable-bot",
+      "npmUrl": "https://www.npmjs.com/package/pi-durable-bot",
+      "install": "npm install -g pi-durable-bot",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Pots",
+      "directoryUrl": "https://piindex.dev/?q=Pots",
       "guideUrl": null,
       "guides": []
     },
