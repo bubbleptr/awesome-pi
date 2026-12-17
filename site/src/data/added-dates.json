@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T17:33:56.766Z",
+  "generatedAt": "2026-12-17T04:46:23.701Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@aliou/pi-guardrails|https://github.com/aliou/pi-guardrails": "2026-07-30",
@@ -100,6 +100,7 @@
     "ha-pi-durable (Hearth Pi)|https://github.com/cosmyo/ha-pi-durable": "2026-10-07",
     "hasit/pi-community-themes|https://github.com/hasit/pi-community-themes": "2026-05-30",
     "jayshah5696/pi-agent-extensions|https://github.com/jayshah5696/pi-agent-extensions": "2026-05-30",
+    "Layer Guard|https://github.com/ztxtech/layer-guard": "2026-12-17",
     "mitsuhiko/agent-stuff|https://github.com/mitsuhiko/agent-stuff": "2026-05-30",
     "mu|https://github.com/qybaihe/mu": "2026-10-26",
     "my-pi-themes/e-ink|https://pi.dev/packages/my-pi-themes": "2026-05-30",

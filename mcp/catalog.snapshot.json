@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 147,
+      "count": 148,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -96,7 +96,7 @@
       "name": "Security & Permission",
       "nameZh": "安全与权限",
       "kind": "packages",
-      "count": 16,
+      "count": 17,
       "piindexUrl": "https://piindex.dev/?category=security-permission",
       "guideUrl": null
     },
@@ -2337,6 +2337,37 @@
       "weeklyTrendPercent": 97,
       "piindexUrl": "https://piindex.dev/?q=claude-bulkhead",
       "directoryUrl": "https://piindex.dev/?q=claude-bulkhead",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "layer-guard-3163f2a7",
+      "name": "Layer Guard",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Checks proposed file paths against global and project TOML rules before a coding agent creates a file: the MCP tool issues a 10-minute receipt, the host hook verifies it before writing, and denied paths get a suggested path in an allowed folder. Pi needs an adapter forwarding the same hook event; native enforcement is not verified. Standalone CLI and skill, not a Pi package. By ztxtech. MIT."
+        ],
+        "zh": [
+          "在编码代理创建文件前按全局和项目 TOML 规则检查路径：MCP 工具发放 10 分钟回执，宿主 Hook 在写入前核验，并为被拒路径给出允许目录内的建议路径。Pi 需适配器转发同一 Hook 事件，未验证原生拦截；独立 CLI 与技能，不是 Pi Package。作者：ztxtech。MIT。"
+        ]
+      },
+      "categories": [
+        "security-permission"
+      ],
+      "searchText": " Layer Guard Checks proposed file paths against global and project TOML rules before a coding agent creates a file: the MCP tool issues a 10-minute receipt, the host hook verifies it before writing, and denied paths get a suggested path in an allowed folder. Pi needs an adapter forwarding the same hook event; native enforcement is not verified. Standalone CLI and skill, not a Pi package. By ztxtech. MIT. 在编码代理创建文件前按全局和项目 TOML 规则检查路径：MCP 工具发放 10 分钟回执，宿主 Hook 在写入前核验，并为被拒路径给出允许目录内的建议路径。Pi 需适配器转发同一 Hook 事件，未验证原生拦截；独立 CLI 与技能，不是 Pi Package。作者：ztxtech。MIT。 Security & Permission packages  安全与权限",
+      "projectUrl": "https://github.com/ztxtech/layer-guard",
+      "repoUrl": "https://github.com/ztxtech/layer-guard",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Layer+Guard",
+      "directoryUrl": "https://piindex.dev/?q=Layer+Guard",
       "guideUrl": null,
       "guides": []
     },
