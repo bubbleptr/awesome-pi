@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 149,
+      "count": 150,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -105,7 +105,7 @@
       "name": "Dev Tools & Code Intelligence",
       "nameZh": "开发与代码智能",
       "kind": "packages",
-      "count": 11,
+      "count": 12,
       "piindexUrl": "https://piindex.dev/?category=dev-tools-code-intelligence",
       "guideUrl": null
     },
@@ -2716,6 +2716,37 @@
       "weeklyTrendPercent": -12,
       "piindexUrl": "https://piindex.dev/?q=pi-interactive-shell",
       "directoryUrl": "https://piindex.dev/?q=pi-interactive-shell",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-tiaforge-a12c7f7b",
+      "name": "pi-tiaforge",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Search Siemens TIA Portal documentation and generate or render ladder diagrams. Cloud services require separate keys. Rendering is metered. Project access requires TiaLink on Windows and is read-only without authorization. By tia-forge."
+        ],
+        "zh": [
+          "检索 Siemens TIA Portal 文档、生成和渲染梯形图。云服务各需密钥，渲染计费。访问工程需 Windows 上的 TiaLink 网关，未授权时只读。 作者：tia-forge。"
+        ]
+      },
+      "categories": [
+        "dev-tools-code-intelligence"
+      ],
+      "searchText": " pi-tiaforge Search Siemens TIA Portal documentation and generate or render ladder diagrams. Cloud services require separate keys. Rendering is metered. Project access requires TiaLink on Windows and is read-only without authorization. By tia-forge. 检索 Siemens TIA Portal 文档、生成和渲染梯形图。云服务各需密钥，渲染计费。访问工程需 Windows 上的 TiaLink 网关，未授权时只读。 作者：tia-forge。 Dev Tools & Code Intelligence packages pi install npm:pi-tiaforge 开发与代码智能",
+      "projectUrl": "https://github.com/tia-forge/tiaforge-plugins/tree/main/pi-plugin",
+      "repoUrl": "https://github.com/tia-forge/tiaforge-plugins",
+      "npmPackage": "pi-tiaforge",
+      "npmUrl": "https://www.npmjs.com/package/pi-tiaforge",
+      "install": "pi install npm:pi-tiaforge",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=pi-tiaforge",
+      "directoryUrl": "https://piindex.dev/?q=pi-tiaforge",
       "guideUrl": null,
       "guides": []
     },
