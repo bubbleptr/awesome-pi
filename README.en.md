@@ -82,6 +82,7 @@ Web search and content fetching packages that give Pi access to internet informa
 - [@code-yeongyu/pi-websearch](https://github.com/code-yeongyu/pi-websearch) - Provider-backed web search with configuration gating and TUI status. `pi install git:github.com/code-yeongyu/pi-websearch`
 - [webfox](https://github.com/mavam/webfox) - Multi-provider web search, page extraction, grounded answers and deep research as a CLI, library and Pi extension; the webfox/durable entry installs the same tools in a Pi Durable host. `pi install npm:webfox`
 - [@keenable/pi-search](https://pi.dev/packages/@keenable/pi-search) - Keenable web search and page fetch as native tools (`keenable_search`, `keenable_fetch`). Keyless by default on a rate-limited public tier; `KEENABLE_API_KEY` lifts the hourly cap. `pi install npm:@keenable/pi-search`
+- [pi-free-search](https://github.com/terry2010/pi-free-search) - Search across multiple engines with deduplicated rankings and failure cooldowns. Default search needs no API key. Some sources require keys or opt-in. Parallel mode sends queries to multiple providers. By [terry2010](https://github.com/terry2010). `pi install npm:pi-free-search`
 - [youtube-transcript-skills](https://github.com/tubeagentkit/youtube-transcript-skills) - Agent skill that fetches YouTube video transcripts (available caption languages, optional timestamps) and searches videos and channels through the GetYouTubeTranscript API; needs a paid GetYouTubeTranscript API key (100 free credits on sign-up). `pi install git:github.com/tubeagentkit/youtube-transcript-skills`
 
 ---
@@ -137,6 +138,7 @@ Terminal UI enhancement packages for better interactive experience.
 - [@spinejit/pi-compact-tree](https://github.com/GhabiX/pi-compact-tree) - Compact process tree for Pi's terminal UI: folds tool calls into one-line summaries and thinking into titles, with a borderless input, one-line footer, and companion themes. By [GhabiX](https://github.com/GhabiX). Apache-2.0. `pi install npm:@spinejit/pi-compact-tree`
 - [@spinejit/pi-btw-cached](https://github.com/GhabiX/pi-btw-cached) - `/btw` side questions for Pi: ask about the running main session on the same prompt-cache prefix without running tools or writing to session history. By [GhabiX](https://github.com/GhabiX). Apache-2.0. `pi install npm:@spinejit/pi-btw-cached`
 - [pi-slate](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-slate) - Customizable terminal workbench for Pi with a session sidebar, inline syntax-highlighted diffs, and image previews in compatible terminals. By [GaganSD](https://github.com/GaganSD). MIT. `pi install npm:pi-slate`
+- [@accodev/hairline](https://github.com/accodev/hairline) - View context usage in the footer and click to change models or thinking levels in full-screen mode. The 5-hour and 7-day limits are shown only for Anthropic subscriptions. By [accodev](https://github.com/accodev). `pi install npm:@accodev/hairline`
 
 ---
 
@@ -160,6 +162,7 @@ Security and permission control packages.
 - [cc-safety-net](https://github.com/kenryu42/cc-safety-net) - Blocks destructive Git and filesystem commands, such as `git reset --hard` and `rm -rf`, and access to secrets such as SSH keys and `.env` files before a tool call runs. It checks what a command does, including commands inside `bash -c`. It is not a sandbox. `pi install npm:cc-safety-net`
 - [pi-github-app-auth](https://github.com/tonyputi/pi-github-app-auth) - Separate GitHub App identity with short-lived installation tokens for `git` and `gh` commands in Pi's agent `bash` tool, without changing personal terminal credentials. By [tonyputi](https://github.com/tonyputi). `pi install npm:pi-github-app-auth`
 - [claude-bulkhead](https://github.com/dooly6276/claude-bulkhead) - Pi extension (`pi/extension.js`, the same guards also ship as a Claude Code and Codex plugin) that reads the bash command text before Pi runs it and blocks commands that cannot be undone, with the reason and the safe form, for example `rm -rf $D/` and `rsync --delete` when the variable can be empty, or `pkill -f node` hitting other sessions. No dependencies. It only sees command text, not deletes inside a script, and is not a sandbox. By [dooly6276](https://github.com/dooly6276). `pi install npm:claude-bulkhead`
+- [hardenship](https://github.com/TranHoaiPhu/hardenship) - Check source code and release artifacts for potential secret exposure and unintended files. Review the static analysis findings before publishing. By [TranHoaiPhu](https://github.com/TranHoaiPhu). `pi install npm:hardenship`
 
 ---
 
@@ -178,6 +181,7 @@ Development tools and code intelligence packages.
 - [@code-yeongyu/pi-lsp-client](https://github.com/code-yeongyu/pi-lsp-client) - LSP integration: rename, go-to-definition, find references, diagnostics. `pi install git:github.com/code-yeongyu/pi-lsp-client`
 - [@code-yeongyu/pi-ast-grep](https://github.com/code-yeongyu/pi-ast-grep) - AST-aware code search/replace supporting 25 languages. `pi install git:github.com/code-yeongyu/pi-ast-grep`
 - 🔥 [pi-interactive-shell](https://github.com/nicobailon/pi-interactive-shell) - Run interactive CLIs (vim / psql / ssh / rebase) in a TUI overlay the user can take over. `pi install npm:pi-interactive-shell`
+- [pi-tiaforge](https://github.com/tia-forge/tiaforge-plugins/tree/main/pi-plugin) - Search Siemens TIA Portal documentation and generate or render ladder diagrams. Cloud services require separate keys. Rendering is metered. Project access requires TiaLink on Windows and is read-only without authorization. By [tia-forge](https://github.com/tia-forge). `pi install npm:pi-tiaforge`
 
 > Code review: `pi-simplify` in [Code Review](#code-review). Browser tools: [Browser Automation](#browser-automation).
 
@@ -213,6 +217,7 @@ Context management packages for optimizing token usage.
 - [@hypabolic/pi-hypa](https://github.com/Hypabolic/Hypa) - Deterministic local compression of noisy command output (git / docker / kubectl, etc.) before it hits context. `pi install npm:@hypabolic/pi-hypa`
 - [@spinejit/pi-spinejit](https://github.com/GhabiX/spine-plugin) - Subtask-tree context management for Pi: maintains a persistent SpineTree via `spine_open`, `spine_close`, `spine_next`, and `spine_spawn`, folds closed subtasks into submitted memories while keeping active work and prefix cache intact, and provides an interactive `/spine-tree` browser. By [GhabiX](https://github.com/GhabiX). Apache-2.0. `pi install npm:@spinejit/pi-spinejit`
 - [pi-compaction-recall](https://github.com/shttty/compaction-recall) - Recovers details from compacted conversations on the current branch (`history_recall`, `history_grep`, `history_expand`) without replacing the host's own compaction. Runs in-memory SQLite FTS5 inside a Node worker with English stemming, CJK bigram indexing, exact dotted-string matching, and jieba-guided automatic hints recorded once per user message to preserve prompt caching; supports Pi and OMP. By [shttty](https://github.com/shttty). MIT. `pi install npm:pi-compaction-recall`
+- [cachescope](https://github.com/TranHoaiPhu/cachescope) - Inspect Pi session logs offline to estimate the causes and costs of prompt cache misses. Compare simulated costs of 5-minute and 1-hour caching for Anthropic models with tiered pricing. By [TranHoaiPhu](https://github.com/TranHoaiPhu). `pi install npm:cachescope`
 
 ### Loop Engineering
 
@@ -231,6 +236,7 @@ Code review packages for improving code quality.
 - [review](https://github.com/mitsuhiko/agent-stuff) - Code review command (worktrees, PR-style diffs, commits, custom instructions). `pi install git:github.com/mitsuhiko/agent-stuff`
 - [@juicesharp/rpiv-advisor](https://github.com/juicesharp/rpiv-mono) - Model can request a second opinion from a stronger review model before taking action. `pi install npm:@juicesharp/rpiv-advisor`
 - [pi-ext/review](https://github.com/tomsej/pi-ext) - Multi-mode code review (GitHub PR, branch diff, uncommitted changes). `pi install git:github.com/tomsej/pi-ext`
+- [@accodev/pullywog](https://github.com/accodev/pullywog) - Track GitHub PRs and issues in Pi, approve PRs manually or rerun failed checks. Requires an authenticated GitHub CLI. Hover cards need full-screen mode. By [accodev](https://github.com/accodev). `pi install npm:@accodev/pullywog`
 
 ---
 
@@ -269,6 +275,7 @@ Long-running processes that do not block the main conversation.
 
 - [@aliou/pi-processes](https://github.com/aliou/pi-processes) - Background processes that do not block the session: dev servers, test watchers, logs, with a `/ps` panel. `pi install npm:@aliou/pi-processes`
 - [@spinejit/pi-background-job](https://github.com/GhabiX/pi-background-job) - Background jobs and stdout line monitors (`background_job` and `monitor` tools) whose exits and filtered log events wake the agent without polling. By [GhabiX](https://github.com/GhabiX). Apache-2.0. `pi install npm:@spinejit/pi-background-job`
+- [pi-async-shell](https://github.com/Zhuocheng-Lang/pi-async-shell) - Run background jobs on Linux and macOS, reattach to workspace processes across sessions and search logs on disk. Requires Node.js 22.24 or later. Interactive PTY input also requires `node-pty`. By [Zhuocheng-Lang](https://github.com/Zhuocheng-Lang). `pi install npm:pi-async-shell`
 
 ---
 
@@ -318,6 +325,7 @@ Other utility packages.
 - [antiburn](https://github.com/antiburn/antiburn) - Local desktop app (macOS, Windows, Linux) that reads Pi sessions and checks them for common causes of token burn: sessions too deep, premium models in subagents, broken caching, and unused MCPs, skills, and tools. Also reads Claude Code, Codex, Cursor, and other agent sessions. Standalone app, not a Pi package.
 - [pi-attachments (qddfxp)](https://github.com/qddfxp/pi-attachments) - Turns dropped or pasted file paths into real attachments: images inlined (resizing left to pi core), other files listed under `[Attached files]` for the model to read on demand; clipboard files, long-paste collapsing, `/attach` picker and `/attachments` queue. Your wording is rewritten only when the message is nothing but paths. `pi install npm:pi-attachments`
 - [@spinejit/pi-timeout-policy](https://github.com/GhabiX/pi-timeout-policy) - Unified timeout policy for Pi's foreground tools (`bash`, `grep`, `find`): defaults unset calls to 60s, caps foreground timeouts at 2h, and adds timeout support to `grep` and `find`. By [GhabiX](https://github.com/GhabiX). Apache-2.0. `pi install npm:@spinejit/pi-timeout-policy`
+- [pi-plan-limits](https://github.com/bishalr0y/pi-plan-limits) - Show plan limits, reset times and warnings. Quota checks contact providers. Session usage is calculated locally. The `/usage` command may conflict with other extensions that register it. By [bishalr0y](https://github.com/bishalr0y). `pi install npm:pi-plan-limits`
 
 ---
 
@@ -434,6 +442,7 @@ Projects whose own source code runs on [Pi Durable](https://earendil.com/posts/p
 > pi-fabric (Subagents), webfox (Web Access & Search), and pi-durabletask-mcp (MCP Adapter) also run on Pi Durable and are listed under Packages.
 
 - [Elflodge](https://github.com/elflodge/elflodge) - Open-source Pi batch platform. Run hundreds of sandboxed agents unattended on your own machine without renting a fleet of hosted sandboxes. Submit batches and collect structured results through one job API. Pi Durable journals let jobs resume after a restart. Start with Docker: `npx elflodge stack start`.
+- [Pots](https://github.com/Crokily/pi-durable-bot) - Self-host a Pi Durable assistant for WeChat and Feishu with SQLite sessions. Requires Node.js 24+ and, on Windows, Git for Windows. Run `pots init` to set up the background service. The agent can access local files and the shell. By [Crokily](https://github.com/Crokily). `npm install -g pi-durable-bot`
 - [pi-pocket](https://github.com/TannerMidd/pi-pocket) - Self-hosted, mobile-first multiplayer web app for Pi agents: shared live sessions, steering and queues, forks into git worktrees, schedules and approvals. One Pi Durable harness keeps every session in a single SQLite file. Install from a Git checkout.
 - [oppi](https://github.com/duh17/oppi) - iPhone and iPad client for Pi with a self-hosted server. Durable sessions are an experiment: enable experimental.serverDurable on the server, then turn them on in the app's experiments settings. `npm install -g oppi-server`
 - [pi-imessage](https://github.com/daya0576/pi-imessage) - Self-hosted iMessage bot for macOS with a Durable conversation per chat, scheduled tasks, memory and a small web UI. The npm release 0.0.43 predates the Pi Durable migration; build from source for the Durable version.
@@ -441,12 +450,14 @@ Projects whose own source code runs on [Pi Durable](https://earendil.com/posts/p
 - [ha-pi-durable (Hearth Pi)](https://github.com/cosmyo/ha-pi-durable) - Experimental Home Assistant app: a Durable agent that reads only scoped entities, needs human approval for light and switch actions, and never replays interrupted calls after a crash. Technical preview.
 - [Cloudflare Agents SDK](https://github.com/cloudflare/agents) - The agents/harness/pi adapter runs Pi Durable inside Durable Objects and stores its state in Durable Object SQLite; Pi Durable is a peer dependency. `npm install agents`
 - [@netzlabor/pi-durable-postgres](https://github.com/j-koester/pi-durable-postgres) - PostgreSQL storage backend for Pi Durable, tested against the upstream storage conformance suite. Alpha; pins Pi Durable 1.0.3. `npm install @netzlabor/pi-durable-postgres`
+- [chord-postgres](https://github.com/Tctcl/chord-postgres) - Store Pi Durable sessions in PostgreSQL through the Chord store. Requires compatible versions of Chord and Pi Durable and a single writer per schema. By [Tctcl](https://github.com/Tctcl). `npm install chord-postgres`
 - [@rivet-dev/pi](https://github.com/rivet-dev/agents) - Runs Pi as a durable Rivet Actor. The Pi Durable version (0.5.0) is only in the repository so far; npm 0.1.0 does not use Pi Durable yet.
 - [roamgate](https://github.com/powerfooI/roamgate) - Desktop and mobile client for Herdr: control terminals, monitor coding agents and review diffs. Its built-in assistant runs on Pi Durable with SQLite storage.
 - [pi-on-cf](https://github.com/harshil1712/pi-on-cf) - Experimental single-user coding agent on Cloudflare, with one Durable Object and one container workspace per session. It has no authentication; protect it with Cloudflare Access.
 - [antiproton](https://github.com/botiverse/antiproton) - Multi-tenant agent runtime on Cloudflare: one Durable Object per tenant and agent, and a tool gateway that keeps credentials out of the model context. Pi Durable runs the agent inside each object.
 - [sift](https://github.com/timReynolds/sift) - Multi-agent PR review as a GitHub Action: a lead reviewer and specialists inspect code in Docker workspaces, with a SQLite snapshot per PR. Trusted repositories only; fork PRs are skipped.
 - [pi-durable-subagents](https://github.com/anasalqoyyum/pi-durable-subagents) - Pi extension for background subagents you can inspect, steer and recover after a restart, optionally isolated in git worktrees. `pi install git:github.com/anasalqoyyum/pi-durable-subagents`
+- [@usecontextlayer/pi-durable-assistant-ui](https://github.com/usecontextlayer/pi-durable-assistant-ui) - Connect Pi Durable conversations to Assistant UI in React 19. The built-in HTTP client needs an HTTP/SSE endpoint from your app. Includes a local demo in the repository. By ContextLayer. `npm install @usecontextlayer/pi-durable-assistant-ui`
 
 
 ## Clients & SDKs
@@ -458,6 +469,7 @@ Projects that do not fork Pi's agent core. They run the Pi you already have inst
 - [Pace](https://github.com/bubbleptr/pace) - Desktop GUI (early 0.y.z) for the Pi coding agent: sessions and trajectories with each turn's cost and token counts, taken from Pi's own log. Electron + React; shares `~/.pi/agent` and does not fork Pi, with the Pi runtime bundled. Install the latest Apple Silicon DMG or Linux x64 AppImage/deb from GitHub Releases.
 - [Pi GPUI](https://github.com/bytesbay/pi-gpui) - Native desktop app for the Pi coding agent, written in Rust with GPUI (no Electron or webview), for macOS (Apple silicon) and Linux (beta). Runs your installed Pi over RPC, one process per open session: session tree with forks, extension questions answered inline, plugins in any language. The `pi-gpui` package adds `/gpui` to move a terminal session into the app. `brew install --cask bytesbay/tap/pi-gpui` · `pi install npm:pi-gpui`
 - [pi-agent-python-sdk](https://github.com/cheenulabs/pi-agent-python-sdk) - Unofficial community Python SDK that launches the Pi CLI in RPC mode and exposes typed sync/async APIs for prompts, streaming, sessions, and RPC control. `python -m pip install pi-agent-python-sdk` · [PyPI](https://pypi.org/project/pi-agent-python-sdk/)
+- [PiRC](https://github.com/pirc-dev/pirc) - Monitor and control Pi sessions on multiple Macs and Linux hosts from a phone or browser. The project documents end-to-end encryption for the hosted relay only. By [soarez](https://github.com/soarez). `pi install npm:pirc-extension`
 - [Ordewell](https://github.com/ordewell/ordewell) - Open-source tool (maintainer: [ac-ciano](https://github.com/ac-ciano)) that turns one goal into an editable plan of tasks run in parallel, each on its own branch and worktree in a Git repository, for you to review and merge. Runs your installed Pi (1.5.2 or later) over RPC mode, as planner and as task runner. Standalone app (terminal, desktop, VS Code), not a Pi package. `npm install -g ordewell`
 
 
