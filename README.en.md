@@ -198,6 +198,7 @@ Persistent memory packages for retaining information across sessions.
 - [pi-memory-honcho](https://github.com/acsezen/pi-memory-honcho) - Honcho-backed persistent memory with cross-workspace memory sharing. `pi install npm:pi-memory-honcho`
 - [pi-mate-companion](https://github.com/m-rui001/pi-mate-companion) - Companion-style persistent memory where nothing is filed automatically: the model chooses what survives with `remember`/`ponder`, strength decays over real elapsed time per ACT-R, recall reinforces it, and sleep consolidates. MIT. `pi install npm:@m-rui/pi-mate-companion`
 - [pi-agent-journal](https://github.com/zirkelc/agent-journal) - A journal the agent writes on its own: one small markdown file with frontmatter per milestone, found again with `ls` and `grep`. Runs locally and makes no network requests. MIT. `pi install npm:pi-agent-journal`
+- [Memory Cloud](https://github.com/DomiAi2026/memory-cloud) - Cloud memory layer shared across AI Agents: Pi connects through a revocable CLI recall Skill and a JS capture extension, so memories can be shared with Claude Code, Codex, Cursor and other Agents, and recalled across computers, sessions and projects. Website https://www.memcloud.app
 
 ---
 
