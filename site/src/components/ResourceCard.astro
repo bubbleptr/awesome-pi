@@ -1,0 +1,52 @@
+---
+import type { Locale, Resource } from '../lib/catalog';
+import { addedReferenceDate, catalog, searchEntry } from '../lib/directory-data';
+import { text } from '../lib/i18n';
+import { resourceCard } from '../lib/resource-card';
+import Icon from './Icon.astro';
+
+type Props = { locale: Locale; resource?: Resource };
+const { resource, locale } = Astro.props;
+const t = text[locale];
+// Without a resource this is the inert search template. Keep every optional part
+// so the browser can fill the matching parts without parsing user-supplied HTML.
+const card = resource ? resourceCard(searchEntry(resource), locale, catalog.categories, addedReferenceDate) : null;
+const collapsible = !card || card.long;
+---
+<article {...card?.article}>
+  <div class="resource-heading">
+    <h3><a {...card?.heading}>{card?.name}{!card?.guide && <Icon name="arrow" size={14} />}</a></h3>
+    {(!card || card.stars || card.downloads) && <span class="resource-stats">
+      {(!card || card.stars) && <span class="stat stat-stars" title={t.statsStars}><Icon name="star" size={14} />{card?.stars}</span>}
+      {(!card || card.downloads) && <span class="stat stat-downloads" title={t.statsDownloads}>
+        <Icon name="download" size={14} />{card?.downloads}
+        {(!card || card.trend) && <span class={card?.trend?.class ?? 'trend'}>{card?.trend?.label}</span>}
+      </span>}
+    </span>}
+  </div>
+  <div class:list={['resource-description', { 'description-collapsible': collapsible }]}>
+    <p class={collapsible ? 'description-text' : undefined}>{card?.description}</p>
+    {collapsible && <details class="description-details">
+      <summary class="details-toggle">
+        <span class="when-closed">{t.more}</span><span class="when-open">{t.less}</span><Icon name="chevron" size={12} />
+      </summary>
+    </details>}
+  </div>
+  <div class="resource-meta">
+    <div class="resource-categories">
+      {(!card || card.addedTitle) && <span class="resource-new" title={card?.addedTitle}>{t.newBadge}</span>}
+      {card?.tags.map(tag => <a {...tag.attrs}>{tag.label}</a>)}
+    </div>
+    {(!card || card.guide) && <div class="resource-guide-links">
+      <a class="package-link" href={card?.guide}>{t.guideBadge}<span aria-hidden="true">→</span></a>
+      <a {...card?.project}>{t.project}<Icon name="arrow" size={12} /></a>
+    </div>}
+  </div>
+  <div class="resource-footer">
+    {(!card || card.install) && <div class="install-command">
+      <span class="command-prompt" aria-hidden="true">$</span><code>{card?.install}</code>
+      <button type="button" class="copy-button" {...card?.copy}><Icon name="copy" size={14} /><span data-copy-label>{t.copy}</span></button>
+    </div>}
+    {!card?.install && <a class="install-instructions" {...card?.project}>{t.missing}<Icon name="arrow" size={13} /></a>}
+  </div>
+</article>

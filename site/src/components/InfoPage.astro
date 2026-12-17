@@ -137,7 +137,7 @@ const schema = infoGraph({ page, locale, url: canonical, homeUrl, name: copy.nam
         <a class="footer-brand" href={base}><span>pi</span>index</a>
         <p>{t.notice}</p>
         <a slot="links" href={issues} target="_blank" rel="noopener noreferrer">{t.report} ↗</a>
-        <a slot="links" href={base}>{zh ? '返回目录' : 'Back to directory'} →</a>
+        <a slot="links" href={`${base}directory/`}>{zh ? '返回目录' : 'Back to directory'} →</a>
       </SiteFooter>
     </main>
   </body>

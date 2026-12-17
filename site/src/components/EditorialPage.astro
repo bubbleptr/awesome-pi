@@ -1,4 +1,6 @@
 ---
+import { categoryForGuide } from '../lib/directory-guides';
+import { directoryPath } from '../lib/directory-paths';
 import Analytics from './Analytics.astro';
 import HeadFonts from './HeadFonts.astro';
 import JsonLd from './JsonLd.astro';
@@ -38,11 +40,18 @@ const image = new URL('/og-image-v4.png', Astro.site).href;
 const badge = `[![Pi Index](${new URL(`/badge/${slug}.svg`, Astro.site).href})](${canonical})`;
 const primary = reviews[0];
 const publishedCategories = new Set(getPublishedSlugs('categories'));
+const directoryCategory = categoryForGuide(kind, slug);
+const hasListing = catalog.categories.some(({ id, kind }) => id === directoryCategory || kind === directoryCategory);
 const categoryLinkLabel = (id: string): string => {
   const matched = catalog.categories.find(item => item.id === id);
   if (matched) return categoryLabel(matched.name, locale);
   if (id in t.kinds) return t.kinds[id as keyof typeof t.kinds];
   return getEditorial('categories', id).navLabel?.[locale] ?? id;
+};
+const browseLabel = (id: string) => {
+  if (id === 'durable') return zh ? '浏览全部基于 Pi Durable 的项目' : 'Browse all projects built on Pi Durable';
+  if (id === 'themes') return zh ? '浏览全部主题' : 'Browse all themes';
+  return zh ? `浏览「${categoryLinkLabel(id)}」全部资源` : `Browse all resources in ${categoryLinkLabel(id)}`;
 };
 const guidesUrl = new URL(`${base}guides/`, Astro.site).href;
 const guidesName = t.navGuides;
@@ -96,6 +105,12 @@ const schema = editorialGraph({
         <h1>{headline}</h1>
         <p class="editorial-deck">{page.description[locale]}</p>
         {reviewedOn && <p class="byline">{zh ? '作者' : 'By'} <a href={infoPath('about', locale)}>Kieran</a> · {zh ? '核验于' : 'Reviewed'} <time datetime={reviewedOn}>{reviewedOn}</time></p>}
+        {directoryCategory && hasListing && (
+          <a class="browse-directory" data-browse-directory={directoryCategory} href={directoryPath(locale, directoryCategory, 1, catalog.categories)}>
+            {browseLabel(directoryCategory)}
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
         {kind === 'packages' && primary && (
           <div class="quick-install">
             {primary.resource.install && (
@@ -154,7 +169,7 @@ const schema = editorialGraph({
                 <a href={resource.url} data-repo-link={repoDestination(resource.url) ? true : undefined} data-package={resource.name} data-destination={repoDestination(resource.url)}>{zh ? '原项目' : 'Original project'} ↗</a>
                 {kind !== 'packages' && packagePath(resource, locale) && <a class="package-link" href={packagePath(resource, locale)}>{zh ? '完整指南 →' : 'Full guide →'}</a>}
                 {publishedCategories.has(resource.kind) && !resource.categories.includes(resource.kind) && <a class="guide-link resource-tag" href={routePath('categories', resource.kind, locale)}>{t.kinds[resource.kind]}</a>}
-                {resource.categories.map(category => <a class={publishedCategories.has(category) ? 'guide-link resource-tag' : 'resource-tag'} href={publishedCategories.has(category) ? routePath('categories', category, locale) : `${base}?category=${category}`}>{categoryLabel(catalog.categories.find(item => item.id === category)?.name ?? category, locale)}</a>)}
+                {resource.categories.map(category => <a class={publishedCategories.has(category) ? 'guide-link resource-tag' : 'resource-tag'} href={publishedCategories.has(category) ? routePath('categories', category, locale) : directoryPath(locale, category, 1, catalog.categories)}>{categoryLabel(catalog.categories.find(item => item.id === category)?.name ?? category, locale)}</a>)}
               </div>
               {resource.install ? <div class="install-command"><span class="command-prompt" aria-hidden="true">$</span><code>{resource.install}</code><button class="copy-button" type="button" data-copy={resource.install} data-package={resource.name} aria-label={`${t.copy}: ${resource.name}`}><Icon name="copy" size={14} /><span data-copy-label>{t.copy}</span></button></div> : <p><a href={resource.url} data-repo-link={repoDestination(resource.url) ? true : undefined} data-package={resource.name} data-destination={repoDestination(resource.url)}>{zh ? '按原项目安装说明配置 →' : 'Follow the project installation instructions →'}</a></p>}
               <dl class="resource-facts">
@@ -178,7 +193,7 @@ const schema = editorialGraph({
         <a class="footer-brand" href={base}><span>pi</span>index</a>
         <p>{t.notice}</p>
         <a slot="links" href={`${repository}/issues/new`}>{t.report} ↗</a>
-        <a slot="links" href={base}>{zh ? '返回目录' : 'Back to directory'} →</a>
+        <a slot="links" href={`${base}directory/`}>{zh ? '返回目录' : 'Back to directory'} →</a>
       </SiteFooter>
       <div id="copy-status" class="copy-status" role="status" aria-live="polite"></div>
     </main>

@@ -1,0 +1,45 @@
+---
+import DirectoryGuides from './DirectoryGuides.astro';
+import ResourceCard from './ResourceCard.astro';
+import type { Locale } from '../lib/catalog';
+import type { homeSections } from '../lib/directory-data';
+import { directoryPath } from '../lib/directory-paths';
+
+interface Props {
+  locale: Locale;
+  sections: ReturnType<typeof homeSections>;
+  total: number;
+}
+const { locale, sections, total } = Astro.props;
+const zh = locale === 'zh';
+const directory = directoryPath(locale);
+const labels = {
+  newest: [zh ? '最近收录' : 'Recently added', `${directory}?sort=newest`],
+  popular: [zh ? '热门扩展' : 'Popular packages', `${directoryPath(locale, 'packages')}?sort=downloads`],
+  themes: [zh ? '精选主题' : 'Featured themes', directoryPath(locale, 'themes')],
+  clients: [zh ? '客户端与 SDK' : 'Clients & SDKs', directoryPath(locale, 'clients')],
+};
+---
+<div data-home-sections>
+  {sections.map(({ id, resources }) => (
+    <>
+      {id === 'themes' && <DirectoryGuides locale={locale} />}
+      {resources.length > 0 && (
+        <section class="home-section" data-section={id} aria-labelledby={`heading-${id}`}>
+          <header class="section-heading">
+            <h2 id={`heading-${id}`}>{labels[id][0]}</h2>
+            <a href={labels[id][1]} aria-label={`${zh ? '查看全部' : 'View all'} ${labels[id][0]}`}>
+              {zh ? '查看全部' : 'View all'} <span aria-hidden="true">→</span>
+            </a>
+          </header>
+          <div class="resource-list">
+            {resources.map(resource => <ResourceCard locale={locale} resource={resource} />)}
+          </div>
+        </section>
+      )}
+    </>
+  ))}
+  <div class="browse-all">
+    <a href={directory}>{zh ? `浏览全部 ${total} 项资源` : `Browse all ${total} resources`} <span aria-hidden="true">→</span></a>
+  </div>
+</div>

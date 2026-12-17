@@ -8,9 +8,14 @@ const { locale } = Astro.props as { locale: Locale };
 const zh = locale === 'zh';
 const guides = Object.entries(publishedRoutes.categories).filter(([, route]) => route.status === 'active');
 const topics = Object.entries(publishedRoutes.topics).filter(([, route]) => route.status === 'active');
+const packageGuides = ['pi-mcp-adapter', 'tintinweb-pi-subagents', 'pi-web-access'].flatMap(slug => {
+  const route = publishedRoutes.packages[slug];
+  return route?.status === 'active' ? [route] : [];
+});
 const featuredTopic = 'pi-durable';
 const featured = topics.some(([slug]) => slug === featuredTopic) ? featuredTopic : undefined;
-const wideTopics = topics.filter(([slug]) => slug !== featuredTopic);
+const slots = 6 - (featured ? 1 : 0);
+const wideTopics = topics.filter(([slug]) => slug !== featuredTopic).slice(0, slots);
 const topicCopy: Record<string, { title?: string; description: string }> = {
   'pi-durable': {
     description: zh
@@ -48,7 +53,7 @@ const copy: Record<string, { title: string; description: string }> = {
 };
 ---
 
-{(guides.length > 0 || topics.length > 0) && <section class="directory-guides" aria-labelledby="guides-heading">
+{(guides.length > 0 || topics.length > 0 || packageGuides.length > 0) && <section class="directory-guides" aria-labelledby="guides-heading">
   <header class="guides-heading">
     <h2 id="guides-heading">{zh ? '热门扩展选型指南' : 'Guides to popular extensions'}</h2>
     <div class="guides-heading-actions">
@@ -66,7 +71,7 @@ const copy: Record<string, { title: string; description: string }> = {
       </div>
       <a class="topic-link guide-card-link" data-guide={featured} data-placement="home_bento" href={routePath('topics', featured, locale)} aria-label={zh ? `查看专题：${topicTitle(featured)}` : `Explore the guide: ${topicTitle(featured)}`}>{zh ? '查看专题' : 'Explore the guide'}<span aria-hidden="true">↗</span></a>
     </article>}
-    {guides.map(([slug]) => {
+    {guides.slice(0, slots - wideTopics.length).map(([slug]) => {
       const card = copy[slug];
       const page = getEditorial('categories', slug);
       const title = card?.title ?? page.title[locale];
@@ -90,4 +95,10 @@ const copy: Record<string, { title: string; description: string }> = {
       </article>;
     })}
   </nav>
+  {packageGuides.length > 0 && <nav class="package-guides" aria-labelledby="package-guides-heading">
+    <span id="package-guides-heading">{zh ? '插件指南' : 'Package guides'}</span>
+    {packageGuides.map(({ slug, canonicalName }) => (
+      <a class="package-link" data-package-guide={slug} href={routePath('packages', slug, locale)}>{canonicalName}</a>
+    ))}
+  </nav>}
 </section>}

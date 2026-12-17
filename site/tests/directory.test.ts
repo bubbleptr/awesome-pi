@@ -1,78 +1,347 @@
-import { afterEach, describe, expect, test } from 'bun:test';
+import { afterEach, describe, expect, mock, test } from 'bun:test';
 import { Window, type HTMLInputElement, type HTMLSelectElement, type HTMLButtonElement, type HTMLAnchorElement, type HTMLElement } from 'happy-dom';
+import { PAGE_SIZE } from '../src/lib/directory-paths';
+import type { SearchIndex } from '../src/lib/search-index';
 import { initializeDirectory } from '../src/scripts/directory';
 import { initializeInteractions } from '../src/scripts/interactions';
+import type { renderSearchCard } from '../src/scripts/search-card';
 
 type RecordedEvent = { name: string; properties?: Record<string, unknown> };
 const recorder = (events: RecordedEvent[]) => (name: string, options: { props: Record<string, unknown> }) => { events.push({ name, properties: options.props }); };
 
+const searchIndex: SearchIndex = {
+  categories: [
+    { id: 'web-access-search', name: 'Web Access & Search', kind: 'packages', count: 1 },
+    { id: 'subagents', name: 'Subagents', kind: 'packages', count: 1 },
+    { id: 'built-on-pi-durable', name: 'Built on Pi Durable', kind: 'durable', count: 1 },
+  ],
+  entries: [
+    {
+      id: 'r1', index: 0, name: '@scope/search', kind: 'packages', categories: ['web-access-search'],
+      url: 'https://github.com/example/search', install: 'pi install npm:search', guide: '/packages/pi-web-access/',
+      descriptions: { en: ['Brave search'], zh: ['网页搜索'] }, stars: 10, downloads: 300, trend: 5, added: '2026-09-05',
+    },
+    {
+      id: 'r2', index: 1, name: 'workflow', kind: 'durable', categories: ['built-on-pi-durable'],
+      url: 'https://github.com/example/workflow', install: 'pi install npm:workflow', guide: null,
+      descriptions: { en: ['Durable workflow'], zh: ['持久工作流'] }, stars: 250, downloads: 100, trend: null, added: '2026-11-29',
+    },
+    {
+      id: 'r3', index: 2, name: 'agents', kind: 'packages', categories: ['subagents'],
+      url: 'https://github.com/example/agents', install: 'pi install npm:agents', guide: null,
+      descriptions: { en: ['Run subagents'], zh: ['运行子代理'] }, stars: null, downloads: 900, trend: 80, added: '2026-10-12',
+    },
+  ],
+};
+
+// One extra kind lands halfway through a full page of packages, moving the final package to page two.
+const packages = Array.from({ length: PAGE_SIZE }, (_, index) => ({ ...searchIndex.entries[0], id: `web-${index}`, index }));
+const mixedIndex = async () => Response.json({
+  ...searchIndex, entries: [...packages, { ...searchIndex.entries[1], index: PAGE_SIZE }],
+});
+
+const renderCard: typeof renderSearchCard = (document, locale, entry) => {
+  const row = document.createElement('article');
+  row.id = entry.id;
+  row.dataset.resource = '';
+  row.innerHTML = `<a data-repo-link data-package="${entry.name}" data-destination="github" href="${entry.url}">${entry.descriptions[locale][0]}</a>
+    <button data-copy="${entry.install}" data-package="${entry.name}"><span data-copy-label>Copy</span></button>`;
+  return row;
+};
+
 const windows: Window[] = [];
-function setup(path = '/', events: RecordedEvent[] = []) {
+type Options = { scope?: string; fetch?: (url: string) => Promise<Response>; events?: RecordedEvent[] };
+function setup(path = '/', { scope = 'all', fetch = async () => Response.json(searchIndex), events = [] }: Options = {}) {
   const win = new Window({ url: `https://example.com${path}` });
   windows.push(win);
+  const { pathname } = win.location;
+  const zh = pathname.startsWith('/zh/');
+  const base = zh ? '/zh/directory/' : '/directory/';
+  const home = pathname === '/' || pathname === '/zh/';
+  const staticCard = `<article id="r1" data-resource data-kind="packages" data-categories="web-access-search">
+      <a data-repo-link data-package="@scope/search" data-destination="github" href="https://github.com/example/search">Repository</a>
+      <button data-copy="pi install npm:search" data-package="@scope/search"><span data-copy-label>Copy</span></button>
+    </article>`;
   win.document.body.innerHTML = `
-    <main data-directory data-interactions data-locale="en" data-surface="home" data-total="2">
-      <input id="search" type="search"><button id="clear-search">Clear</button>
-      <select id="mobile-category"><option value="all">All</option><option value="web-access-search">Web</option><option value="themes">Themes</option></select>
-      <a data-category="all" href="/">All resources</a><a data-category="web-access-search" href="?category=web-access-search">Web</a><a data-category="themes" href="?category=themes">Themes</a>
+    <a data-language href="${zh ? pathname.slice(3) : '/zh' + pathname}">Language</a>
+    <main data-directory data-interactions data-locale="${zh ? 'zh' : 'en'}" data-surface="${home ? 'home' : 'directory'}"
+      data-total="3" data-scope="${scope}" data-reference-date="2026-11-30">
+      <form class="search-box" role="search"><input id="search" name="q" type="search"><button type="button" id="clear-search" hidden>Clear</button></form>
+      <div class="mobile-filter" ${home ? 'hidden' : ''}>
+        <select id="mobile-category">
+          <option value="all" data-path="${base}">All</option>
+          <option value="packages" data-path="${base}packages/">Packages</option>
+          <option value="web-access-search" data-path="${base}packages/web-access-search/">Web</option>
+          <option value="subagents" data-path="${base}packages/subagents/">Subagents</option>
+          <option value="durable" data-path="${base}durable/" data-alias="built-on-pi-durable">Durable</option>
+        </select>
+      </div>
+      <div class="sort-control" ${home ? 'hidden' : ''}>
+        <select id="sort-select"><option value="default">Featured</option><option value="newest">Newest</option><option value="stars">Stars</option><option value="downloads">Downloads</option><option value="trend">Trend</option></select>
+      </div>
+      <nav class="kind-tabs"><a data-category="all" href="${base}">All</a><a data-category="packages" href="${base}packages/">Packages</a></nav>
       <a class="guide-link" href="/categories/web-access-search/">Web guide</a>
       <a class="package-link" href="/packages/pi-web-access/">Package guide</a>
       <a class="topic-link" href="/topics/jev/">Jev topic</a>
       <a data-guide="jev" data-placement="home_bento" href="/topics/jev/">Bento guide</a>
-      <a data-repo-link data-package="@scope/search" data-destination="github" href="https://github.com/example/search">Repository</a>
-      <h2 id="results-heading">All resources</h2><span id="result-count"></span>
-      <p id="empty-state" hidden>No results <button data-reset>Reset</button></p>
-      <a data-language href="/zh/">中文</a>
-      <article data-resource data-kind="packages" data-categories="web-access-search" data-search="search brave 网页 web access search"><button data-copy="pi install npm:search" data-package="@scope/search"><span data-copy-label>Copy</span></button></article>
-      <article data-resource data-kind="themes" data-categories="dark-themes" data-search="theme dark"><button data-copy="pi install npm:theme"><span data-copy-label>Copy</span></button></article>
+      ${home ? `<div data-home-sections><div class="resource-list">${staticCard}</div></div>` : ''}
+      <div class="directory-layout" ${home ? 'hidden' : ''}>
+        <aside class="sidebar" data-sidebar><a data-category="web-access-search" href="${base}packages/web-access-search/">Web</a></aside>
+        <div class="results">
+          <h2 id="results-heading" tabindex="-1">Page 1 of 2</h2><span id="result-count">${zh ? '3 项资源' : '3 resources'}</span>
+          <div class="resource-list">${home ? '' : staticCard}</div>
+          <nav class="pagination"><a href="${base}" aria-current="page">1</a><a rel="next" href="${base}page/2/">Next</a></nav>
+          <div id="empty-state" hidden>No results <button data-reset>Reset</button></div>
+          <div id="search-error" hidden><button data-retry>Retry</button></div>
+        </div>
+      </div>
       <p id="copy-status" role="status"></p>
     </main>`;
-  Object.assign(win, { plausible: recorder(events) });
-  initializeDirectory(win.document as unknown as Document, win as unknown as globalThis.Window);
+  win.document.querySelector<HTMLSelectElement>('#mobile-category')!.value = scope;
+  Object.assign(win, { plausible: recorder(events), fetch });
+  initializeDirectory(win.document as unknown as Document, win as unknown as globalThis.Window, renderCard);
   return win;
 }
 afterEach(() => { for (const win of windows.splice(0)) win.happyDOM.abort(); });
 
+const settle = () => new Promise(resolve => setTimeout(resolve, 0));
+const resultIds = (win: Window) => [...win.document.querySelectorAll('.results .resource-list [data-resource]')].map(row => row.id);
+function search(win: Window, query: string) {
+  const input = win.document.querySelector<HTMLInputElement>('#search')!;
+  input.value = query;
+  input.dispatchEvent(new win.Event('input'));
+}
+
 describe('directory interactions', () => {
-  test('restores a shared search and category on first load and keeps them when switching language', () => {
-    const win = setup('/?q=Brave&category=web-access-search');
-    expect(win.document.querySelector<HTMLInputElement>('#search')!.value).toBe('Brave');
-    expect(win.document.querySelectorAll('[data-resource]:not([hidden])').length).toBe(1);
-    expect(win.document.querySelector<HTMLAnchorElement>('[data-language]')!.href).toBe('https://example.com/zh/?q=Brave&category=web-access-search');
+  test('loads the index only on demand and searches beyond the home selection', async () => {
+    const fetch = mock(async () => Response.json(searchIndex));
+    const win = setup('/', { fetch });
+    const home = win.document.querySelector<HTMLElement>('[data-home-sections]')!;
+    const layout = win.document.querySelector<HTMLElement>('.directory-layout')!;
+    expect(fetch).not.toHaveBeenCalled();
+    expect(home.isConnected).toBe(true);
+    expect(layout.hidden).toBe(true);
+    search(win, '持久');
+    await settle();
+    expect(fetch).toHaveBeenCalledWith('/search-index.json');
+    expect(home.isConnected).toBe(false);
+    expect(layout.hidden).toBe(false);
+    expect(resultIds(win)).toEqual(['r2']);
+    expect(win.document.querySelector('#result-count')!.textContent).toBe('1 of 3 resources');
+    search(win, 'Brave 网页');
+    await settle();
+    expect(resultIds(win)).toEqual(['r1']);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    win.document.querySelector<HTMLButtonElement>('#clear-search')!.click();
+    expect(home.isConnected).toBe(true);
+    expect(layout.hidden).toBe(true);
+    expect(home.querySelector('#r1')).not.toBeNull();
+    expect(win.location.search).toBe('');
   });
-  test('filters immediately, handles empty results, and clears both controls', () => {
-    const win = setup();
-    const input = win.document.querySelector<HTMLInputElement>('#search')!;
-    input.value = 'missing';
-    input.dispatchEvent(new win.Event('input'));
+
+  test('restores the static listing, count and pagination after a search with no results', async () => {
+    const fetch = mock(async () => Response.json(searchIndex));
+    const win = setup('/directory/', { fetch });
+    expect(fetch).not.toHaveBeenCalled();
+    expect(resultIds(win)).toEqual(['r1']);
+    const count = win.document.querySelector('#result-count')!;
+    expect(count.textContent).toBe('3 resources');
+    search(win, 'missing');
+    await settle();
+    expect(resultIds(win)).toEqual([]);
     expect(win.document.querySelector<HTMLElement>('#empty-state')!.hidden).toBe(false);
     expect(win.location.search).toBe('?q=missing');
     win.document.querySelector<HTMLButtonElement>('[data-reset]')!.click();
-    expect(input.value).toBe('');
-    expect(win.document.querySelectorAll('[data-resource]:not([hidden])').length).toBe(2);
+    expect(win.document.querySelector<HTMLInputElement>('#search')!.value).toBe('');
+    expect(resultIds(win)).toEqual(['r1']);
+    expect(count.textContent).toBe('3 resources');
+    expect(win.document.querySelector<HTMLElement>('.pagination')!.hidden).toBe(false);
     expect(win.location.search).toBe('');
+    const next = win.document.querySelector('.pagination [rel=next]')!;
+    expect(next.getAttribute('href')).toBe('/directory/page/2/');
+    const click = new win.MouseEvent('click', { bubbles: true, cancelable: true });
+    next.dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(false);
   });
-  test('category links and the mobile selector apply filters and update the selected state', () => {
-    const win = setup();
-    win.document.querySelector<HTMLAnchorElement>('[data-category="themes"]')!.click();
-    expect(win.document.querySelectorAll('[data-resource]:not([hidden])').length).toBe(1);
-    expect(win.document.querySelector('[data-category="themes"]')!.getAttribute('aria-current')).toBe('true');
+
+  test('restores a scoped search and carries query and sort through native navigation', async () => {
+    const win = setup('/directory/packages/web-access-search/?q=pi&sort=downloads', { scope: 'web-access-search' });
+    await settle();
+    expect(resultIds(win)).toEqual(['r1']);
+    expect(win.document.querySelector<HTMLInputElement>('#search')!.value).toBe('pi');
+    expect(win.document.querySelector('[data-language]')!.getAttribute('href')).toBe('/zh/directory/packages/web-access-search/?q=pi&sort=downloads');
+    expect(win.document.querySelector<HTMLAnchorElement>('aside a')!.href).toBe('https://example.com/directory/packages/web-access-search/?q=pi&sort=downloads');
+    const link = win.document.querySelector<HTMLAnchorElement>('[data-category="packages"]')!;
+    expect(link.pathname + link.search).toBe('/directory/packages/?q=pi&sort=downloads');
+    const event = new win.MouseEvent('click', { bubbles: true, cancelable: true });
+    link.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+  });
+
+  test('navigates to a mobile category with the current filters', async () => {
+    const win = setup('/zh/directory/?q=pi&sort=stars');
+    await settle();
     const select = win.document.querySelector<HTMLSelectElement>('#mobile-category')!;
-    expect(select.value).toBe('themes');
-    select.value = 'all';
+    select.value = 'web-access-search';
     select.dispatchEvent(new win.Event('change'));
-    expect(win.document.querySelectorAll('[data-resource]:not([hidden])').length).toBe(2);
+    expect(win.location.pathname + win.location.search).toBe('/zh/directory/packages/web-access-search/?q=pi&sort=stars');
   });
-  test('restores search and category when navigating back', () => {
-    const win = setup();
-    win.history.replaceState(null, '', '/?q=theme&category=themes');
+
+  test('submits a home search to the localized directory while retaining its sort', async () => {
+    const win = setup('/zh/?q=pi&sort=stars');
+    await settle();
+    const event = new win.Event('submit', { cancelable: true, bubbles: true });
+    win.document.querySelector('form')!.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+    expect(win.location.pathname + win.location.search).toBe('/zh/directory/?q=pi&sort=stars');
+  });
+
+  test.each([
+    ['/?q=pi&category=web-access-search&sort=stars#r1', '/directory/packages/web-access-search/?q=pi&sort=stars#r1'],
+    ['/zh/?category=built-on-pi-durable', '/zh/directory/durable/'],
+  ])('redirects legacy category links without loading the index for %s', (path, destination) => {
+    const fetch = mock(async () => Response.json(searchIndex));
+    const win = setup(path, { fetch });
+    expect(win.location.pathname + win.location.search + win.location.hash).toBe(destination);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  test('preserves old resource fragments that no longer appear on the home page', async () => {
+    const win = setup('/zh/#r2');
+    await settle();
+    expect(win.location.pathname + win.location.hash).toBe('/zh/directory/#r2');
+    const fetch = mock(async () => Response.json(searchIndex));
+    const featured = setup('/#r1', { fetch });
+    expect(featured.location.pathname).toBe('/');
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  test('locates old resource fragments by their current page instead of their source index', async () => {
+    const lastPackage = packages.at(-1)!.id;
+    const home = setup(`/#${lastPackage}`, { fetch: mixedIndex });
+    const directory = setup('/zh/directory/page/2/#r2', { fetch: mixedIndex });
+    await settle();
+    expect(home.location.pathname + home.location.hash).toBe(`/directory/page/2/#${lastPackage}`);
+    expect(directory.location.pathname + directory.location.hash).toBe('/zh/directory/#r2');
+  });
+
+  test('keeps the static page when a pending search is cleared', async () => {
+    let complete!: (response: Response) => void;
+    const pending = new Promise<Response>(resolve => { complete = resolve; });
+    const fetch = mock(() => pending);
+    const win = setup('/directory/', { fetch });
+    const staticRow = win.document.querySelector('#r1')!;
+    search(win, 'Brave');
+    search(win, 'workflow');
+    expect(fetch).toHaveBeenCalledTimes(1);
+    search(win, '');
+    complete(Response.json(searchIndex));
+    await settle();
+    expect(resultIds(win)).toEqual(['r1']);
+    expect(win.document.querySelector('#r1')).toBe(staticRow);
+    expect(win.location.search).toBe('');
+    expect(win.document.querySelector<HTMLElement>('#search-error')!.hidden).toBe(true);
+  });
+
+  test('offers retry on index failure and renders the original query after retry', async () => {
+    const fetch = mock(async () => Response.json(searchIndex)).mockResolvedValueOnce(new Response(null, { status: 503 }));
+    const win = setup('/directory/?q=workflow', { fetch });
+    await settle();
+    const error = win.document.querySelector<HTMLElement>('#search-error')!;
+    expect(error.hidden).toBe(false);
+    expect(win.document.querySelector<HTMLElement>('#empty-state')!.hidden).toBe(true);
+    win.document.querySelector<HTMLButtonElement>('[data-retry]')!.click();
+    await settle();
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(error.hidden).toBe(true);
+    expect(resultIds(win)).toEqual(['r2']);
+    expect(win.location.search).toBe('?q=workflow');
+  });
+
+  test('interleaves default global matches before pagination without changing scoped or explicit sorts', async () => {
+    const all = setup('/directory/?q=pi', { fetch: mixedIndex });
+    const scoped = setup('/directory/packages/?q=pi', { scope: 'packages', fetch: mixedIndex });
+    const sorted = setup('/directory/?q=pi&sort=downloads', { fetch: mixedIndex });
+    await settle();
+    const ids = packages.map(item => item.id);
+    expect(resultIds(scoped)).toEqual(ids);
+    expect(resultIds(sorted)).toEqual(ids);
+    const first = resultIds(all);
+    expect(first).toHaveLength(PAGE_SIZE);
+    all.document.querySelector<HTMLAnchorElement>('.pagination [rel=next]')!.click();
+    await settle();
+    expect([...first, ...resultIds(all)]).toEqual([...ids.slice(0, PAGE_SIZE / 2), 'r2', ...ids.slice(PAGE_SIZE / 2)]);
+  });
+
+  test('sorts the complete index and restores search and sort through history', async () => {
+    const win = setup('/directory/?sort=stars');
+    await settle();
+    expect(resultIds(win)).toEqual(['r2', 'r1', 'r3']);
+    const sortSelect = win.document.querySelector<HTMLSelectElement>('#sort-select')!;
+    expect(sortSelect.value).toBe('stars');
+    expect(win.document.querySelector<HTMLAnchorElement>('[data-language]')!.href).toBe('https://example.com/zh/directory/?sort=stars');
+    sortSelect.value = 'downloads';
+    sortSelect.dispatchEvent(new win.Event('change'));
+    await settle();
+    expect(resultIds(win)).toEqual(['r3', 'r1', 'r2']);
+    expect(win.location.search).toBe('?sort=downloads');
+
+    win.history.replaceState(null, '', '/directory/?q=packages&sort=trend');
     win.dispatchEvent(new win.PopStateEvent('popstate'));
-    expect(win.document.querySelector<HTMLInputElement>('#search')!.value).toBe('theme');
-    expect(win.document.querySelectorAll('[data-resource]:not([hidden])').length).toBe(1);
+    await settle();
+    expect(resultIds(win)).toEqual(['r3', 'r1']);
+    expect(sortSelect.value).toBe('trend');
+    expect(win.document.querySelector<HTMLInputElement>('#search')!.value).toBe('packages');
+    win.document.querySelector<HTMLButtonElement>('#clear-search')!.click();
+    sortSelect.value = 'newest';
+    sortSelect.dispatchEvent(new win.Event('change'));
+    await settle();
+    expect(resultIds(win)).toEqual(['r2', 'r3', 'r1']);
+    expect(win.location.search).toBe('?sort=newest');
   });
-  test.each(['guide-link', 'package-link', 'topic-link'])('%s preserves native navigation and the current filter', className => {
+
+  test('paginates search results, preserving the page for language switches and resetting on a new query', async () => {
+    const entries = Array.from({ length: PAGE_SIZE + 1 }, (_, index) => ({ ...searchIndex.entries[0], id: `tool-${index}`, index }));
+    const fetch = async () => Response.json({ ...searchIndex, entries });
+    const win = setup('/directory/?q=Brave&page=2', { fetch });
+    await settle();
+    expect(resultIds(win)).toEqual([`tool-${PAGE_SIZE}`]);
+    expect(win.document.querySelector<HTMLAnchorElement>('[data-language]')!.href).toBe('https://example.com/zh/directory/?q=Brave&page=2');
+    search(win, '网页');
+    await settle();
+    expect(resultIds(win)).toHaveLength(PAGE_SIZE);
+    expect(resultIds(win)[0]).toBe('tool-0');
+    expect(new URLSearchParams(win.location.search).has('page')).toBe(false);
+    const next = win.document.querySelector<HTMLAnchorElement>('.pagination [rel=next]')!;
+    expect(new URLSearchParams(next.search).get('page')).toBe('2');
+    next.click();
+    await settle();
+    expect(resultIds(win)).toEqual([`tool-${PAGE_SIZE}`]);
+    expect(win.document.querySelector('.pagination [aria-current=page]')!.textContent).toBe('2');
+    expect(new URLSearchParams(win.location.search).get('page')).toBe('2');
+    expect(win.document.activeElement.id).toBe('results-heading');
+  });
+
+  test('localizes counts and dynamically rendered cards while matching both languages', async () => {
+    const win = setup('/zh/directory/?q=Brave');
+    await settle();
+    expect(win.document.querySelector('#result-count')!.textContent).toBe('1 / 3 项资源');
+    expect(win.document.querySelector('.results #r1 [data-repo-link]')!.textContent).toBe('网页搜索');
+    expect(win.document.querySelector<HTMLAnchorElement>('[data-language]')!.href).toBe('https://example.com/directory/?q=Brave');
+  });
+
+  test('corrects an out-of-range search page in both the URL and the language switch', async () => {
+    const win = setup('/directory/?q=brave&page=999');
+    await settle();
+    expect(resultIds(win)).toEqual(['r1']);
+    expect(win.location.search).toBe('?q=brave');
+    expect(win.document.querySelector<HTMLAnchorElement>('[data-language]')!.href).toBe('https://example.com/zh/directory/?q=brave');
+  });
+
+  test.each(['guide-link', 'package-link', 'topic-link'])('%s preserves native navigation and the current filter', async className => {
     const events: RecordedEvent[] = [];
-    const win = setup('/?q=Brave&category=web-access-search', events);
+    const win = setup('/?q=Brave', { events });
+    await settle();
     const link = win.document.querySelector<HTMLAnchorElement>(`.${className}`)!;
     const href = link.href;
     const event = new win.MouseEvent('click', { bubbles: true, cancelable: true });
@@ -80,13 +349,29 @@ describe('directory interactions', () => {
     expect(event.defaultPrevented).toBe(false);
     expect(link.href).toBe(href);
     expect(win.document.querySelector<HTMLInputElement>('#search')!.value).toBe('Brave');
-    expect(win.document.querySelector<HTMLSelectElement>('#mobile-category')!.value).toBe('web-access-search');
-    expect(win.document.querySelectorAll('[data-resource]:not([hidden])').length).toBe(1);
+    expect(resultIds(win)).toEqual(['r1']);
     expect(events).toEqual([]);
+  });
+
+  test('tracks nested clicks on cards inserted after initialization exactly once', async () => {
+    const events: RecordedEvent[] = [];
+    const win = setup('/directory/', { events });
+    const copied: string[] = [];
+    Object.defineProperty(win.navigator, 'clipboard', { configurable: true, value: { writeText: async (value: string) => { copied.push(value); } } });
+    search(win, 'workflow');
+    await settle();
+    win.document.querySelector<HTMLElement>('#r2 [data-copy-label]')!.click();
+    await Promise.resolve();
+    win.document.querySelector('#r2 [data-repo-link]')!.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    expect(copied).toEqual(['pi install npm:workflow']);
+    expect(events).toEqual([
+      { name: 'command_copied', properties: { package: 'workflow', locale: 'en', surface: 'directory' } },
+      { name: 'repo_clicked', properties: { package: 'workflow', locale: 'en', surface: 'directory', destination: 'github' } },
+    ]);
   });
   test('tracks a repository click without preventing native navigation', () => {
     const events: RecordedEvent[] = [];
-    const win = setup('/', events);
+    const win = setup('/', { events });
     const event = new win.MouseEvent('click', { bubbles: true, cancelable: true });
     win.document.querySelector('[data-repo-link]')!.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(false);
@@ -94,7 +379,7 @@ describe('directory interactions', () => {
   });
   test('counts command copies only after the clipboard resolves', async () => {
     const events: RecordedEvent[] = [];
-    const win = setup('/', events);
+    const win = setup('/', { events });
     let finishCopy!: () => void;
     const pendingCopy = new Promise<void>(resolve => { finishCopy = resolve; });
     Object.defineProperty(win.navigator, 'clipboard', { configurable: true, value: { writeText: () => pendingCopy } });
@@ -137,7 +422,7 @@ describe('directory interactions', () => {
   });
   test('reports clipboard failure with a manual-copy instruction', async () => {
     const events: RecordedEvent[] = [];
-    const win = setup('/', events);
+    const win = setup('/', { events });
     Object.defineProperty(win.navigator, 'clipboard', { configurable: true, value: { writeText: async () => { throw new Error('denied'); } } });
     win.document.querySelector<HTMLButtonElement>('[data-copy]')!.click();
     await new Promise(resolve => setTimeout(resolve, 0));
@@ -154,124 +439,6 @@ describe('directory interactions', () => {
     await new Promise(resolve => setTimeout(resolve, 0));
     callbacks.forEach(callback => callback());
     expect(win.document.querySelector('#copy-status')!.textContent).toBe('');
-  });
-
-  test('sorts resource DOM nodes from URL and select control, preserving sort across language and history', () => {
-    const win = new Window({ url: 'https://example.com/?sort=stars' });
-    windows.push(win);
-    win.document.body.innerHTML = `
-      <main data-directory data-interactions data-locale="en" data-surface="home" data-total="3">
-        <nav class="kind-tabs">
-          <a data-category="all" data-kind-tab="all" href="/">All</a>
-          <a data-category="packages" data-kind-tab="packages" href="?category=packages">Packages</a>
-          <a data-category="durable" data-kind-tab="durable" href="?category=durable">Durable</a>
-        </nav>
-        <input id="search" type="search"><button id="clear-search">Clear</button>
-        <select id="sort-select"><option value="default">Featured</option><option value="newest">Newest</option><option value="stars">Stars</option><option value="downloads">Downloads</option><option value="trend">Trend</option></select>
-        <select id="mobile-category"><option value="all">All</option><option value="packages">Packages</option><option value="web-access-search">Web</option><option value="durable">Durable</option></select>
-        <div class="directory-layout" data-sidebar-state="visible">
-          <aside data-sidebar>
-            <div data-sidebar-group="packages"><a data-category="web-access-search" href="?category=web-access-search">Web</a></div>
-            <div data-sidebar-group="themes"><a data-category="dark-themes" href="?category=dark-themes">Dark</a></div>
-          </aside>
-          <div>
-            <h2 id="results-heading">All resources</h2><span id="result-count"></span>
-            <p id="empty-state" hidden><button data-reset>Reset</button></p>
-            <div class="resource-list">
-              <article id="r1" data-resource data-kind="packages" data-categories="web-access-search" data-search="alpha" data-stars="10" data-downloads="300" data-trend="5" data-added="2026-09-05"></article>
-              <article id="r2" data-resource data-kind="durable" data-categories="built-on-pi-durable" data-search="beta" data-stars="250" data-downloads="100" data-added="2026-11-29"></article>
-              <article id="r3" data-resource data-kind="packages" data-categories="web-access-search" data-search="gamma" data-downloads="900" data-trend="80" data-added="2026-10-12"></article>
-            </div>
-          </div>
-        </div>
-        <a data-language href="/zh/">中文</a>
-      </main>`;
-    initializeDirectory(win.document as unknown as Document, win as unknown as globalThis.Window);
-    const listIds = () => [...win.document.querySelectorAll('.resource-list [data-resource]')].map(el => el.id);
-    expect(listIds()).toEqual(['r2', 'r1', 'r3']);
-    expect(win.document.querySelector<HTMLSelectElement>('#sort-select')!.value).toBe('stars');
-    expect(win.document.querySelector<HTMLAnchorElement>('[data-language]')!.href).toBe('https://example.com/zh/?sort=stars');
-
-    const sortSelect = win.document.querySelector<HTMLSelectElement>('#sort-select')!;
-    sortSelect.value = 'downloads';
-    sortSelect.dispatchEvent(new win.Event('change'));
-    expect(listIds()).toEqual(['r3', 'r1', 'r2']);
-    expect(win.location.search).toBe('?sort=downloads');
-
-    win.history.replaceState(null, '', '/?sort=trend');
-    win.dispatchEvent(new win.PopStateEvent('popstate'));
-    expect(listIds()).toEqual(['r3', 'r1', 'r2']);
-    expect(sortSelect.value).toBe('trend');
-
-    sortSelect.value = 'newest';
-    sortSelect.dispatchEvent(new win.Event('change'));
-    expect(listIds()).toEqual(['r2', 'r3', 'r1']);
-    expect(win.location.search).toBe('?sort=newest');
-  });
-
-  test('highlights parent kind tab, scopes contextual sidebar, and maps legacy leaf category aliases', () => {
-    const win = new Window({ url: 'https://example.com/' });
-    windows.push(win);
-    win.document.body.innerHTML = `
-      <main data-directory data-interactions data-locale="en" data-surface="home" data-total="3">
-        <nav class="kind-tabs">
-          <a data-category="all" data-kind-tab="all" href="/">All</a>
-          <a data-category="packages" data-kind-tab="packages" href="?category=packages">Packages</a>
-          <a data-category="themes" data-kind-tab="themes" href="?category=themes">Themes</a>
-          <a data-category="durable" data-kind-tab="durable" href="?category=durable">Durable</a>
-        </nav>
-        <input id="search" type="search"><button id="clear-search">Clear</button>
-        <select id="mobile-category"><option value="all">All</option><option value="packages">Packages</option><option value="web-access-search">Web</option><option value="themes">Themes</option><option value="durable">Durable</option></select>
-        <div class="directory-layout" data-sidebar-state="visible">
-          <aside data-sidebar>
-            <div data-sidebar-group="packages"><a data-category="web-access-search" href="?category=web-access-search">Web</a></div>
-            <div data-sidebar-group="themes"><a data-category="dark-themes" href="?category=dark-themes">Dark</a></div>
-          </aside>
-          <div>
-            <h2 id="results-heading">All resources</h2><span id="result-count"></span>
-            <p id="empty-state" hidden><button data-reset>Reset</button></p>
-            <div class="resource-list">
-              <article id="r1" data-resource data-kind="packages" data-categories="web-access-search" data-search="alpha"></article>
-              <article id="r2" data-resource data-kind="themes" data-categories="dark-themes" data-search="beta"></article>
-              <article id="r3" data-resource data-kind="durable" data-categories="built-on-pi-durable" data-search="gamma"></article>
-            </div>
-          </div>
-        </div>
-        <a data-language href="/zh/">中文</a>
-      </main>`;
-    initializeDirectory(win.document as unknown as Document, win as unknown as globalThis.Window);
-    const sidebar = win.document.querySelector<HTMLElement>('aside[data-sidebar]')!;
-    const layout = win.document.querySelector<HTMLElement>('.directory-layout')!;
-    const pkgTab = win.document.querySelector<HTMLAnchorElement>('[data-kind-tab="packages"]')!;
-    const durableTab = win.document.querySelector<HTMLAnchorElement>('[data-kind-tab="durable"]')!;
-
-    win.document.querySelector<HTMLAnchorElement>('[data-category="web-access-search"]')!.click();
-    expect(pkgTab.getAttribute('data-parent-active')).toBe('true');
-    expect(win.document.querySelector<HTMLElement>('[data-sidebar-group="packages"]')!.hidden).toBe(false);
-    expect(win.document.querySelector<HTMLElement>('[data-sidebar-group="themes"]')!.hidden).toBe(true);
-    expect(sidebar.hidden).toBe(false);
-    expect(layout.hidden).toBe(false);
-    expect(layout.dataset.sidebarState).toBe('visible');
-
-    durableTab.click();
-    expect(sidebar.hidden).toBe(true);
-    expect(layout.hidden).toBe(false);
-    expect(layout.dataset.sidebarState).toBe('hidden');
-    expect(pkgTab.hasAttribute('data-parent-active')).toBe(false);
-
-    win.history.replaceState(null, '', '/?category=built-on-pi-durable');
-    win.dispatchEvent(new win.PopStateEvent('popstate'));
-    expect(win.document.querySelectorAll('[data-resource]:not([hidden])').length).toBe(1);
-    expect(durableTab.getAttribute('aria-current')).toBe('true');
-    expect(win.document.querySelector<HTMLSelectElement>('#mobile-category')!.value).toBe('durable');
-    expect(sidebar.hidden).toBe(true);
-    expect(layout.hidden).toBe(false);
-
-    win.document.querySelector<HTMLAnchorElement>('[data-kind-tab="all"]')!.click();
-    expect(sidebar.hidden).toBe(false);
-    expect(layout.hidden).toBe(false);
-    expect(layout.dataset.sidebarState).toBe('visible');
-    expect(win.document.querySelector<HTMLElement>('[data-sidebar-group="themes"]')!.hidden).toBe(false);
   });
 
   test('focuses search on slash or Cmd/Ctrl+K without hijacking input typing, and handles Escape', () => {
@@ -301,43 +468,13 @@ describe('directory interactions', () => {
     input.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
     expect(win.document.activeElement).not.toBe(input);
 
-    const cmdK = new win.KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true, cancelable: true });
-    win.document.dispatchEvent(cmdK);
-    expect(cmdK.defaultPrevented).toBe(true);
-    expect(win.document.activeElement).toBe(input);
-  });
-
-  test('shows total count alone when unfiltered and filtered-of-total when a filter is active', () => {
-    const enWin = setup('/');
-    const enCount = enWin.document.querySelector('#result-count')!;
-    expect(enCount.textContent).toBe('2 resources');
-
-    enWin.document.querySelector<HTMLAnchorElement>('[data-category="themes"]')!.click();
-    expect(enCount.textContent).toBe('1 of 2 resources');
-
-    enWin.document.querySelector<HTMLAnchorElement>('[data-category="all"]')!.click();
-    expect(enCount.textContent).toBe('2 resources');
-
-    const zhWin = new Window({ url: 'https://example.com/zh/' });
-    windows.push(zhWin);
-    zhWin.document.body.innerHTML = `
-      <main data-directory data-interactions data-locale="zh" data-surface="home" data-total="2">
-        <input id="search" type="search"><button id="clear-search">清除</button>
-        <select id="mobile-category"><option value="all">全部</option><option value="themes">主题</option></select>
-        <a data-category="all" href="/zh/">全部资源</a><a data-category="themes" href="?category=themes">主题</a>
-        <h2 id="results-heading">全部资源</h2><span id="result-count"></span>
-        <p id="empty-state" hidden><button data-reset>重置</button></p>
-        <a data-language href="/">English</a>
-        <article data-resource data-kind="packages" data-categories="web-access-search" data-search="search"></article>
-        <article data-resource data-kind="themes" data-categories="dark-themes" data-search="theme"></article>
-      </main>`;
-    initializeDirectory(zhWin.document as unknown as Document, zhWin as unknown as globalThis.Window);
-    const zhCount = zhWin.document.querySelector('#result-count')!;
-    expect(zhCount.textContent).toBe('2 项资源');
-    const zhInput = zhWin.document.querySelector<HTMLInputElement>('#search')!;
-    zhInput.value = 'theme';
-    zhInput.dispatchEvent(new zhWin.Event('input'));
-    expect(zhCount.textContent).toBe('1 / 2 项资源');
+    for (const modifier of ['ctrlKey', 'metaKey']) {
+      otherInput.focus();
+      const shortcut = new win.KeyboardEvent('keydown', { key: 'k', [modifier]: true, bubbles: true, cancelable: true });
+      win.document.dispatchEvent(shortcut);
+      expect(shortcut.defaultPrevented).toBe(true);
+      expect(win.document.activeElement).toBe(input);
+    }
   });
 });
 

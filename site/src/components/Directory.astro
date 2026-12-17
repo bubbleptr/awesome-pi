@@ -1,242 +1,241 @@
 ---
 import Analytics from './Analytics.astro';
-import DirectoryGuides from './DirectoryGuides.astro';
 import HeadFonts from './HeadFonts.astro';
+import HomeSections from './HomeSections.astro';
+import Icon from './Icon.astro';
 import JsonLd from './JsonLd.astro';
+import ResourceCard from './ResourceCard.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
 import ThemeInit from './ThemeInit.astro';
-import { type Locale } from '../lib/catalog';
-import englishReadme from '../../../README.en.md?raw';
-import chineseReadme from '../../../README.md?raw';
+import type { Locale } from '../lib/catalog';
+import { directoryCopy } from '../lib/directory-copy';
+import { addedReferenceDate, catalog, homeSections, stats } from '../lib/directory-data';
+import { guideForCategory } from '../lib/directory-guides';
+import { directoryOrder, directoryPath, PAGE_SIZE } from '../lib/directory-paths';
+import { getEditorial } from '../lib/editorial';
+import { filterResources } from '../lib/filter';
 import { categoryLabel, kindOrder, repository, text } from '../lib/i18n';
-import { directoryGraph } from '../lib/structured-data';
-import { emptySnapshot, formatCount, parseSnapshot, statsFor } from '../lib/stats';
-import {
-  addedDateFor,
-  emptyAddedSnapshot,
-  isRecentlyAdded,
-  latestAddedDate,
-  parseAddedSnapshot,
-} from '../lib/added';
-import { createPublishedCatalog, packagePath } from '../lib/published-routes';
-import Icon from './Icon.astro';
+import { routePath } from '../lib/published-routes';
+import { directoryGraph, pageHeadline } from '../lib/structured-data';
 import '../styles/global.css';
+import '../styles/directory.css';
 
-const { locale = 'en' } = Astro.props as { locale: Locale };
-const catalog = createPublishedCatalog({ en: englishReadme, zh: chineseReadme });
-const statsRaw = Object.values(import.meta.glob('../data/stats.json', { query: '?raw', import: 'default', eager: true }))[0] as string | undefined;
-const stats = statsRaw ? parseSnapshot(statsRaw) : emptySnapshot();
-const addedRaw = Object.values(import.meta.glob('../data/added-dates.json', { query: '?raw', import: 'default', eager: true }))[0] as string | undefined;
-const addedSnapshot = addedRaw ? parseAddedSnapshot(addedRaw) : emptyAddedSnapshot();
-const addedReferenceDate = latestAddedDate(addedSnapshot);
+interface Props { locale: Locale; category?: string; page?: number }
+const { locale, category = 'all', page = 1 } = Astro.props;
+const home = Astro.props.category === undefined;
+const zh = locale === 'zh';
 const t = text[locale];
-const base = locale === 'zh' ? '/zh/' : '/';
-const canonicalUrl = new URL(base, Astro.site);
+const base = zh ? '/zh/' : '/';
+const { categories, resources } = catalog;
+const total = resources.length;
+const categoryUrl = (id: string, number = 1) => directoryPath(locale, id, number, categories);
+const path = (lang: Locale) => home ? (lang === 'zh' ? '/zh/' : '/') : directoryPath(lang, category, page, categories);
+const canonicalUrl = new URL(path(locale), Astro.site);
 const socialImageUrl = new URL('/og-image-v4.png', Astro.site);
-const categoryMap = new Map(catalog.categories.map(category => [category.id, category]));
-const total = catalog.resources.length;
-const categoryUrl = (id: string) => `${base}?category=${id}`;
-const kindCounts = new Map(
-  kindOrder.map(kind => [kind, catalog.resources.filter(resource => resource.kind === kind).length]),
-);
-const mobileGroups = kindOrder.map(kind => ({
-  kind,
-  total: kindCounts.get(kind) ?? 0,
-  categories: catalog.categories.filter(category => category.kind === kind),
-}));
-const sidebarGroups = mobileGroups.filter(group => group.categories.length > 1);
-const repoDestination = (url: string) => {
-  const hostname = new URL(url).hostname;
-  if (hostname === 'github.com' || hostname === 'www.github.com') return 'github';
-  if (hostname === 'npmjs.com' || hostname === 'www.npmjs.com') return 'npm';
-  return undefined;
+const groups = kindOrder.map(kind => ({
+  kind, total: resources.filter(resource => resource.kind === kind).length,
+  children: categories.filter(child => child.kind === kind),
+})).filter(group => group.total);
+const child = categories.find(item => item.id === category);
+const activeKind = child?.kind ?? category;
+const sidebarGroups = groups.filter(group => group.children.length > 1 && (category === 'all' || group.kind === activeKind));
+const showSidebar = !home && sidebarGroups.length > 0;
+const group = groups.find(item => item.kind === category);
+const label = child ? categoryLabel(child.name, locale) : group ? t.kinds[group.kind] : t.all;
+const sections = home ? homeSections() : [];
+const listing = home ? [] : category === 'all' ? directoryOrder(resources) : filterResources(resources, { category, q: '' });
+const visible = home ? sections.flatMap(section => section.resources) : listing.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+const pageCount = Math.ceil(listing.length / PAGE_SIZE);
+const pageLabel = zh ? `第 ${page} 页，共 ${pageCount} 页` : `Page ${page} of ${pageCount}`;
+const pageName = zh ? `第 ${page} 页` : `Page ${page}`;
+const copy = directoryCopy[category]?.[locale] ?? {
+  heading: `Pi ${label}`,
+  intro: zh ? `浏览「${label}」分类下的 Pi 项目，查看项目介绍和源码。`
+    : `Browse Pi projects in ${label}, with descriptions and links to the source code.`,
 };
+const heading = home ? t.heading : page > 1 ? `${copy.heading} · ${pageName}` : copy.heading;
+const title = home ? t.title : `${heading} | Pi Index`;
+const examples = new Intl.ListFormat(locale).format(visible.slice(0, 3).map(item => item.name));
+const intro = home ? t.intro : page === 1 ? copy.intro : zh
+  ? `本页收录 ${visible.length} 个项目，包括 ${examples}。`
+  : `Browse ${visible.length} ${visible.length === 1 ? 'project' : 'projects'} on this page, including ${examples}.`;
+const description = home ? t.description : page === 1 ? intro : `${heading}${zh ? '。' : '. '}${intro}`;
+const guide = guideForCategory(category);
+const breadcrumbs = home ? [] : [
+  { name: 'Pi Index', path: base },
+  { name: t.navDirectory, path: categoryUrl('all') },
+  ...(child ? [{ name: t.kinds[child.kind], path: categoryUrl(child.kind) }] : []),
+  ...(category !== 'all' ? [{ name: label, path: categoryUrl(category) }] : []),
+  ...(page > 1 ? [{ name: pageName, path: path(locale) }] : []),
+];
 const statsDate = stats.generatedAt
-  ? new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-US', { dateStyle: 'medium' }).format(new Date(stats.generatedAt))
+  ? new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US', { dateStyle: 'medium' }).format(new Date(stats.generatedAt))
   : null;
-
 const structuredData = directoryGraph({
-  locale,
-  url: canonicalUrl.href,
-  name: t.title,
-  description: t.description,
-  dateModified: stats.generatedAt,
-  items: catalog.resources.map(resource => ({ name: resource.name, url: new URL(`#${resource.id}`, canonicalUrl).href })),
+  locale, url: canonicalUrl.href, name: title, description, dateModified: stats.generatedAt,
+  breadcrumbs: breadcrumbs.map(crumb => ({ name: crumb.name, url: new URL(crumb.path, Astro.site).href })),
+  items: visible.map(resource => ({ name: resource.name, url: new URL(`#${resource.id}`, canonicalUrl).href })),
 });
 ---
 <!doctype html>
-<html lang={locale === 'zh' ? 'zh-CN' : 'en'}>
+<html lang={zh ? 'zh-CN' : 'en'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={t.description} />
+    <meta name="description" content={description} />
     <ThemeInit />
     <HeadFonts />
     <meta property="og:site_name" content="Pi Index" />
-    <meta property="og:title" content={t.title} />
-    <meta property="og:description" content={t.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl.href} />
     <meta property="og:image" content={socialImageUrl.href} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1730" />
     <meta property="og:image:height" content="909" />
-    <meta property="og:image:alt" content={t.title} />
-    <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta property="og:image:alt" content={title} />
+    <meta property="og:locale" content={zh ? 'zh_CN' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={t.title} />
-    <meta name="twitter:description" content={t.description} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl.href} />
-    <meta name="twitter:image:alt" content={t.title} />
+    <meta name="twitter:image:alt" content={title} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/logo-512.png" />
     <link rel="canonical" href={canonicalUrl.href} />
-    <link rel="alternate" hreflang="en" href={new URL('/', Astro.site).href} />
-    <link rel="alternate" hreflang="zh-CN" href={new URL('/zh/', Astro.site).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).href} />
-    <title>{t.title}</title>
+    <link rel="alternate" hreflang="en" href={new URL(path('en'), Astro.site)} />
+    <link rel="alternate" hreflang="zh-CN" href={new URL(path('zh'), Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(path('en'), Astro.site)} />
+    {page > 1 && <link rel="prev" href={categoryUrl(category, page - 1)} />}
+    {page < pageCount && <link rel="next" href={categoryUrl(category, page + 1)} />}
+    <title>{title}</title>
     <JsonLd data={structuredData} />
     <Analytics />
   </head>
   <body>
     <a class="skip-link" href="#resources">{t.skip}</a>
-    <SiteHeader locale={locale} active="directory" languageHref={locale === 'en' ? '/zh/' : '/'} />
+    <SiteHeader locale={locale} active={home ? 'home' : 'directory'} languageHref={path(zh ? 'en' : 'zh')} />
 
-    <main class="page-shell" data-directory data-interactions data-locale={locale} data-surface="home" data-total={total}>
+    <main class="page-shell" data-directory data-interactions data-locale={locale} data-surface={home ? 'home' : 'directory'}
+      data-total={total} data-scope={category} data-reference-date={addedReferenceDate}>
       <section class="intro" aria-labelledby="page-title">
         <div class="intro-copy">
-          <p class="eyebrow">{t.eyebrow}</p>
-          <h1 id="page-title">{t.heading}</h1>
-          <p class="intro-description">{t.intro}</p>
+          {home ? <p class="eyebrow">{t.eyebrow}</p> : (
+            <nav class="breadcrumbs" aria-label={zh ? '面包屑导航' : 'Breadcrumbs'}>
+              {breadcrumbs.map((crumb, index) => index === breadcrumbs.length - 1
+                ? <span aria-current="page" data-filtered-text={page > 1 ? (zh ? '筛选结果' : 'Filtered results') : undefined}>{crumb.name}</span>
+                : <><a href={crumb.path}>{crumb.name}</a><span aria-hidden="true">›</span></>)}
+            </nav>
+          )}
+          <h1 id="page-title" data-filtered-text={page > 1 ? copy.heading : undefined}>{heading}</h1>
+          <p class="intro-description" data-filtered-text={page > 1 ? copy.intro : undefined}>{intro}</p>
+          {guide && <a class="directory-guide-link" data-directory-guide={guide.slug} href={routePath(guide.kind, guide.slug, locale)}>
+            {pageHeadline(getEditorial(guide.kind, guide.slug).title[locale])} <span aria-hidden="true">→</span>
+          </a>}
         </div>
-        <div class="intro-stats" aria-label={locale === 'zh' ? '目录统计' : 'Directory statistics'}>
+        <div class="intro-stats" aria-label={zh ? '目录统计' : 'Directory statistics'}>
           <div><strong>{total}</strong><span>{t.resources}</span></div>
           <span class="stat-separator" aria-hidden="true"></span>
-          <div><strong>{catalog.categories.length}</strong><span>{t.categories.toLowerCase()}</span></div>
+          <div><strong>{categories.length}</strong><span>{t.categories.toLowerCase()}</span></div>
         </div>
       </section>
 
-      <DirectoryGuides locale={locale} />
-
-      <section class="directory-section" id="resources" aria-labelledby="results-heading">
-        <nav class="kind-tabs" aria-label={t.filter}>
-          <a class="kind-tab" data-category="all" data-kind-tab="all" data-label={t.all} href={base} aria-current="true">
-            <span>{t.all}</span>
-            <span class="kind-tab-count">{total}</span>
-          </a>
-          {kindOrder.map(kind => (
-            <a class="kind-tab" data-category={kind} data-kind-tab={kind} data-label={t.kinds[kind]} href={categoryUrl(kind)}>
-              <span>{t.kinds[kind]}</span>
-              <span class="kind-tab-count">{kindCounts.get(kind)}</span>
-            </a>
-          ))}
-        </nav>
-
+      <div id="resources" class="directory-section">
         <div class="directory-toolbar">
-          <div class="search-box">
+          <form class="search-box" role="search" action={categoryUrl(category)}>
             <Icon name="search" size={18} />
             <label class="sr-only" for="search">{t.search}</label>
-            <input id="search" type="search" placeholder={t.placeholder} autocomplete="off" spellcheck="false" />
+            <input id="search" name="q" type="search" placeholder={category === 'all' ? (zh ? `搜索全部 ${total} 项资源…` : `Search all ${total} resources…`) : (zh ? `在「${label}」中搜索…` : `Search in ${label}…`)} autocomplete="off" spellcheck="false" />
             <kbd class="search-shortcut" aria-hidden="true">/</kbd>
-            <button id="clear-search" class="icon-button" aria-label={t.clear} hidden><Icon name="close" size={16} /></button>
-          </div>
-          <div class="mobile-filter">
+            <button id="clear-search" type="button" class="icon-button" aria-label={t.clear} hidden><Icon name="close" size={16} /></button>
+          </form>
+          <div class="mobile-filter" hidden={home}>
             <label class="sr-only" for="mobile-category">{t.filter}</label>
             <select id="mobile-category">
-              <option value="all">{t.all} ({total})</option>
-              {mobileGroups.map(group => group.categories.length > 1 ? (
+              <option value="all" data-path={categoryUrl('all')}>{t.all} ({total})</option>
+              {groups.map(group => group.children.length > 1 ? (
                 <optgroup label={t.kinds[group.kind]}>
-                  <option value={group.kind}>{t.kinds[group.kind]} ({group.total})</option>
-                  {group.categories.map(category => <option value={category.id}>{categoryLabel(category.name, locale)} ({category.count})</option>)}
+                  <option value={group.kind} data-path={categoryUrl(group.kind)} selected={group.kind === category}>{t.kinds[group.kind]} ({group.total})</option>
+                  {group.children.map(item => <option value={item.id} selected={item.id === category} data-path={categoryUrl(item.id)}>{categoryLabel(item.name, locale)} ({item.count})</option>)}
                 </optgroup>
               ) : (
-                <option value={group.kind}>{t.kinds[group.kind]} ({group.total})</option>
+                <option value={group.kind} data-path={categoryUrl(group.kind)} data-alias={group.children[0]?.id} selected={group.kind === category}>{t.kinds[group.kind]} ({group.total})</option>
               ))}
             </select>
           </div>
-          <div class="sort-control">
+          <div class="sort-control" hidden={home}>
             <label class="sr-only" for="sort-select">{t.sortLabel}</label>
             <select id="sort-select" aria-label={t.sortLabel}>
-              <option value="default">{t.sort.default}</option>
-              <option value="newest">{t.sort.newest}</option>
-              <option value="stars">{t.sort.stars}</option>
-              <option value="downloads">{t.sort.downloads}</option>
-              <option value="trend">{t.sort.trend}</option>
+              {Object.entries(t.sort).map(([value, title]) => <option value={value}>{title}</option>)}
             </select>
           </div>
         </div>
 
-        <div class="directory-layout" data-sidebar-state="visible">
-          <aside class="sidebar" data-sidebar aria-label={t.subcategories}>
+        <nav class="kind-tabs" aria-label={t.filter}>
+          <a class="kind-tab" data-category="all" data-kind-tab="all" href={categoryUrl('all')} aria-current={!home && category === 'all' ? 'true' : undefined}>
+            <span>{t.all}</span><span class="kind-tab-count">{total}</span>
+          </a>
+          {groups.map(({ kind, total: count }) => (
+            <a class="kind-tab" data-category={kind} data-kind-tab={kind} href={categoryUrl(kind)}
+              aria-current={kind === category ? 'true' : undefined} data-parent-active={child?.kind === kind ? 'true' : undefined}>
+              <span>{t.kinds[kind]}</span><span class="kind-tab-count">{count}</span>
+            </a>
+          ))}
+        </nav>
+        <noscript>
+          <p class="no-script">{t.noScript} <a href={categoryUrl('all')}>{t.all} →</a></p>
+          <style is:inline>.directory-toolbar {display:none} .kind-tabs {display:flex;flex-wrap:wrap}</style>
+        </noscript>
+
+        {home && <HomeSections {locale} {sections} {total} />}
+        <div class="directory-layout" data-sidebar-state={showSidebar ? 'visible' : 'hidden'} hidden={home}>
+          {showSidebar && <aside class="sidebar" data-sidebar aria-label={t.subcategories}>
             {sidebarGroups.map(group => (
               <div class="category-group" data-sidebar-group={group.kind}>
-                <a class="category-group-heading" data-category={group.kind} data-label={t.kinds[group.kind]} href={categoryUrl(group.kind)}>
-                  <span>{t.kinds[group.kind]}</span>
-                  <span>{group.total}</span>
+                <a class="category-group-heading" data-category={group.kind} href={categoryUrl(group.kind)} aria-current={group.kind === category ? 'true' : undefined}>
+                  <span>{t.kinds[group.kind]}</span><span>{group.total}</span>
                 </a>
-                {group.categories.map(category => (
-                  <a class="category-link" data-category={category.id} data-label={categoryLabel(category.name, locale)} href={categoryUrl(category.id)}>
-                    <span>{categoryLabel(category.name, locale)}</span>
-                    <span class="category-count">{category.count}</span>
+                {group.children.map(item => (
+                  <a class="category-link" data-category={item.id} href={categoryUrl(item.id)} aria-current={item.id === category ? 'true' : undefined}>
+                    <span>{categoryLabel(item.name, locale)}</span><span class="category-count">{item.count}</span>
                   </a>
                 ))}
               </div>
             ))}
             <div class="sidebar-footer">{t.maintained}</div>
-          </aside>
-
+          </aside>}
           <div class="results">
-            <noscript><p class="no-script">{t.noScript}</p></noscript>
             <div class="results-header">
-              <h2 id="results-heading">{t.all}</h2>
-              <span id="result-count" aria-live="polite" aria-atomic="true">{locale === 'zh' ? `${total} 项资源` : `${total} resources`}</span>
+              <h2 id="results-heading" tabindex="-1">{home ? t.search : pageLabel}</h2>
+              <span id="result-count" aria-live="polite" aria-atomic="true">{zh ? `${listing.length} 项资源` : `${listing.length} resources`}</span>
             </div>
             <div class="resource-list">
-              {catalog.resources.map(resource => {
-                const descriptions = resource.descriptions[locale];
-                const description = descriptions.join(' ');
-                const long = description.length > (locale === 'zh' ? 110 : 220);
-                const otherLocale: Locale = locale === 'zh' ? 'en' : 'zh';
-                const search = `${resource.descriptions[otherLocale].join(' ')} ${resource.categories.map(id => categoryLabel(categoryMap.get(id)!.name, otherLocale)).join(' ')}`;
-                const metrics = statsFor(resource, stats);
-                const addedDate = addedDateFor(resource, addedSnapshot);
-                const isNew = isRecentlyAdded(addedDate, addedReferenceDate, 14);
-                const detailPath = packagePath(resource, locale);
-                const destination = repoDestination(resource.url);
-                return <article class="resource" id={resource.id} data-resource data-kind={resource.kind} data-categories={resource.categories.join(' ')} data-search={search} data-stars={metrics.stars ?? undefined} data-downloads={metrics.weekly ?? undefined} data-trend={metrics.trend ?? undefined} data-added={addedDate ?? undefined}>
-                  <div class="resource-heading">
-                    <h3>{detailPath ? <a class="package-link" href={detailPath}>{resource.name}</a> : <a href={resource.url} target="_blank" rel="noopener noreferrer" data-repo-link={destination ? true : undefined} data-package={destination ? resource.name : undefined} data-destination={destination}>{resource.name}<Icon name="arrow" size={14} /></a>}</h3>
-                    {(metrics.stars !== null || metrics.weekly !== null) && <span class="resource-stats">{metrics.stars !== null && <span class="stat" title={t.statsStars}><Icon name="star" size={14} />{formatCount(metrics.stars, locale)}</span>}{metrics.weekly !== null && <span class="stat" title={t.statsDownloads}><Icon name="download" size={14} />{formatCount(metrics.weekly, locale)}{t.perWeek}{metrics.trend !== null && <span class:list={['trend', metrics.trend >= 0 ? 'up' : 'down']}>{metrics.trend >= 0 ? '▲' : '▼'}{Math.abs(metrics.trend)}%</span>}</span>}</span>}
-                  </div>
-                  <div class="resource-description">
-                    {long ? <div class="description-collapsible"><p class="description-text">{description}</p><details class="description-details"><summary class="details-toggle"><span class="when-closed">{t.more}</span><span class="when-open">{t.less}</span><Icon name="chevron" size={12} /></summary></details></div> : <p>{description}</p>}
-                  </div>
-                  <div class="resource-meta">
-                    <div class="resource-categories">
-                      {isNew && <span class="resource-new" title={t.addedOn.replace('{date}', addedDate!)}>{t.newBadge}</span>}
-                      <a href={categoryUrl(resource.kind)} class="resource-kind" data-category={resource.kind}>{t.kinds[resource.kind]}</a>
-                      {resource.categories.filter(id => categoryLabel(categoryMap.get(id)!.name, locale) !== t.kinds[resource.kind]).map(id => <a href={categoryUrl(id)} class="resource-tag" data-category={id}>{categoryLabel(categoryMap.get(id)!.name, locale)}</a>)}
-                    </div>
-                    {detailPath && <div class="resource-guide-links"><a class="package-link" href={detailPath}>{t.guideBadge}<span aria-hidden="true">→</span></a><a href={resource.url} target="_blank" rel="noopener noreferrer" data-repo-link={destination ? true : undefined} data-package={destination ? resource.name : undefined} data-destination={destination}>{t.project}<Icon name="arrow" size={12} /></a></div>}
-                  </div>
-                  <div class="resource-footer">
-                    {resource.install ? <div class="install-command"><span class="command-prompt" aria-hidden="true">$</span><code>{resource.install}</code><button class="copy-button" data-copy={resource.install} data-package={resource.name} aria-label={`${t.copyCommand}: ${resource.name}`}><Icon name="copy" size={14} /><span data-copy-label>{t.copy}</span></button></div> : <a class="install-instructions" href={resource.url} target="_blank" rel="noopener noreferrer" data-repo-link={destination ? true : undefined} data-package={destination ? resource.name : undefined} data-destination={destination}>{t.missing}<Icon name="arrow" size={13} /></a>}
-                  </div>
-                </article>;
-              })}
+              {!home && visible.map(resource => <ResourceCard {locale} {resource} />)}
             </div>
+            <nav class="pagination" aria-label={zh ? '资源分页' : 'Resource pages'} hidden={pageCount < 2}>
+              {page > 1 && <a rel="prev" href={categoryUrl(category, page - 1)}>{zh ? '上一页' : 'Previous'}</a>}
+              {Array.from({ length: pageCount }, (_, index) => index + 1).map(number => (
+                <a href={categoryUrl(category, number)} aria-current={number === page ? 'page' : undefined}>{number}</a>
+              ))}
+              {page < pageCount && <a rel="next" href={categoryUrl(category, page + 1)}>{zh ? '下一页' : 'Next'}</a>}
+            </nav>
             <div class="empty-state" id="empty-state" hidden><Icon name="search" size={32} /><h3>{t.emptyTitle}</h3><p>{t.emptyBody}</p><button data-reset>{t.reset}</button></div>
+            <div class="empty-state" id="search-error" role="alert" hidden>
+              <p>{zh ? '暂时无法加载搜索数据。你可以重试，或直接浏览目录。' : 'Search is unavailable. Try again or browse the directory.'}</p>
+              <button data-retry>{zh ? '重试' : 'Retry'}</button> <a href={categoryUrl('all')}>{t.all} →</a>
+            </div>
           </div>
         </div>
-      </section>
-
+      </div>
+      <template id="search-card"><ResourceCard {locale} /></template>
       <SiteFooter locale={locale}>
         <a class="footer-brand" href={base}><span>pi</span>index</a>
         <p>{t.notice}</p>
         {statsDate && <p class="stats-updated">{t.statsUpdated.replace('{date}', statsDate)}</p>}
         <a slot="links" href={`${repository}/issues/new`} target="_blank" rel="noopener noreferrer">{t.contribute}</a>
-        <a slot="links" href={`${repository}/blob/main/${locale === 'zh' ? 'README.md' : 'README.en.md'}`} target="_blank" rel="noopener noreferrer">{t.source}<Icon name="arrow" size={13} /></a>
+        <a slot="links" href={`${repository}/blob/main/${zh ? 'README.md' : 'README.en.md'}`} target="_blank" rel="noopener noreferrer">{t.source}</a>
         <a slot="links" href={`${repository}/issues`} target="_blank" rel="noopener noreferrer">{t.report}</a>
         <a slot="links" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">{t.license}</a>
       </SiteFooter>
