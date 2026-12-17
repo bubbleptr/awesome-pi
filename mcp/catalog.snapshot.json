@@ -29,7 +29,7 @@
       "id": "durable",
       "name": "Built on Pi Durable",
       "nameZh": "基于 Pi Durable",
-      "count": 14,
+      "count": 15,
       "piindexUrl": "https://piindex.dev/?category=durable"
     },
     {
@@ -267,7 +267,7 @@
       "name": "Built on Pi Durable",
       "nameZh": "基于 Pi Durable",
       "kind": "durable",
-      "count": 14,
+      "count": 15,
       "piindexUrl": "https://piindex.dev/?category=built-on-pi-durable",
       "guideUrl": null
     },
@@ -6853,6 +6853,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=pi-durable-subagents",
       "directoryUrl": "https://piindex.dev/?q=pi-durable-subagents",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "usecontextlayer-pi-durable-assistant-ui-5de845fb",
+      "name": "@usecontextlayer/pi-durable-assistant-ui",
+      "kind": "durable",
+      "kindName": "Built on Pi Durable",
+      "kindNameZh": "基于 Pi Durable",
+      "descriptions": {
+        "en": [
+          "Connect Pi Durable conversations to Assistant UI in React 19. The built-in HTTP client needs an HTTP/SSE endpoint from your app. Includes a local demo in the repository. By ContextLayer."
+        ],
+        "zh": [
+          "将 Pi Durable 会话接入 React 19 的 Assistant UI。使用内置 HTTP 客户端时，应用需提供 HTTP/SSE 接口。仓库附本地示例。 作者：ContextLayer。"
+        ]
+      },
+      "categories": [
+        "built-on-pi-durable"
+      ],
+      "searchText": " @usecontextlayer/pi-durable-assistant-ui Connect Pi Durable conversations to Assistant UI in React 19. The built-in HTTP client needs an HTTP/SSE endpoint from your app. Includes a local demo in the repository. By ContextLayer. 将 Pi Durable 会话接入 React 19 的 Assistant UI。使用内置 HTTP 客户端时，应用需提供 HTTP/SSE 接口。仓库附本地示例。 作者：ContextLayer。 Built on Pi Durable durable npm install @usecontextlayer/pi-durable-assistant-ui 基于 Pi Durable",
+      "projectUrl": "https://github.com/usecontextlayer/pi-durable-assistant-ui",
+      "repoUrl": "https://github.com/usecontextlayer/pi-durable-assistant-ui",
+      "npmPackage": "@usecontextlayer/pi-durable-assistant-ui",
+      "npmUrl": "https://www.npmjs.com/package/@usecontextlayer/pi-durable-assistant-ui",
+      "install": "npm install @usecontextlayer/pi-durable-assistant-ui",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=%40usecontextlayer%2Fpi-durable-assistant-ui",
+      "directoryUrl": "https://piindex.dev/?q=%40usecontextlayer%2Fpi-durable-assistant-ui",
       "guideUrl": null,
       "guides": []
     },

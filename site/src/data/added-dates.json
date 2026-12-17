@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T17:33:56.766Z",
+  "generatedAt": "2026-12-17T08:44:28.748Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@aliou/pi-guardrails|https://github.com/aliou/pi-guardrails": "2026-07-30",
@@ -81,6 +81,7 @@
     "@thruwire/foreman-pi|https://github.com/thruwire/foreman/tree/main/integrations/pi": "2026-10-11",
     "@tintinweb/pi-subagents|https://github.com/tintinweb/pi-subagents": "2026-05-30",
     "@tintinweb/pi-tasks|https://github.com/tintinweb/pi-tasks": "2026-08-19",
+    "@usecontextlayer/pi-durable-assistant-ui|https://github.com/usecontextlayer/pi-durable-assistant-ui": "2026-12-17",
     "@victor-software-house/pi-curated-themes|https://github.com/victor-software-house/pi-curated-themes": "2026-05-30",
     "@vigolium/piolium|https://pi.dev/packages/@vigolium/piolium": "2026-05-30",
     "agent-comms|https://pi.dev/packages/agent-comms": "2026-05-30",
