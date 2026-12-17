@@ -36,7 +36,7 @@
       "id": "clients",
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
-      "count": 6,
+      "count": 7,
       "piindexUrl": "https://piindex.dev/?category=clients"
     },
     {
@@ -276,7 +276,7 @@
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
       "kind": "clients",
-      "count": 6,
+      "count": 7,
       "piindexUrl": "https://piindex.dev/?category=clients-sdks",
       "guideUrl": null
     },
@@ -7318,6 +7318,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=pi-agent-python-sdk",
       "directoryUrl": "https://piindex.dev/?q=pi-agent-python-sdk",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pirc-589965ce",
+      "name": "PiRC",
+      "kind": "clients",
+      "kindName": "Clients & SDKs",
+      "kindNameZh": "客户端与 SDK",
+      "descriptions": {
+        "en": [
+          "Monitor and control Pi sessions on multiple Macs and Linux hosts from a phone or browser. The project documents end-to-end encryption for the hosted relay only. By soarez."
+        ],
+        "zh": [
+          "通过手机或浏览器查看和控制多台 macOS、Linux 主机上的 Pi 会话。上游说明托管中继支持端到端加密，自托管中继不提供此功能。 作者：soarez。"
+        ]
+      },
+      "categories": [
+        "clients-sdks"
+      ],
+      "searchText": " PiRC Monitor and control Pi sessions on multiple Macs and Linux hosts from a phone or browser. The project documents end-to-end encryption for the hosted relay only. By soarez. 通过手机或浏览器查看和控制多台 macOS、Linux 主机上的 Pi 会话。上游说明托管中继支持端到端加密，自托管中继不提供此功能。 作者：soarez。 Clients & SDKs clients pi install npm:pirc-extension 客户端与 SDK",
+      "projectUrl": "https://github.com/pirc-dev/pirc",
+      "repoUrl": "https://github.com/pirc-dev/pirc",
+      "npmPackage": "pirc-extension",
+      "npmUrl": "https://www.npmjs.com/package/pirc-extension",
+      "install": "pi install npm:pirc-extension",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=PiRC",
+      "directoryUrl": "https://piindex.dev/?q=PiRC",
       "guideUrl": null,
       "guides": []
     },
