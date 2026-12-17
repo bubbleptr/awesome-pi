@@ -137,6 +137,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [@spinejit/pi-compact-tree](https://github.com/GhabiX/pi-compact-tree) - Pi 终端 UI 的紧凑执行树扩展：将工具调用折叠为单行摘要、思考过程收敛为标题，配套无边框输入区、单行状态栏与主题。作者：[GhabiX](https://github.com/GhabiX)。Apache-2.0。`pi install npm:@spinejit/pi-compact-tree`
 - [@spinejit/pi-btw-cached](https://github.com/GhabiX/pi-btw-cached) - 复用提示词缓存前缀的 `/btw` 旁路提问命令：在主会话运行期间基于同一缓存前缀提问，不调用工具、不写入会话历史。作者：[GhabiX](https://github.com/GhabiX)。Apache-2.0。`pi install npm:@spinejit/pi-btw-cached`
 - [pi-slate](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-slate) - 可自定义的 Pi 终端工作台，提供会话侧栏、内联语法高亮差异，并支持在兼容终端中预览图片。作者：[GaganSD](https://github.com/GaganSD)。MIT。`pi install npm:pi-slate`
+- [@accodev/hairline](https://github.com/accodev/hairline) - 在页脚显示上下文用量，全屏模式下可点击切换模型和思考级别。5 小时和 7 天的额度显示仅适用于 Anthropic 订阅。 作者：[accodev](https://github.com/accodev)。 `pi install npm:@accodev/hairline`
 
 ---
 

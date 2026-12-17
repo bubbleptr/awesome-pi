@@ -1,7 +1,8 @@
 {
-  "generatedAt": "2026-12-17T08:44:29.323Z",
+  "generatedAt": "2026-12-17T08:44:29.862Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
+    "@accodev/hairline|https://github.com/accodev/hairline": "2026-12-17",
     "@accodev/pullywog|https://github.com/accodev/pullywog": "2026-12-17",
     "@aliou/pi-guardrails|https://github.com/aliou/pi-guardrails": "2026-07-30",
     "@aliou/pi-processes|https://github.com/aliou/pi-processes": "2026-08-19",

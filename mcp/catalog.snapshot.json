@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 148,
+      "count": 149,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -87,7 +87,7 @@
       "name": "UI Enhancement",
       "nameZh": "界面增强",
       "kind": "packages",
-      "count": 19,
+      "count": 20,
       "piindexUrl": "https://piindex.dev/?category=ui-enhancement",
       "guideUrl": "https://piindex.dev/categories/ui-enhancement/"
     },
@@ -1827,6 +1827,37 @@
       "weeklyTrendPercent": 38,
       "piindexUrl": "https://piindex.dev/?q=pi-slate",
       "directoryUrl": "https://piindex.dev/?q=pi-slate",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "accodev-hairline-be1543a1",
+      "name": "@accodev/hairline",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "View context usage in the footer and click to change models or thinking levels in full-screen mode. The 5-hour and 7-day limits are shown only for Anthropic subscriptions. By accodev."
+        ],
+        "zh": [
+          "在页脚显示上下文用量，全屏模式下可点击切换模型和思考级别。5 小时和 7 天的额度显示仅适用于 Anthropic 订阅。 作者：accodev。"
+        ]
+      },
+      "categories": [
+        "ui-enhancement"
+      ],
+      "searchText": " @accodev/hairline View context usage in the footer and click to change models or thinking levels in full-screen mode. The 5-hour and 7-day limits are shown only for Anthropic subscriptions. By accodev. 在页脚显示上下文用量，全屏模式下可点击切换模型和思考级别。5 小时和 7 天的额度显示仅适用于 Anthropic 订阅。 作者：accodev。 UI Enhancement packages pi install npm:@accodev/hairline 界面增强",
+      "projectUrl": "https://github.com/accodev/hairline",
+      "repoUrl": "https://github.com/accodev/hairline",
+      "npmPackage": "@accodev/hairline",
+      "npmUrl": "https://www.npmjs.com/package/@accodev/hairline",
+      "install": "pi install npm:@accodev/hairline",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=%40accodev%2Fhairline",
+      "directoryUrl": "https://piindex.dev/?q=%40accodev%2Fhairline",
       "guideUrl": null,
       "guides": []
     },
