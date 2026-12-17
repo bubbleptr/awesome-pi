@@ -36,7 +36,7 @@
       "id": "clients",
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
-      "count": 7,
+      "count": 8,
       "piindexUrl": "https://piindex.dev/?category=clients"
     },
     {
@@ -276,7 +276,7 @@
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
       "kind": "clients",
-      "count": 7,
+      "count": 8,
       "piindexUrl": "https://piindex.dev/?category=clients-sdks",
       "guideUrl": null
     },
@@ -7318,6 +7318,37 @@
       "weeklyTrendPercent": -54,
       "piindexUrl": "https://piindex.dev/?q=Pi+GPUI",
       "directoryUrl": "https://piindex.dev/?q=Pi+GPUI",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-n-26faa894",
+      "name": "Pi^n",
+      "kind": "clients",
+      "kindName": "Clients & SDKs",
+      "kindNameZh": "客户端与 SDK",
+      "descriptions": {
+        "en": [
+          "Local-first workbench by zhexusun10. Review diffs beside one Pi or run several in parallel and pass changed files to the next task. Download for macOS, Windows or Linux (local browser)."
+        ],
+        "zh": [
+          "zhexusun10 开发的本地优先编程工作台。可在 Pi 对话旁查看 diff，也可让多个 Pi 并行开发，把改动交给下游任务验证。下载 macOS、Windows 桌面版或 Linux 本地浏览器版。"
+        ]
+      },
+      "categories": [
+        "clients-sdks"
+      ],
+      "searchText": " Pi^n Local-first workbench by zhexusun10. Review diffs beside one Pi or run several in parallel and pass changed files to the next task. Download for macOS, Windows or Linux (local browser). zhexusun10 开发的本地优先编程工作台。可在 Pi 对话旁查看 diff，也可让多个 Pi 并行开发，把改动交给下游任务验证。下载 macOS、Windows 桌面版或 Linux 本地浏览器版。 Clients & SDKs clients  客户端与 SDK",
+      "projectUrl": "https://github.com/zhexusun10/Pi-n",
+      "repoUrl": "https://github.com/zhexusun10/Pi-n",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Pi%5En",
+      "directoryUrl": "https://piindex.dev/?q=Pi%5En",
       "guideUrl": null,
       "guides": []
     },
