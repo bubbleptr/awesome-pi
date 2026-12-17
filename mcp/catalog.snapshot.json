@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 151,
+      "count": 152,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -96,7 +96,7 @@
       "name": "Security & Permission",
       "nameZh": "安全与权限",
       "kind": "packages",
-      "count": 16,
+      "count": 17,
       "piindexUrl": "https://piindex.dev/?category=security-permission",
       "guideUrl": null
     },
@@ -2368,6 +2368,37 @@
       "weeklyTrendPercent": 97,
       "piindexUrl": "https://piindex.dev/?q=claude-bulkhead",
       "directoryUrl": "https://piindex.dev/?q=claude-bulkhead",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "hardenship-33732967",
+      "name": "hardenship",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Check source code and release artifacts for potential secret exposure and unintended files. Review the static analysis findings before publishing. By TranHoaiPhu."
+        ],
+        "zh": [
+          "在 Pi 中静态检查源码和发布目录，提示可能泄露的密钥和误打包的文件。检查结果需人工复核。 作者：TranHoaiPhu。"
+        ]
+      },
+      "categories": [
+        "security-permission"
+      ],
+      "searchText": " hardenship Check source code and release artifacts for potential secret exposure and unintended files. Review the static analysis findings before publishing. By TranHoaiPhu. 在 Pi 中静态检查源码和发布目录，提示可能泄露的密钥和误打包的文件。检查结果需人工复核。 作者：TranHoaiPhu。 Security & Permission packages pi install npm:hardenship 安全与权限",
+      "projectUrl": "https://github.com/TranHoaiPhu/hardenship",
+      "repoUrl": "https://github.com/TranHoaiPhu/hardenship",
+      "npmPackage": "hardenship",
+      "npmUrl": "https://www.npmjs.com/package/hardenship",
+      "install": "pi install npm:hardenship",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=hardenship",
+      "directoryUrl": "https://piindex.dev/?q=hardenship",
       "guideUrl": null,
       "guides": []
     },
