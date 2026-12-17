@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 153,
+      "count": 154,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -195,7 +195,7 @@
       "name": "Utilities",
       "nameZh": "实用工具",
       "kind": "packages",
-      "count": 18,
+      "count": 19,
       "piindexUrl": "https://piindex.dev/?category=utilities",
       "guideUrl": null
     },
@@ -5055,6 +5055,37 @@
       "weeklyTrendPercent": 0,
       "piindexUrl": "https://piindex.dev/?q=%40spinejit%2Fpi-timeout-policy",
       "directoryUrl": "https://piindex.dev/?q=%40spinejit%2Fpi-timeout-policy",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-plan-limits-9a6d81b9",
+      "name": "pi-plan-limits",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Show plan limits, reset times and warnings. Quota checks contact providers. Session usage is calculated locally. The /usage command may conflict with other extensions that register it. By bishalr0y."
+        ],
+        "zh": [
+          "显示订阅额度和重置时间并发出预警。额度查询会访问服务商，会话用量在本地统计。/usage 可能与其他扩展的同名命令冲突。 作者：bishalr0y。"
+        ]
+      },
+      "categories": [
+        "utilities"
+      ],
+      "searchText": " pi-plan-limits Show plan limits, reset times and warnings. Quota checks contact providers. Session usage is calculated locally. The /usage command may conflict with other extensions that register it. By bishalr0y. 显示订阅额度和重置时间并发出预警。额度查询会访问服务商，会话用量在本地统计。/usage 可能与其他扩展的同名命令冲突。 作者：bishalr0y。 Utilities packages pi install npm:pi-plan-limits 实用工具",
+      "projectUrl": "https://github.com/bishalr0y/pi-plan-limits",
+      "repoUrl": "https://github.com/bishalr0y/pi-plan-limits",
+      "npmPackage": "pi-plan-limits",
+      "npmUrl": "https://www.npmjs.com/package/pi-plan-limits",
+      "install": "pi install npm:pi-plan-limits",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=pi-plan-limits",
+      "directoryUrl": "https://piindex.dev/?q=pi-plan-limits",
       "guideUrl": null,
       "guides": []
     },

@@ -324,6 +324,7 @@ Other utility packages.
 - [antiburn](https://github.com/antiburn/antiburn) - Local desktop app (macOS, Windows, Linux) that reads Pi sessions and checks them for common causes of token burn: sessions too deep, premium models in subagents, broken caching, and unused MCPs, skills, and tools. Also reads Claude Code, Codex, Cursor, and other agent sessions. Standalone app, not a Pi package.
 - [pi-attachments (qddfxp)](https://github.com/qddfxp/pi-attachments) - Turns dropped or pasted file paths into real attachments: images inlined (resizing left to pi core), other files listed under `[Attached files]` for the model to read on demand; clipboard files, long-paste collapsing, `/attach` picker and `/attachments` queue. Your wording is rewritten only when the message is nothing but paths. `pi install npm:pi-attachments`
 - [@spinejit/pi-timeout-policy](https://github.com/GhabiX/pi-timeout-policy) - Unified timeout policy for Pi's foreground tools (`bash`, `grep`, `find`): defaults unset calls to 60s, caps foreground timeouts at 2h, and adds timeout support to `grep` and `find`. By [GhabiX](https://github.com/GhabiX). Apache-2.0. `pi install npm:@spinejit/pi-timeout-policy`
+- [pi-plan-limits](https://github.com/bishalr0y/pi-plan-limits) - Show plan limits, reset times and warnings. Quota checks contact providers. Session usage is calculated locally. The `/usage` command may conflict with other extensions that register it. By [bishalr0y](https://github.com/bishalr0y). `pi install npm:pi-plan-limits`
 
 ---
 
