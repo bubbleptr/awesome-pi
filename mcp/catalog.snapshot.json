@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 150,
+      "count": 151,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -168,7 +168,7 @@
       "name": "Background Tasks",
       "nameZh": "后台任务",
       "kind": "packages",
-      "count": 2,
+      "count": 3,
       "piindexUrl": "https://piindex.dev/?category=background-tasks",
       "guideUrl": null
     },
@@ -4087,6 +4087,37 @@
       "weeklyTrendPercent": -36,
       "piindexUrl": "https://piindex.dev/?q=%40spinejit%2Fpi-background-job",
       "directoryUrl": "https://piindex.dev/?q=%40spinejit%2Fpi-background-job",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-async-shell-b0c63525",
+      "name": "pi-async-shell",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Run background jobs on Linux and macOS, reattach to workspace processes across sessions and search logs on disk. Requires Node.js 22.24 or later. Interactive PTY input also requires node-pty. By Zhuocheng-Lang."
+        ],
+        "zh": [
+          "在 Linux 和 macOS 上运行后台任务，可跨会话接管工作区进程并检索磁盘日志。需 Node.js 22.24 或更高版本，交互式 PTY 输入另需 node-pty。 作者：Zhuocheng-Lang。"
+        ]
+      },
+      "categories": [
+        "background-tasks"
+      ],
+      "searchText": " pi-async-shell Run background jobs on Linux and macOS, reattach to workspace processes across sessions and search logs on disk. Requires Node.js 22.24 or later. Interactive PTY input also requires node-pty. By Zhuocheng-Lang. 在 Linux 和 macOS 上运行后台任务，可跨会话接管工作区进程并检索磁盘日志。需 Node.js 22.24 或更高版本，交互式 PTY 输入另需 node-pty。 作者：Zhuocheng-Lang。 Background Tasks packages pi install npm:pi-async-shell 后台任务",
+      "projectUrl": "https://github.com/Zhuocheng-Lang/pi-async-shell",
+      "repoUrl": "https://github.com/Zhuocheng-Lang/pi-async-shell",
+      "npmPackage": "pi-async-shell",
+      "npmUrl": "https://www.npmjs.com/package/pi-async-shell",
+      "install": "pi install npm:pi-async-shell",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=pi-async-shell",
+      "directoryUrl": "https://piindex.dev/?q=pi-async-shell",
       "guideUrl": null,
       "guides": []
     },
