@@ -444,6 +444,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - [ha-pi-durable (Hearth Pi)](https://github.com/cosmyo/ha-pi-durable) - 实验性 Home Assistant App：Durable Agent 只读取授权实体，灯光与开关操作需人工批准，崩溃恢复时不重放中断的调用。技术预览。
 - [Cloudflare Agents SDK](https://github.com/cloudflare/agents) - agents/harness/pi 适配器在 Durable Object 中运行 Pi Durable，并将状态存进 Durable Object 的 SQLite；Pi Durable 为 peer 依赖。`npm install agents`
 - [@netzlabor/pi-durable-postgres](https://github.com/j-koester/pi-durable-postgres) - Pi Durable 的 PostgreSQL 存储后端，通过上游存储一致性测试。Alpha 阶段，固定 Pi Durable 1.0.3。`npm install @netzlabor/pi-durable-postgres`
+- [chord-postgres](https://github.com/Tctcl/chord-postgres) - 通过 Chord 存储层将 Pi Durable 会话保存到 PostgreSQL。每个数据库模式（schema）仅支持一个写入者，需兼容版本的 Chord 和 Pi Durable。 作者：[Tctcl](https://github.com/Tctcl)。 `npm install chord-postgres`
 - [@rivet-dev/pi](https://github.com/rivet-dev/agents) - 将 Pi 作为 durable Rivet Actor 运行。基于 Pi Durable 的版本（0.5.0）目前只在仓库中，npm 0.1.0 尚未使用 Pi Durable。
 - [roamgate](https://github.com/powerfooI/roamgate) - Herdr 的桌面与移动客户端：控制终端、监控 Coding Agent、审阅 diff。内置助手运行在使用 SQLite 存储的 Pi Durable 上。
 - [pi-on-cf](https://github.com/harshil1712/pi-on-cf) - 实验性单用户 Cloudflare Coding Agent，每个会话一个 Durable Object 和一个容器工作区。没有认证，需用 Cloudflare Access 保护。

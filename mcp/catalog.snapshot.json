@@ -29,7 +29,7 @@
       "id": "durable",
       "name": "Built on Pi Durable",
       "nameZh": "基于 Pi Durable",
-      "count": 15,
+      "count": 16,
       "piindexUrl": "https://piindex.dev/?category=durable"
     },
     {
@@ -267,7 +267,7 @@
       "name": "Built on Pi Durable",
       "nameZh": "基于 Pi Durable",
       "kind": "durable",
-      "count": 15,
+      "count": 16,
       "piindexUrl": "https://piindex.dev/?category=built-on-pi-durable",
       "guideUrl": null
     },
@@ -6762,6 +6762,37 @@
           "piindexUrl": "https://piindex.dev/topics/pi-durable/"
         }
       ]
+    },
+    {
+      "id": "chord-postgres-3e557540",
+      "name": "chord-postgres",
+      "kind": "durable",
+      "kindName": "Built on Pi Durable",
+      "kindNameZh": "基于 Pi Durable",
+      "descriptions": {
+        "en": [
+          "Store Pi Durable sessions in PostgreSQL through the Chord store. Requires compatible versions of Chord and Pi Durable and a single writer per schema. By Tctcl."
+        ],
+        "zh": [
+          "通过 Chord 存储层将 Pi Durable 会话保存到 PostgreSQL。每个数据库模式（schema）仅支持一个写入者，需兼容版本的 Chord 和 Pi Durable。 作者：Tctcl。"
+        ]
+      },
+      "categories": [
+        "built-on-pi-durable"
+      ],
+      "searchText": " chord-postgres Store Pi Durable sessions in PostgreSQL through the Chord store. Requires compatible versions of Chord and Pi Durable and a single writer per schema. By Tctcl. 通过 Chord 存储层将 Pi Durable 会话保存到 PostgreSQL。每个数据库模式（schema）仅支持一个写入者，需兼容版本的 Chord 和 Pi Durable。 作者：Tctcl。 Built on Pi Durable durable npm install chord-postgres 基于 Pi Durable",
+      "projectUrl": "https://github.com/Tctcl/chord-postgres",
+      "repoUrl": "https://github.com/Tctcl/chord-postgres",
+      "npmPackage": "chord-postgres",
+      "npmUrl": "https://www.npmjs.com/package/chord-postgres",
+      "install": "npm install chord-postgres",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=chord-postgres",
+      "directoryUrl": "https://piindex.dev/?q=chord-postgres",
+      "guideUrl": null,
+      "guides": []
     },
     {
       "id": "rivet-dev-pi-3724ce89",
