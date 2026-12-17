@@ -231,6 +231,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [review](https://github.com/mitsuhiko/agent-stuff) - 代码审查命令（工作树、PR 风格 diff、提交、自定义指令）。`pi install git:github.com/mitsuhiko/agent-stuff`
 - [@juicesharp/rpiv-advisor](https://github.com/juicesharp/rpiv-mono) - 模型可在行动前向更强的审查模型请求第二意见。`pi install npm:@juicesharp/rpiv-advisor`
 - [pi-ext/review](https://github.com/tomsej/pi-ext) - 多模式代码审查（GitHub PR、分支 diff、未提交更改）。`pi install git:github.com/tomsej/pi-ext`
+- [@accodev/pullywog](https://github.com/accodev/pullywog) - 在 Pi 中跟踪 GitHub PR 和 Issue，手动批准 PR 或重跑失败的检查。需登录 GitHub CLI，悬浮卡片需全屏模式。 作者：[accodev](https://github.com/accodev)。 `pi install npm:@accodev/pullywog`
 
 ---
 

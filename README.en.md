@@ -231,6 +231,7 @@ Code review packages for improving code quality.
 - [review](https://github.com/mitsuhiko/agent-stuff) - Code review command (worktrees, PR-style diffs, commits, custom instructions). `pi install git:github.com/mitsuhiko/agent-stuff`
 - [@juicesharp/rpiv-advisor](https://github.com/juicesharp/rpiv-mono) - Model can request a second opinion from a stronger review model before taking action. `pi install npm:@juicesharp/rpiv-advisor`
 - [pi-ext/review](https://github.com/tomsej/pi-ext) - Multi-mode code review (GitHub PR, branch diff, uncommitted changes). `pi install git:github.com/tomsej/pi-ext`
+- [@accodev/pullywog](https://github.com/accodev/pullywog) - Track GitHub PRs and issues in Pi, approve PRs manually or rerun failed checks. Requires an authenticated GitHub CLI. Hover cards need full-screen mode. By [accodev](https://github.com/accodev). `pi install npm:@accodev/pullywog`
 
 ---
 

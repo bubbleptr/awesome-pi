@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 147,
+      "count": 148,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -141,7 +141,7 @@
       "name": "Code Review",
       "nameZh": "代码审查",
       "kind": "packages",
-      "count": 5,
+      "count": 6,
       "piindexUrl": "https://piindex.dev/?category=code-review",
       "guideUrl": null
     },
@@ -3467,6 +3467,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=pi-ext%2Freview",
       "directoryUrl": "https://piindex.dev/?q=pi-ext%2Freview",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "accodev-pullywog-641c6728",
+      "name": "@accodev/pullywog",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Track GitHub PRs and issues in Pi, approve PRs manually or rerun failed checks. Requires an authenticated GitHub CLI. Hover cards need full-screen mode. By accodev."
+        ],
+        "zh": [
+          "在 Pi 中跟踪 GitHub PR 和 Issue，手动批准 PR 或重跑失败的检查。需登录 GitHub CLI，悬浮卡片需全屏模式。 作者：accodev。"
+        ]
+      },
+      "categories": [
+        "code-review"
+      ],
+      "searchText": " @accodev/pullywog Track GitHub PRs and issues in Pi, approve PRs manually or rerun failed checks. Requires an authenticated GitHub CLI. Hover cards need full-screen mode. By accodev. 在 Pi 中跟踪 GitHub PR 和 Issue，手动批准 PR 或重跑失败的检查。需登录 GitHub CLI，悬浮卡片需全屏模式。 作者：accodev。 Code Review packages pi install npm:@accodev/pullywog 代码审查",
+      "projectUrl": "https://github.com/accodev/pullywog",
+      "repoUrl": "https://github.com/accodev/pullywog",
+      "npmPackage": "@accodev/pullywog",
+      "npmUrl": "https://www.npmjs.com/package/@accodev/pullywog",
+      "install": "pi install npm:@accodev/pullywog",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=%40accodev%2Fpullywog",
+      "directoryUrl": "https://piindex.dev/?q=%40accodev%2Fpullywog",
       "guideUrl": null,
       "guides": []
     },
