@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 154,
+      "count": 155,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -60,7 +60,7 @@
       "name": "Web Access & Search",
       "nameZh": "网页与搜索",
       "kind": "packages",
-      "count": 11,
+      "count": 12,
       "piindexUrl": "https://piindex.dev/?category=web-access-search",
       "guideUrl": "https://piindex.dev/categories/web-access-search/"
     },
@@ -773,6 +773,37 @@
       "weeklyTrendPercent": -4,
       "piindexUrl": "https://piindex.dev/?q=%40keenable%2Fpi-search",
       "directoryUrl": "https://piindex.dev/?q=%40keenable%2Fpi-search",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-free-search-9f76c5fa",
+      "name": "pi-free-search",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Search across multiple engines with deduplicated rankings and failure cooldowns. Default search needs no API key. Some sources require keys or opt-in. Parallel mode sends queries to multiple providers. By terry2010."
+        ],
+        "zh": [
+          "多引擎联网搜索，支持结果去重排序和失败冷却。默认搜索无需 API 密钥，部分来源需密钥或单独启用。并行模式会向多个服务商发送查询。 作者：terry2010。"
+        ]
+      },
+      "categories": [
+        "web-access-search"
+      ],
+      "searchText": " pi-free-search Search across multiple engines with deduplicated rankings and failure cooldowns. Default search needs no API key. Some sources require keys or opt-in. Parallel mode sends queries to multiple providers. By terry2010. 多引擎联网搜索，支持结果去重排序和失败冷却。默认搜索无需 API 密钥，部分来源需密钥或单独启用。并行模式会向多个服务商发送查询。 作者：terry2010。 Web Access & Search packages pi install npm:pi-free-search 网页与搜索",
+      "projectUrl": "https://github.com/terry2010/pi-free-search",
+      "repoUrl": "https://github.com/terry2010/pi-free-search",
+      "npmPackage": "pi-free-search",
+      "npmUrl": "https://www.npmjs.com/package/pi-free-search",
+      "install": "pi install npm:pi-free-search",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=pi-free-search",
+      "directoryUrl": "https://piindex.dev/?q=pi-free-search",
       "guideUrl": null,
       "guides": []
     },

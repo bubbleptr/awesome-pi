@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T08:44:34.406Z",
+  "generatedAt": "2026-12-17T08:44:34.954Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@accodev/hairline|https://github.com/accodev/hairline": "2026-12-17",
@@ -147,6 +147,7 @@
     "pi-ext|https://github.com/tomsej/pi-ext": "2026-05-30",
     "pi-fabric|https://github.com/monotykamary/pi-fabric": "2026-08-19",
     "pi-fast-jev-compaction|https://github.com/QuentinDanblon/pi-fast-jev-compaction": "2026-09-21",
+    "pi-free-search|https://github.com/terry2010/pi-free-search": "2026-12-17",
     "pi-ghostty-tab|https://github.com/Andy8647/pi-ghostty-tab": "2026-10-22",
     "pi-github-app-auth|https://github.com/tonyputi/pi-github-app-auth": "2026-11-13",
     "pi-hermes-memory|https://github.com/chandra447/pi-hermes-memory": "2026-05-30",
