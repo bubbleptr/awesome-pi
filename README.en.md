@@ -341,6 +341,7 @@ Curated package collections and suites — install multiple tools at once.
 - [jayshah5696/pi-agent-extensions](https://github.com/jayshah5696/pi-agent-extensions) - 15+ extension collection (sessions, ask_user, handoff, powerline-footer, etc.). `pi install git:github.com/jayshah5696/pi-agent-extensions`
 - [pi-toolbox](https://www.npmjs.com/package/pi-toolbox) - Comprehensive toolkit with 17 extensions + 11 themes + skills and agent orchestration templates. `pi install npm:pi-toolbox`
 - [pi-workstation](https://github.com/marv1nnnnn/pi-workstation) - 9 handcrafted themes (avant-garde theatre, cyberpunk, Hokusai style, etc.) + extensions. `pi install npm:pi-workstation`
+- [@craftos/agent-app-pi](https://github.com/CraftOS-dev/Agent-App/tree/main/harness-plugins/pi) - Agent App Framework for Pi: the `/agent-app` command, six skills (creator, modify, importer, operator, walk-verify, connect) and a bridge route, so Pi can build, evolve and operate full-stack apps through the `agent-app` and `a2app` CLIs (needs `npm i -g agent-app-framework`). `pi install npm:@craftos/agent-app-pi`
 
 ---
 
