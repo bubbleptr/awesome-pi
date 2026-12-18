@@ -2,6 +2,7 @@ import englishReadme from '../../../README.en.md?raw';
 import chineseReadme from '../../../README.md?raw';
 import { addedDateFor, latestAddedDate, loadAddedSnapshot, parseAddedSnapshot } from './added';
 import type { Resource } from './catalog';
+import { featuredFor } from './curation';
 import { sortResources } from './filter';
 import { createPublishedCatalog, packagePath } from './published-routes';
 import type { SearchEntry, SearchIndex } from './search-index';
@@ -20,11 +21,13 @@ export const addedReferenceDate = latestAddedDate(addedSnapshot);
 export function searchEntry(resource: Resource, index = catalog.resources.indexOf(resource)): SearchEntry {
   const { id, name, url, install, kind, categories, descriptions } = resource;
   const { stars, weekly, trend } = statsFor(resource, stats);
+  const featured = featuredFor(resource);
   return {
     id, name, url, install, kind, categories, descriptions,
     index, stars, downloads: weekly, trend,
     added: addedDateFor(resource, addedSnapshot),
     guide: packagePath(resource, 'en') ?? null,
+    ...(featured ? { featured } : {}),
   };
 }
 

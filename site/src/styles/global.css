@@ -222,6 +222,10 @@ h1 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.35rem); line-height: 1.15; lett
 .resource-stats .trend.up { color: var(--trend-up); }
 .resource-stats .trend.down { color: var(--trend-down); }
 
+.resource-featured { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; margin-top: 8px; min-height: 28px; color: var(--accent); font-size: var(--text-sm); }
+.resource-featured strong { flex-shrink: 0; padding: 2px 7px; border-radius: 5px; background: var(--bg-featured); font-size: var(--text-xs); }
+.resource-featured span { overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
+
 .resource-description { margin-top: 8px; color: var(--ink-secondary); font-size: var(--text-base); line-height: 1.6; overflow-wrap: anywhere; }
 .resource-description p { margin: 0; }
 .description-collapsible .description-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

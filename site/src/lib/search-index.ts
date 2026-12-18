@@ -8,6 +8,7 @@ export type SearchEntry = Omit<Resource, 'searchText'> & {
   trend: number | null;
   added: string | null;
   guide: string | null;
+  featured?: { version: string; url: string };
 };
 
 export type SearchIndex = { entries: SearchEntry[]; categories: Category[] };
