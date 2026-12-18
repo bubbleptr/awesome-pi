@@ -31,8 +31,7 @@ const approved = {
 
 function response(data: unknown = approved) {
   return Response.json({
-    status: 'completed',
-    output: [{ type: 'reasoning' }, { type: 'message', role: 'assistant', content: [{ type: 'output_text', text: JSON.stringify(data) }] }],
+    choices: [{ finish_reason: 'stop', message: { role: 'assistant', content: JSON.stringify(data) } }],
   });
 }
 const options = {
@@ -62,7 +61,7 @@ describe('optional catalog AI review', () => {
     }
   });
 
-  test('sends only selected public facts with a strict schema, and gives ordinary credit only', async () => {
+  test('sends only selected public facts to DeepSeek in JSON mode, and gives ordinary credit only', async () => {
     const requests: { url: string; init: RequestInit }[] = [];
     const result = await run({ request: async (url, init) => {
       requests.push({ url, init });
@@ -70,16 +69,25 @@ describe('optional catalog AI review', () => {
     } });
     expect(requests).toHaveLength(1);
     const [{ url, init }] = requests;
-    expect(url).toBe('https://api.openai.com/v1/responses');
+    expect(url).toBe('https://api.deepseek.com/chat/completions');
     expect(init.redirect).toBe('error');
     expect(new Headers(init.headers).get('Authorization')).toBe('Bearer ' + options.key);
     const body = JSON.parse(String(init.body));
-    expect(body.store).toBeFalse();
-    expect(body.text.format).toMatchObject({ type: 'json_schema', strict: true });
-    expect(body.max_output_tokens).toBe(1500);
+    expect(body).toMatchObject({
+      model: 'deepseek-flash', stream: false, max_tokens: 1500,
+      thinking: { type: 'disabled' }, response_format: { type: 'json_object' },
+    });
+    expect(body.messages).toHaveLength(2);
+    expect(body.messages[0].role).toBe('system');
+    expect(body.messages[0].content).toContain('JSON');
+    expect(body.messages[0].content).not.toContain(proposal.pkg);
+    expect(body.messages[1].role).toBe('user');
+    for (const field of ['input', 'instructions', 'text', 'max_output_tokens', 'store', 'reasoning']) {
+      expect(body[field]).toBeUndefined();
+    }
     expect(body.tools).toBeUndefined();
     expect(JSON.stringify(body)).not.toContain(options.key);
-    expect(Object.keys(JSON.parse(body.input)).sort()).toEqual(['descriptions', 'entry', 'install', 'name', 'peers', 'readme', 'version']);
+    expect(Object.keys(JSON.parse(body.messages[1].content)).sort()).toEqual(['descriptions', 'entry', 'install', 'name', 'peers', 'readme', 'version']);
     expect(result.credit).toBeTrue();
     const now = new Date('2026-11-01');
     expect(score(proposal.resource, meta, { reviewed: result.credit, now })).toMatchObject({ tier: 'listed', total: 75, featured: false });
@@ -108,12 +116,31 @@ describe('optional catalog AI review', () => {
     expect((await reviewWithAI(proposal, { ...meta, simpleEntry: undefined }, catalog, options)).credit).toBeFalse();
   });
 
-  test('errors, refusals and cut-off responses fail closed without echoing provider data or retrying', async () => {
+  test('requires a single complete assistant answer and never reads the reasoning as a decision', async () => {
+    const content = JSON.stringify(approved);
+    const message = { role: 'assistant', content };
+    const completed = { finish_reason: 'stop', message };
+    for (const choices of [
+      [], [completed, completed], [{ message }], [{ ...completed, finish_reason: 'length' }],
+      [{ ...completed, finish_reason: 'content_filter' }], [{ ...completed, finish_reason: 'tool_calls' }],
+      [{ ...completed, message: { ...message, refusal: 'refused' } }],
+      [{ ...completed, message: { ...message, tool_calls: [{ id: 'tool' }] } }],
+      [{ ...completed, message: { ...message, role: 'user' } }],
+      [{ ...completed, message: { role: 'assistant', reasoning_content: content, content: '' } }],
+      [{ ...completed, message: { ...message, content: '  ' } }],
+      [{ ...completed, message: { ...message, content: 'not JSON' } }],
+    ]) {
+      const result = await run({ request: async () => Response.json({ choices }) });
+      expect(result.credit).toBeFalse();
+    }
+  });
+
+  test('errors fail closed without echoing provider data or retrying', async () => {
     let attempts = 0;
     for (const answer of [
       new Response(options.key, { status: 429 }), new Response('broken json'),
-      Response.json({ status: 'incomplete' }),
-      Response.json({ status: 'completed', output: [{ type: 'message', role: 'assistant', content: [{ type: 'refusal' }] }] }),
+      new Response(options.key, { status: 402 }),
+      Response.json({ error: { message: options.key } }),
       null,
     ]) {
       const result = await run({ request: async () => { attempts++; if (!answer) throw Error(options.key); return answer; } });

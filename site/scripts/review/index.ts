@@ -69,7 +69,7 @@ async function review(head: string) {
   const eligible = !initial.reviewed && !blockers.length && score(resource, meta, { reviewed: true }).tier === 'listed';
   const ai = eligible ? await reviewWithAI(proposal, meta, resources, {
     mode: process.env.CATALOG_AI_MODE, recheck: process.env.CATALOG_RECHECK === 'true',
-    key: process.env.CATALOG_OPENAI_API_KEY,
+    key: process.env.CATALOG_DEEPSEEK_API_KEY,
   }) : null;
   const rating = ai?.credit ? score(resource, meta, { reviewed: true }) : initial;
   blockers.push(...rating.blockers);

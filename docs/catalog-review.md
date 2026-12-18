@@ -2,7 +2,7 @@
 
 [GitHub Actions 工作流](../.github/workflows/catalog-review.yml) 给普通收录和精选推荐分别设门槛。默认只报告结果。未配置独立审核来源时，新投稿会先显示可自动核实的分数和证据缺口，不会自动合并。
 
-可选的 [AI 静态核验](catalog-ai-review.md) 使用 OpenAI Responses API。推荐先按标签试运行，核对报告后再决定是否允许它参与普通收录。
+可选的 [AI 静态核验](catalog-ai-review.md) 使用 DeepSeek Chat Completions API。推荐先按标签试运行，核对报告后再决定是否允许它参与普通收录。
 
 ## 投稿人会看到什么
 

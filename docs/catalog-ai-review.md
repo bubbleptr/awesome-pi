@@ -1,12 +1,12 @@
-# 用 OpenAI 审核 Pi 扩展投稿
+# 用 DeepSeek 审核 Pi 扩展投稿
 
 在[目录审查流程](catalog-review.md)中，AI 可以帮助判断功能增量、安装步骤和权限边界。它没有写入权限。仓库默认关闭模型调用，自动合并也默认关闭。
 
 ## 首次接入
 
 1. 将包含 [catalog-review.yml](../.github/workflows/catalog-review.yml) 和评分脚本的变更通过审查合入 `main`。`pull_request_target` 使用目标分支的规则。检查仓库已启用 GitHub Actions，并允许工作流发布提交状态。
-2. 在 [OpenAI Platform](https://platform.openai.com/api-keys) 为此工作流创建专用项目密钥。确认项目可调用 `gpt-5.4-mini` 并有 API 额度。优先使用仅能发起 Responses 请求的受限密钥，设置用量告警和模型速率限制。
-3. 进入 GitHub 仓库 **Settings → Secrets and variables → Actions**。在 [Secrets](https://github.com/bubbleptr/awesome-pi/settings/secrets/actions) 新建仓库密钥 `CATALOG_OPENAI_API_KEY`，值为上一步的密钥。只将密钥填入 Secret，不要放在 Variables、源码或 PR 中。
+2. 在 [DeepSeek 开放平台](https://platform.deepseek.com/api_keys) 获取 API 密钥并确认账户有可用余额。建议为本工作流单独创建一把，方便后续轮换。当前接入的是 DeepSeek 官方直连 API，模型为 `deepseek-flash`。
+3. 进入 GitHub 仓库 **Settings → Secrets and variables → Actions**。在 [Secrets](https://github.com/bubbleptr/awesome-pi/settings/secrets/actions) 新建仓库密钥 `CATALOG_DEEPSEEK_API_KEY`，值为上一步的密钥。只将密钥填入 Secret，不要放在 Variables、源码或 PR 中。
 4. 在 [Variables](https://github.com/bubbleptr/awesome-pi/settings/variables/actions) 新建仓库变量 `CATALOG_AI_MODE`，设为 `pilot`。保留 `CATALOG_AUTO_MERGE` 为空或 `false`。
 5. 在 [Labels](https://github.com/bubbleptr/awesome-pi/labels) 创建 `catalog-recheck`。为符合下述条件的非草稿 PR 添加该标签。打开 PR 的 **Pi Index / catalog → Details**，在运行摘要中查看 AI 静态核验、引用和分项。试运行不增加正式分数，缺少独立核验时仍会显示待核验。新提交需要重新添加标签才能试跑。重跑已有的标签事件也会再次调用模型。
 
@@ -40,9 +40,11 @@
 
 ## 数据与费用
 
-每个符合条件的运行至多请求一次 [OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses/create)。发送双语条目、包名与版本、安装命令、公开 README（最多 6 KiB）、公开入口文件（最多 8 KiB）和相近条目摘要。输入数据 JSON 上限 24 KiB，另有固定提示与结构化输出约束。输出限制 1,500 token，含推理，45 秒超时。请求使用 `store: false`，不附加工具。原始 PR 对话、审核人身份、仓库令牌和密钥不会作为模型输入。不会安装或运行投稿包。
+每次符合条件的运行至多向 [DeepSeek Chat Completions](https://api-docs.deepseek.com/zh-cn/api/create-chat-completion) 发送一次请求。目标固定为 `https://api.deepseek.com/chat/completions`，不跟随重定向。发送双语条目、包名与版本、安装命令、公开 README（最多 6 KiB）、公开入口文件（最多 8 KiB）和相近条目摘要。输入数据 JSON 上限为 24 KiB，另有固定提示。原始 PR 对话、审核人身份、仓库令牌和密钥不会作为模型输入。不会安装或运行投稿包。
 
-[API 费用](https://openai.com/api/pricing/)按实际模型和 token 计费，独立于 ChatGPT 订阅。重复推送、重加标签和重新运行都可能再次计费。项目预算提醒不等于硬性停用。担心外部投稿增加用量时保留 `pilot` 并限制标签管理权限。
+请求关闭思考模式和流式输出，使用 [JSON 输出](https://api-docs.deepseek.com/zh-cn/guides/json_mode)，不提供工具。输出上限为 1,500 token，超时为 45 秒。只有单条正常结束的助手回复会进入本地字段和引文校验。回复为空、被截断或服务不可用时，流程转人工，不会重新请求或切换到其他服务。
+
+[DeepSeek API 费用](https://api-docs.deepseek.com/zh-cn/quick_start/pricing)按所用模型与 token 计费。重复推送、重加标签和重新运行都可能再次计费。需要控制外部投稿产生的费用时，保留 `pilot` 并限制标签管理权限。
 
 ## 排查
 
@@ -50,8 +52,9 @@
 | --- | --- |
 | 没有 AI 栏 | 是否为新添加标签的事件，基础校验是否全部通过，是否已经有可信核验 |
 | 缺少密钥 | 仓库 Secret 的名称、范围和触发模式 |
-| HTTP 401 或 403 | 项目密钥、项目权限、模型可用性 |
-| HTTP 429 | 项目余额、配额与速率限制 |
+| HTTP 401 或 403 | DeepSeek API 密钥和账户权限 |
+| HTTP 402 | DeepSeek 账户可用余额 |
+| HTTP 429 | 请求频率与并发限制 |
 | 引用不匹配或证据缺失 | 对照固定版本源码人工核验，避免通过反复调用寻求不同结论 |
 
-本地可运行 `cd site && bun test tests/review*.test.ts`。测试使用模拟的 GitHub、npm 和 OpenAI 响应，不需要真实密钥。
+本地可运行 `cd site && bun test tests/review*.test.ts`。测试使用模拟的 GitHub、npm 和 DeepSeek 响应，不需要真实密钥。
