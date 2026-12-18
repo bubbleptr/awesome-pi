@@ -2,6 +2,8 @@
 
 [GitHub Actions 工作流](../.github/workflows/catalog-review.yml) 给普通收录和精选推荐分别设门槛。默认只报告结果。未配置独立审核来源时，新投稿会先显示可自动核实的分数和证据缺口，不会自动合并。
 
+可选的 [AI 静态核验](catalog-ai-review.md) 使用 OpenAI Responses API。推荐先按标签试运行，核对报告后再决定是否允许它参与普通收录。
+
 ## 投稿人会看到什么
 
 向 `main` 提交修改 README 的非草稿 PR 后，打开检查列表中的 **Pi Index / catalog**，点击详情查看分项、热度、上游版本、需要补充的证据和文件修复建议。提交新版本后重新评分。核验失败不会关闭 PR。
@@ -38,7 +40,7 @@
 
 ## 如何提供独立核验
 
-机器可查的公开数据最多支持 50 分。独立审核人或受信任的审核应用需要核对实际 Pi 接入、相对已有条目的新增价值、中英文描述、安装步骤和使用边界。高权限、需要凭据或无法确认的能力先交人工处理。投稿人自述、PR 标签和普通赞同不授予额外分数。两种证据来源均可使用。
+机器可查的公开数据最多支持 50 分。独立审核人或受信任的审核应用需要核对实际 Pi 接入、相对已有条目的新增价值、中英文描述、安装步骤和使用边界。高权限、需要凭据或无法确认的能力先交人工处理。投稿人自述、PR 标签和普通赞同不授予额外分数。以下是两种可信审核来源。另可按上面的 AI 接入说明启用受限的普通收录核验。
 
 1. **当前 PR 的正式审核。** 仓库变量 `CATALOG_REVIEWER_IDS` 保存可信用户或审核应用的数字用户 ID，以逗号分隔。核验通过后，在当前 PR 最新提交上提交 APPROVE 审核，正文仅写 `catalog-verified <npm版本> <npm的40位gitHead>`。作者自己的审核无效。只采用每位审核人的最新明确决定。仍有人要求修改、审核记录不可读或达到 100 条时转人工。该审核只能支持普通收录。
 2. **主分支已维护的核验档案。** 维护者可在独立审查的变更中更新 [curation.json](../site/src/data/curation.json)。只接受匹配条目指纹、npm 版本和发布提交的档案。指纹来自评分摘要，覆盖名称、仓库、命令、分类和双语描述。提交者不能在自动收录 PR 中修改该文件。已有普通收录也可以在后续补完实测后升级为精选，无需重新投稿。
@@ -76,5 +78,5 @@
 git fetch --no-tags --depth=64 origin refs/pull/123/head
 cd site
 bun run review "$(git rev-parse FETCH_HEAD)"
-bun test tests/review-candidate.test.ts tests/review-metadata.test.ts tests/review.test.ts
+bun test tests/review*.test.ts
 ```

@@ -1,6 +1,8 @@
 import { npmPackage, registryRepo, weeklyTrend } from '../../src/lib/stats';
+import { simpleManifest } from './source';
 
 export type Metadata = {
+  simpleEntry?: string;
   version: string | null; gitHead: string | null; repository: string | null;
   piEntry: boolean | null; deprecated: boolean | null; archived: boolean | null;
   first: string | null; latest: string | null;
@@ -147,6 +149,8 @@ export async function collectMetadata(
     const paths = pi[key];
     return Array.isArray(paths) && paths.some(path => typeof path === 'string' && path.trim());
   });
+  if (simpleManifest(manifest) && object(pi) && Array.isArray(pi.extensions) && pi.extensions.length === 1
+    && typeof pi.extensions[0] === 'string') result.simpleEntry = pi.extensions[0].replace(/^\.\//, '');
   const sha = manifest.gitHead;
   if (typeof sha !== 'string' || !/^[a-f\d]{40}$/i.test(sha)) return result;
   result.gitHead = sha;

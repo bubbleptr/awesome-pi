@@ -1,0 +1,57 @@
+# 用 OpenAI 审核 Pi 扩展投稿
+
+在[目录审查流程](catalog-review.md)中，AI 可以帮助判断功能增量、安装步骤和权限边界。它没有写入权限。仓库默认关闭模型调用，自动合并也默认关闭。
+
+## 首次接入
+
+1. 将包含 [catalog-review.yml](../.github/workflows/catalog-review.yml) 和评分脚本的变更通过审查合入 `main`。`pull_request_target` 使用目标分支的规则。检查仓库已启用 GitHub Actions，并允许工作流发布提交状态。
+2. 在 [OpenAI Platform](https://platform.openai.com/api-keys) 为此工作流创建专用项目密钥。确认项目可调用 `gpt-5.4-mini` 并有 API 额度。优先使用仅能发起 Responses 请求的受限密钥，设置用量告警和模型速率限制。
+3. 进入 GitHub 仓库 **Settings → Secrets and variables → Actions**。在 [Secrets](https://github.com/bubbleptr/awesome-pi/settings/secrets/actions) 新建仓库密钥 `CATALOG_OPENAI_API_KEY`，值为上一步的密钥。只将密钥填入 Secret，不要放在 Variables、源码或 PR 中。
+4. 在 [Variables](https://github.com/bubbleptr/awesome-pi/settings/variables/actions) 新建仓库变量 `CATALOG_AI_MODE`，设为 `pilot`。保留 `CATALOG_AUTO_MERGE` 为空或 `false`。
+5. 在 [Labels](https://github.com/bubbleptr/awesome-pi/labels) 创建 `catalog-recheck`。为符合下述条件的非草稿 PR 添加该标签。打开 PR 的 **Pi Index / catalog → Details**，在运行摘要中查看 AI 静态核验、引用和分项。试运行不增加正式分数，缺少独立核验时仍会显示待核验。新提交需要重新添加标签才能试跑。重跑已有的标签事件也会再次调用模型。
+
+## 选择模式
+
+| `CATALOG_AI_MODE` | 调用时机 | 结果 |
+| --- | --- | --- |
+| 空、`off` 或其他未识别值 | 不调用 | 保留原规则 |
+| `pilot` | 仅添加 `catalog-recheck` 的事件 | 展示报告，分数不变 |
+| `report` | 所有符合条件的评分事件 | 展示报告，分数不变 |
+| `listed` | 所有符合条件的评分事件 | 通过全部要求时，允许按静态核验计入普通收录 |
+
+建议先对已知的合格、重复、高权限和证据不足案例进行试跑，逐项复核原文与结论。确认误判情况可接受后再使用 `report` 或 `listed`。切回 `off` 并取消进行中的任务可暂停后续调用。
+
+## 核验与计分
+
+先执行现有的双语条目、生成文件、npm、GitHub 仓库与发布提交检查。只有补齐独立审核就能满足普通收录门槛，且没有有效人工核验、未解决的修改请求或其他阻断项时，才进入 AI 步骤。已经有可信审核或精选档案时沿用该结果。
+
+脚本按功能分类和英文词汇匹配选择最多五个对照项。在公开 GitHub 仓库中以 npm 的 `gitHead` 为准，核对固定提交、文件类型、Git 对象哈希、包名与版本。当前只支持根目录含 `package.json`、`README.md` 及单个 JS 或 TS 扩展入口的项目。工作区、多入口、符号链接、超限文件、无法核实发布提交的投稿交给人工。
+
+模型需要分别回答四个问题。
+
+- **Pi 接入**　入口代码实际注册了什么行为，是否与中英文描述一致？
+- **功能增量**　相对已有条目，增加了哪项具体能力？
+- **安装步骤**　命令与前置条件能否在上游说明中核实？
+- **使用边界**　是否存在联网、凭据、付费、写文件或执行命令等限制？
+
+程序查找逐字引文并自行生成固定提交的行链接。拒答、超时、错误格式、疑点、未知项、无效引文或无法识别的对照项均不加分。程序还会对照 npm 和源码清单，过滤额外安装脚本、运行依赖及敏感操作等情况。引用存在只能证实出处。模型可能误读上下文或受恶意指令影响，静态筛查也无法证明 npm 发布产物的全部运行行为。
+
+仅 `listed` 模式下，四项全部通过且符合保守筛选条件时，程序才计入功能增量 10 分、安装说明 5 分和使用边界 10 分。机器公开数据最高 50 分，AI 辅助后最多 75 分。精选仍需至少 80 分及单独核验的集成测试、上游检查和独立实测档案。模型不能发出 GitHub APPROVE 或改写档案。开启 `listed` 不会开启自动合并，合并另需 `CATALOG_AUTO_MERGE=true`、受保护的 `main` 和全部原有检查。
+
+## 数据与费用
+
+每个符合条件的运行至多请求一次 [OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses/create)。发送双语条目、包名与版本、安装命令、公开 README（最多 6 KiB）、公开入口文件（最多 8 KiB）和相近条目摘要。输入数据 JSON 上限 24 KiB，另有固定提示与结构化输出约束。输出限制 1,500 token，含推理，45 秒超时。请求使用 `store: false`，不附加工具。原始 PR 对话、审核人身份、仓库令牌和密钥不会作为模型输入。不会安装或运行投稿包。
+
+[API 费用](https://openai.com/api/pricing/)按实际模型和 token 计费，独立于 ChatGPT 订阅。重复推送、重加标签和重新运行都可能再次计费。项目预算提醒不等于硬性停用。担心外部投稿增加用量时保留 `pilot` 并限制标签管理权限。
+
+## 排查
+
+| 摘要表现 | 核对项 |
+| --- | --- |
+| 没有 AI 栏 | 是否为新添加标签的事件，基础校验是否全部通过，是否已经有可信核验 |
+| 缺少密钥 | 仓库 Secret 的名称、范围和触发模式 |
+| HTTP 401 或 403 | 项目密钥、项目权限、模型可用性 |
+| HTTP 429 | 项目余额、配额与速率限制 |
+| 引用不匹配或证据缺失 | 对照固定版本源码人工核验，避免通过反复调用寻求不同结论 |
+
+本地可运行 `cd site && bun test tests/review*.test.ts`。测试使用模拟的 GitHub、npm 和 OpenAI 响应，不需要真实密钥。

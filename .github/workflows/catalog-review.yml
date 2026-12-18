@@ -53,6 +53,13 @@ jobs:
           PR_NUMBER: ${{ github.event.number }}
           PR_AUTHOR: ${{ github.event.pull_request.user.id }}
           CATALOG_REVIEWER_IDS: ${{ vars.CATALOG_REVIEWER_IDS }}
+          CATALOG_AI_MODE: ${{ vars.CATALOG_AI_MODE }}
+          CATALOG_RECHECK: ${{ github.event.action == 'labeled' && github.event.label.name == 'catalog-recheck' }}
+          # Only the trusted, read-only scoring step can access the model secret.
+          CATALOG_OPENAI_API_KEY: >-
+            ${{ (vars.CATALOG_AI_MODE == 'report' || vars.CATALOG_AI_MODE == 'listed' ||
+            (vars.CATALOG_AI_MODE == 'pilot' && github.event.action == 'labeled' && github.event.label.name == 'catalog-recheck'))
+            && secrets.CATALOG_OPENAI_API_KEY || '' }}
         working-directory: site
         run: bun run review
 

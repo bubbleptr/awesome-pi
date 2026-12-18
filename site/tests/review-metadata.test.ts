@@ -48,6 +48,15 @@ function fixture(overrides: Record<string, unknown> = {}) {
 }
 
 describe('public review metadata', () => {
+  test('matches only a narrowly scoped published extension for AI credit', async () => {
+    const pi = { extensions: ['./index.ts'] };
+    for (const extra of [{}, { scripts: { postinstall: 'script' } }, { dependencies: { other: '1' } }]) {
+      const { collect } = fixture({ [registry]: packument({ pi, repository: repository.url, ...extra }) });
+      const result = await collect();
+      expect(result.simpleEntry).toBe(Object.keys(extra).length ? undefined : 'index.ts');
+    }
+  });
+
   test('uses exact release sources, stable publication dates and complete download windows', async () => {
     const { requests, collect } = fixture();
     expect(await collect()).toEqual({

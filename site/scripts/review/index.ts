@@ -3,6 +3,7 @@ import { appendFileSync } from 'node:fs';
 import { fingerprint } from '../../src/lib/curation';
 import { loadPublishedCatalog } from '../../src/lib/published-routes';
 import { loadStats } from '../../src/lib/stats';
+import { reviewWithAI } from './ai';
 import { extractCandidate } from './candidate';
 import { generatedIssues, git, readProposal } from './inputs';
 import { collectMetadata, type Metadata } from './metadata';
@@ -53,15 +54,25 @@ function publish(summary: string, tier: string, points?: number, digest = '') {
 async function review(head: string) {
   const base = process.env.BASE_SHA ?? git('rev-parse', 'HEAD').trim();
   const { baseText, next, files } = readProposal(base, head);
-  const { resource, pkg, repo } = extractCandidate(baseText, next);
+  const proposal = extractCandidate(baseText, next);
+  const { resource, pkg, repo } = proposal;
   const [meta, reviews] = await Promise.all([collectMetadata(pkg, repo), readReviews()]);
   const trusted = process.env.CATALOG_REVIEWER_IDS?.split(',').map(Number).filter(id => Number.isSafeInteger(id) && id > 0) ?? [];
   const author = Number(process.env.PR_AUTHOR);
   const reviewed = !!author && !!reviews && attested(reviews, trusted, author, head, meta);
-  const rating = score(resource, meta, { reviewed });
-  const blockers = [...rating.blockers, ...generatedIssues(next, resource, files)];
+  const resources = loadPublishedCatalog().resources;
+  const initial = score(resource, meta, { reviewed });
+  const blockers = generatedIssues(next, resource, files);
   if (!reviews && process.env.PR_NUMBER) blockers.push('未取得完整的 PR 审核记录，请人工复核。');
   if (reviews && decisions(reviews).some(r => r.state === 'CHANGES_REQUESTED')) blockers.push('仍有审核意见要求修改。');
+  // Only spend on otherwise eligible proposals. Human evidence takes precedence.
+  const eligible = !initial.reviewed && !blockers.length && score(resource, meta, { reviewed: true }).tier === 'listed';
+  const ai = eligible ? await reviewWithAI(proposal, meta, resources, {
+    mode: process.env.CATALOG_AI_MODE, recheck: process.env.CATALOG_RECHECK === 'true',
+    key: process.env.CATALOG_OPENAI_API_KEY,
+  }) : null;
+  const rating = ai?.credit ? score(resource, meta, { reviewed: true }) : initial;
+  blockers.push(...rating.blockers);
   const digest = reviews ? createHash('sha256').update(JSON.stringify(reviews.map(r =>
     [r.user.id, r.state, r.commit_id, r.body]))).digest('hex') : '';
   const tier = blockers.length ? 'review' : rating.tier;
@@ -71,7 +82,9 @@ async function review(head: string) {
     '`' + pkg + '` · npm ' + (meta.version ?? '未知') + ' · [源码](https://github.com/' + repo
       + (meta.gitHead ? '/tree/' + meta.gitHead : '') + ') · 上游 CI ' + meta.ci,
     '| 核验项 | 得分 |\n| --- | ---: |\n' + Object.entries(rating.parts).map(([k, v]) => '| ' + k + ' | ' + v + ' |').join('\n'),
-    popularity(loadPublishedCatalog().resources, loadStats(), meta),
+    popularity(resources, loadStats(), meta),
+    ...(ai?.summary ? [ai.summary] : []),
+    ...(ai?.credit ? ['AI 静态核验增加 25 分。功能增量 10、安装说明 5、使用边界 10。未独立运行插件。'] : []),
     '### ' + (blockers.length ? '需要处理' : '下一步'),
     blockers.length ? blockers.map(x => '- ' + x).join('\n') :
       '满足内容门槛。合并还取决于仓库开关、最新提交、站点与 MCP 检查，以及分支保护。',
