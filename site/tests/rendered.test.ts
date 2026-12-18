@@ -4,8 +4,11 @@ import { Window, type HTMLAnchorElement, type HTMLInputElement } from 'happy-dom
 import { loadStats, statsFor } from '../src/lib/stats';
 import { addedDateFor, loadAddedSnapshot } from '../src/lib/added';
 import type { Locale } from '../src/lib/catalog';
+import { featuredFor } from '../src/lib/curation';
 import { directoryOrder, directoryPages, directoryPath, PAGE_SIZE } from '../src/lib/directory-paths';
 import { initializeDirectory } from '../src/scripts/directory';
+import { renderSearchCard } from '../src/scripts/search-card';
+import type { SearchEntry, SearchIndex } from '../src/lib/search-index';
 import { loadPublishedCatalog as loadCatalog, getPublishedSlugs, packagePath, publishedRoutes, resolvePublishedResource, routePath, type RouteKind } from '../src/lib/published-routes';
 import { getEditorial } from '../src/lib/editorial';
 
@@ -55,6 +58,10 @@ function checkResourceCards(document: Window['document'], locale: Locale) {
     expect(row.getAttribute('data-trend')).toBe(metrics.trend === null ? null : String(metrics.trend));
     expect(row.getAttribute('data-added')).toBe(addedDateFor(resource, addedSnapshot));
     expect(row.querySelector('.resource-stats') !== null).toBe(metrics.stars !== null || metrics.weekly !== null);
+    const featured = featuredFor(resource);
+    const evidence = row.querySelector('.resource-featured');
+    expect(evidence?.getAttribute('href') ?? null).toBe(featured?.url ?? null);
+    if (featured) expect(evidence?.textContent).toContain(featured.version);
   }
   return cards.map(card => card.id);
 }
@@ -366,6 +373,27 @@ describe('published editorial pages', () => {
         expect(events).toHaveLength(index + 1);
         expect(events[index]).toEqual({ name: 'guide_clicked', props: { guide: href.split('/').filter(Boolean).at(-1)!, locale, placement: 'home_bento' } });
       }
+    } finally { win.happyDOM.abort(); }
+  });
+
+  test.each(['en', 'zh'] as const)('%s featured search cards link to test results and identify the tested version', locale => {
+    const base = locale === 'zh' ? '/zh/' : '/';
+    const win = createWindow();
+    try {
+      win.document.write(readFileSync(new URL(`../dist${base}index.html`, import.meta.url), 'utf8'));
+      const index: SearchIndex = JSON.parse(readFileSync(new URL('../dist/search-index.json', import.meta.url), 'utf8'));
+      const featured = { version: '1.2.3', url: 'https://example.org/results/123' };
+      const render = (entry: SearchEntry) =>
+        renderSearchCard(win.document as unknown as Document, locale, entry, index.categories, '2026-12-01');
+      const card = render({ ...index.entries[0], featured });
+      const link = card.querySelector('a.resource-featured')!;
+      expect(link.querySelector('strong')?.textContent).toBe(locale === 'zh' ? '精选推荐' : 'Featured');
+      expect(link.textContent).toContain(locale === 'zh' ? '实测 1.2.3' : 'Tested 1.2.3');
+      expect(link.getAttribute('href')).toBe(featured.url);
+      expect(link.getAttribute('target')).toBe('_blank');
+      expect(link.getAttribute('rel')).toContain('noopener');
+      expect(link.hasAttribute('data-repo-link')).toBe(false);
+      expect(render({ ...index.entries[0], featured: undefined }).querySelector('.resource-featured')).toBeNull();
     } finally { win.happyDOM.abort(); }
   });
 

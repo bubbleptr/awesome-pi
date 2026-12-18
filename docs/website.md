@@ -6,6 +6,8 @@
 
 ## 内容来源
 
+新增扩展的评分、证据要求、精选标记和自动合并开关见[目录投稿的自动审查](catalog-review.md)。
+
 - `README.en.md` 与 `README.md` 是资源基础信息的主要来源；已发布包缺失时使用注册表中的归档快照。添加或修改资源时，应同步更新两份文件。
 - 构建时使用 Markdown AST 提取名称、项目链接、介绍、分类与安装命令，不需要维护额外的资源清单，构建本身不访问 npm 或 GitHub API。
 - 资源卡片上的 GitHub Star 数与 npm 周下载量来自统计快照 `site/src/data/stats.json`（纳入版本控制）。快照由独立脚本 `bun run stats` 调用 GitHub 与 npm 公开 API 生成，`.github/workflows/stats.yml` 每周定时刷新并提交；构建只读取本地快照。

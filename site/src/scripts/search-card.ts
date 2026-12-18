@@ -39,6 +39,13 @@ export function renderSearchCard(
   } else find('.stat-downloads').remove();
   if (!card.stars && !card.downloads) find('.resource-stats').remove();
 
+  const featured = find('.resource-featured');
+  if (card.featured) {
+    featured.setAttribute('href', card.featured.href);
+    find('.resource-featured strong').textContent = card.featured.badge;
+    find('.resource-featured span').textContent = card.featured.label;
+  } else featured.remove();
+
   const description = find('.description-text');
   description.textContent = card.description;
   if (!card.long) {

@@ -24,6 +24,11 @@ const collapsible = !card || card.long;
       </span>}
     </span>}
   </div>
+  {(!card || card.featured) && <a class="resource-featured" href={card?.featured?.href} target="_blank" rel="noopener noreferrer">
+    <strong>{card?.featured?.badge}</strong>
+    <span>{card?.featured?.label}</span>
+    <Icon name="arrow" size={12} />
+  </a>}
   <div class:list={['resource-description', { 'description-collapsible': collapsible }]}>
     <p class={collapsible ? 'description-text' : undefined}>{card?.description}</p>
     {collapsible && <details class="description-details">
