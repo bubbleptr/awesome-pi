@@ -64,6 +64,10 @@
 
 ## 上线与停止
 
+公开仓库默认[限制 `pull_request_target`](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target)。如果运行显示 `startup_failure`，且注释明确提示事件被拦截，在 **Settings → Actions → Policies** 中为 `.github/workflows/catalog-review.yml` 单独配置生效的事件策略，允许 `pull_request_target`。
+
+评分以任务启动时检出的 `main` 提交为准。旧投稿即使早于评分脚本，也能使用当前规则。分支落后时，报告会提示先同步主分支，暂不调用模型。工作流更新后，移除再添加 `catalog-recheck` 可触发新版工作流。
+
 1. 工作流合入默认分支后，先保留报告模式，查看真实通过率、误拒和缺证原因。仅在支持公开读取 PR 引用的公开仓库中使用。工作流对未通过的投稿报告失败状态，保留人工审核通道时不要将此状态设为所有 PR 的必需检查。
 2. 配置可信审核来源。新增正式审核后，由审核应用或维护者添加 `catalog-recheck` 标签触发复评，或重跑本次工作流。单独提交 APPROVE 不触发 `pull_request_target`。新提交、重开和草稿转正式都会重新核验。落后于主分支时先同步基线。
 3. 确认 `main` 有分支保护，要求最新基线和现有站点、MCP 检查，不允许工作流绕过保护。只在需要自动合并时将仓库 Actions 变量 `CATALOG_AUTO_MERGE` 设为 `true`。停用时移除该变量并取消进行中的合并任务。

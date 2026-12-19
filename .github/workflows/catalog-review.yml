@@ -23,14 +23,18 @@ jobs:
       contents: read
       pull-requests: read
     outputs:
+      base_sha: ${{ steps.base.outputs.commit }}
       reviews: ${{ steps.review.outputs.reviews }}
       tier: ${{ steps.review.outputs.tier }}
       points: ${{ steps.review.outputs.points }}
     steps:
+      # Older PRs can report a base.sha that predates the reviewer. Resolve
+      # trusted main once and pin both scoring and integration to that commit.
       # Never check out the fork, run its scripts, restore caches or load artifacts.
       - uses: actions/checkout@v4
+        id: base
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: refs/heads/main
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
@@ -48,7 +52,7 @@ jobs:
         id: review
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ steps.base.outputs.commit }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PR_NUMBER: ${{ github.event.number }}
           PR_AUTHOR: ${{ github.event.pull_request.user.id }}
@@ -127,7 +131,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ needs.score.outputs.base_sha }}
           REVIEWS: ${{ needs.score.outputs.reviews }}
         shell: node {0}
         run: |
@@ -136,12 +140,14 @@ jobs:
           const { HEAD_SHA, BASE_SHA, PR_NUMBER, GITHUB_REPOSITORY, REVIEWS } = process.env;
           const api = (path, ...args) => JSON.parse(execFileSync('gh', ['api', 'repos/' + GITHUB_REPOSITORY + path, ...args]));
           const path = '/pulls/' + PR_NUMBER;
-          if (!api('/branches/main').protected) throw Error('Require protected main.');
           const reviews = api(path + '/reviews?per_page=100');
           const digest = createHash('sha256').update(JSON.stringify(reviews.map(r =>
             [r.user.id, r.state, r.commit_id, r.body]))).digest('hex');
           if (digest !== REVIEWS || reviews.length >= 100) throw Error('Reviews changed. Recheck the proposal.');
           const pr = api(path);
+          const main = api('/branches/main');
+          if (!main.protected) throw Error('Require protected main.');
+          if (main.commit.sha !== BASE_SHA) throw Error('Main changed after scoring. Recheck the proposal.');
           if (pr.state !== 'open' || pr.draft || pr.base.ref !== 'main' || pr.base.sha !== BASE_SHA ||
               pr.head.sha !== HEAD_SHA || !pr.mergeable || pr.mergeable_state !== 'clean') {
             throw Error('PR, base or branch checks changed. Recheck after CI completes.');
