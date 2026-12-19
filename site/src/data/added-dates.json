@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T08:44:34.954Z",
+  "generatedAt": "2026-12-19T00:20:36.897Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@accodev/hairline|https://github.com/accodev/hairline": "2026-12-17",
@@ -199,6 +199,7 @@
     "pi-tokyo-night|https://github.com/MitoroMisaka/pi-tokyo-night": "2026-05-30",
     "pi-toolbox|https://www.npmjs.com/package/pi-toolbox": "2026-09-15",
     "pi-trim|https://github.com/zhexusun10/pi-trim": "2026-10-11",
+    "pi-undohaven|https://github.com/Antipas/undohaven": "2026-12-19",
     "pi-venice|https://github.com/tunnckoCore/pi-venice": "2026-05-30",
     "pi-verdict|https://github.com/jesset/pi-verdict": "2026-08-31",
     "pi-vetter|https://github.com/jesset/pi-vetter": "2026-08-31",
