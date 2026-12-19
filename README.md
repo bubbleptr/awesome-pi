@@ -471,6 +471,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - [pi-agent-python-sdk](https://github.com/cheenulabs/pi-agent-python-sdk) - 非官方社区 Python SDK：以 RPC 模式启动 Pi CLI，提供类型化的同步/异步 API，支持提示、流式事件、会话与 RPC 控制。`python -m pip install pi-agent-python-sdk` · [PyPI](https://pypi.org/project/pi-agent-python-sdk/)
 - [PiRC](https://github.com/pirc-dev/pirc) - 通过手机或浏览器查看和控制多台 macOS、Linux 主机上的 Pi 会话。上游说明托管中继支持端到端加密，自托管中继不提供此功能。 作者：[soarez](https://github.com/soarez)。 `pi install npm:pirc-extension`
 - [Ordewell](https://github.com/ordewell/ordewell) - 开源工具（维护者 [ac-ciano](https://github.com/ac-ciano)）：把一个目标拆成可编辑的任务计划并行执行（Git 仓库中每个任务使用独立分支和 worktree），由你审查后合并。通过 RPC 模式运行你已安装的 Pi（1.5.2 或更高版本），Pi 既可做规划器，也可执行任务。独立应用（终端、桌面、VS Code），非 Pi Package。`npm install -g ordewell`
+- [Amble](https://github.com/AmbleCode/Amble) - 开源（Apache-2.0）桌面应用，通过 `pi --mode rpc` 运行你已安装的 Pi。Pi 正在构建的应用可以直接在手机上实时试用，合并前先亲手点一遍。macOS、Windows、Linux。[amblecode.com](https://www.amblecode.com)
 
 
 ## Alternative Distributions
