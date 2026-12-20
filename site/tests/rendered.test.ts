@@ -488,6 +488,7 @@ describe('conversation pages', () => {
       try {
         win.document.write(readFileSync(new URL(`../dist${base}index.html`, import.meta.url), 'utf8'));
         expect(win.document.querySelectorAll('.talk-card')).toHaveLength(5);
+        expect(win.document.querySelectorAll('.talks-intro .kubai-icon').length).toBeGreaterThan(0);
         for (const slug of slugs) expect(win.document.querySelector(`a[href="${base}${slug}/"]`)).not.toBeNull();
       } finally { win.happyDOM.abort(); }
     });
@@ -541,6 +542,8 @@ describe('conversation pages', () => {
         expect(vtt).toContain(caption);
         expect(vtt.match(/ --> /g)?.length).toBe(data.segments.length);
         expect(win.document.querySelector('.talk-watch-layout .transcript-panel')).not.toBeNull();
+        expect(win.document.querySelector('.talk-watch-layout .transcript-panel .kubai-icon')).not.toBeNull();
+        expect(win.document.querySelector('.summary-panel .kubai-icon')).not.toBeNull();
         expect(win.document.querySelector('.talk-watch-layout .summary-panel')).toBeNull();
         expect(win.document.querySelectorAll('[data-start]').length).toBeGreaterThan(10);
         expect(win.document.querySelectorAll('[data-seek]').length).toBeGreaterThanOrEqual(3);
@@ -626,6 +629,7 @@ describe('conversation pages', () => {
           expect(win.document.querySelector(`a[href="${routePath(kind, slug, locale)}"]`)).not.toBeNull();
         }
       }
+      expect(win.document.querySelectorAll('.guide-index-card .kubai-icon').length).toBeGreaterThan(0);
     } finally { win.happyDOM.abort(); }
   });
 
@@ -663,7 +667,7 @@ describe('conversation pages', () => {
 
     for (const locale of ['en', 'zh'] as const) {
       const homeHtml = readFileSync(new URL(locale === 'zh' ? 'zh/index.html' : 'index.html', dist), 'utf8');
-      expect(Buffer.byteLength(homeHtml, 'utf8')).toBeLessThan(120 * 1024);
+      expect(Buffer.byteLength(homeHtml, 'utf8')).toBeLessThan(140 * 1024);
       const win = createWindow();
       try {
         win.document.write(homeHtml);
@@ -671,6 +675,11 @@ describe('conversation pages', () => {
         expect(win.document.querySelectorAll('.description-full')).toHaveLength(0);
         const resources = win.document.querySelectorAll('[data-resource]');
         expect(win.document.querySelectorAll('.resource-description p')).toHaveLength(resources.length);
+        expect(win.document.querySelectorAll('.directory-guides .guide-card .kubai-icon').length).toBeGreaterThanOrEqual(6);
+        expect(win.document.querySelectorAll('.kind-tabs .kind-tab .kubai-icon').length).toBeGreaterThanOrEqual(8);
+        expect(win.document.querySelectorAll('.header-nav .kubai-icon')).toHaveLength(3);
+        expect(win.document.querySelectorAll('.home-section h2 .kubai-icon')).toHaveLength(4);
+        expect(win.document.querySelectorAll('.resource .kubai-icon')).toHaveLength(0);
         const icons = win.document.querySelectorAll('svg use[href^="#icon-"]');
         expect(icons.length).toBeGreaterThan(resources.length);
         for (const icon of icons) expect(win.document.getElementById(icon.getAttribute('href')!.slice(1))).not.toBeNull();

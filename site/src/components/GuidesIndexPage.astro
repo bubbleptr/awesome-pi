@@ -3,12 +3,14 @@ import Analytics from './Analytics.astro';
 import HeadFonts from './HeadFonts.astro';
 import Icon from './Icon.astro';
 import JsonLd from './JsonLd.astro';
+import KubaiIcon from './KubaiIcon.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
 import ThemeInit from './ThemeInit.astro';
 import type { Locale } from '../lib/catalog';
 import { getEditorial } from '../lib/editorial';
 import { infoPath, repository, text } from '../lib/i18n';
+import { guideVisual, type DuotoneIconName, type KubaiTone } from '../lib/kubai-registry';
 import { getPublishedSlugs, routePath, type RouteKind } from '../lib/published-routes';
 import { guidesIndexGraph, pageHeadline } from '../lib/structured-data';
 import '../styles/global.css';
@@ -66,6 +68,8 @@ function buildEntries(kind: RouteKind): GuideEntry[] {
 const groups: Array<{
   id: string;
   kind: RouteKind;
+  icon: DuotoneIconName;
+  tone: KubaiTone;
   title: string;
   subtitle: string;
   cta: string;
@@ -74,6 +78,8 @@ const groups: Array<{
   {
     id: 'topics',
     kind: 'topics',
+    icon: 'layers',
+    tone: 'violet',
     title: zh ? '专题深度解析' : 'Topic deep dives',
     subtitle: zh ? '围绕同一技术底座或决策模式横向梳理多个社区实现。' : 'Cross-cutting comparisons of community projects built around a shared pattern.',
     cta: zh ? '查看专题' : 'Explore topic',
@@ -82,6 +88,8 @@ const groups: Array<{
   {
     id: 'categories',
     kind: 'categories',
+    icon: 'sliders',
+    tone: 'sky',
     title: zh ? '场景选型指南' : 'Selection guides',
     subtitle: zh ? '按具体使用场景对比同类插件的介入机制、依赖与失败行为。' : 'Side-by-side comparisons of competing packages by mechanism, keys, and failure modes.',
     cta: zh ? '比较方案' : 'Compare options',
@@ -90,6 +98,8 @@ const groups: Array<{
   {
     id: 'packages',
     kind: 'packages',
+    icon: 'book-open',
+    tone: 'emerald',
     title: zh ? '插件深度指南' : 'Package guides',
     subtitle: zh ? '针对高频扩展的单包安装配置、已知限制与版本修订核验。' : 'Pinned source and runtime checks for individual packages, prerequisites, and limits.',
     cta: zh ? '阅读指南' : 'Read guide',
@@ -164,30 +174,39 @@ const schema = guidesIndexGraph({
         {groups.map(group => (
           <section class="guides-group" aria-labelledby={`group-${group.id}`}>
             <div class="guides-group-header">
-              <h2 id={`group-${group.id}`}>{group.title}</h2>
+              <h2 id={`group-${group.id}`}><KubaiIcon style="duotone" name={group.icon} size={20} tone={group.tone} /><span>{group.title}</span></h2>
               <p>{group.subtitle}</p>
             </div>
             <div class="guides-index-grid">
-              {group.entries.map(entry => (
-                <article class:list={['guide-index-card', { 'guide-index-card--featured': entry.slug === 'pi-durable' }]}>
+              {group.entries.map(entry => {
+                const visual = guideVisual(entry.slug);
+                return (
+                <article class:list={['guide-index-card', { 'guide-index-card--featured': entry.slug === 'pi-durable' }]} data-kubai-trigger>
                   <div class="guide-index-card-body">
-                    <div class="guide-index-badges">
-                      <span class:list={['verification-pill', { 'verification-pill--tested': entry.tested }]}>
-                        {entry.tested ? (zh ? '已实测' : 'Tested') : (zh ? '源码 / 文档核验' : 'Source reviewed')}
-                      </span>
-                      {entry.resourceCount > 1 && (
-                        <span class="resource-count-pill">
-                          {zh ? `对比 ${entry.resourceCount} 个项目` : `${entry.resourceCount} projects compared`}
-                        </span>
-                      )}
-                      {entry.reviewedOn && <time datetime={entry.reviewedOn}>{entry.reviewedOn}</time>}
+                    <div class="guide-index-card-top">
+                      <KubaiIcon style="layered" name={visual.icon} size={28} tone={visual.tone} />
+                      <div class="guide-index-card-title">
+                        <div class="guide-index-badges">
+                          <span class:list={['verification-pill', { 'verification-pill--tested': entry.tested }]}>
+                            {entry.tested && <Icon name="shield-check" size={13} />}
+                            {entry.tested ? (zh ? '已实测' : 'Tested') : (zh ? '源码 / 文档核验' : 'Source reviewed')}
+                          </span>
+                          {entry.resourceCount > 1 && (
+                            <span class="resource-count-pill">
+                              {zh ? `对比 ${entry.resourceCount} 个项目` : `${entry.resourceCount} projects compared`}
+                            </span>
+                          )}
+                          {entry.reviewedOn && <time datetime={entry.reviewedOn}>{entry.reviewedOn}</time>}
+                        </div>
+                        <h3><a href={entry.href}>{entry.headline}</a></h3>
+                      </div>
                     </div>
-                    <h3><a href={entry.href}>{entry.headline}</a></h3>
                     <p>{entry.summary}</p>
                   </div>
-                  <a class="guide-index-cta" href={entry.href}>{group.cta}<span aria-hidden="true">↗</span></a>
+                  <a class="guide-index-cta" href={entry.href}><span>{group.cta}</span><span class="cta-icon" aria-hidden="true"><Icon name="arrow" size={14} /></span></a>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </section>
         ))}

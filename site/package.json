@@ -14,13 +14,14 @@
     "stats": "bun run scripts/update-stats.ts",
     "added": "bun run scripts/update-added.ts",
     "export-catalog": "bun run scripts/export-catalog.ts",
-    "test": "bun test tests/catalog.test.ts tests/directory.test.ts tests/directory-paths.test.ts tests/search-index.test.ts tests/stats.test.ts tests/added.test.ts tests/theme.test.ts tests/routes.test.ts tests/endpoint.test.ts tests/public-catalog.test.ts tests/talks.test.ts tests/structured-data.test.ts tests/review*.test.ts",
+    "test": "bun test tests/catalog.test.ts tests/directory.test.ts tests/directory-paths.test.ts tests/search-index.test.ts tests/stats.test.ts tests/added.test.ts tests/theme.test.ts tests/routes.test.ts tests/endpoint.test.ts tests/public-catalog.test.ts tests/talks.test.ts tests/structured-data.test.ts tests/review*.test.ts tests/kubai.test.ts",
     "test:rendered": "bun test tests/rendered.test.ts",
     "validate": "bun run test && bun run check && bun run build && bun run test:rendered"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
     "astro": "7.3.1",
+    "kubai-icons": "^0.29.0",
     "mdast-util-to-string": "4.0.0",
     "remark-parse": "11.0.0",
     "unified": "11.0.5"

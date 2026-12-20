@@ -20,7 +20,15 @@ button, summary { cursor: pointer; }
 button { color: inherit; }
 button:disabled { cursor: wait; }
 svg { flex-shrink: 0; }
-.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.i { fill: none; display: inline-block; }
+.kubai-icon { display: inline-block; flex-shrink: 0; pointer-events: none; }
+.kubai-duotone { --kd-b: var(--kubai-duo-tone); }
+.kubai-line { --kl-bg: var(--bg-surface); }
+[data-tone="emerald"] { color: var(--icon-emerald); }
+[data-tone="teal"] { color: var(--icon-teal); }
+[data-tone="sky"] { color: var(--icon-sky); }
+[data-tone="violet"] { color: var(--icon-violet); }
+[data-tone="rose"] { color: var(--icon-rose); }
 [hidden] { display: none !important; }
 :root[data-theme-switching] *,
 :root[data-theme-switching] *::before,
@@ -38,8 +46,8 @@ svg { flex-shrink: 0; }
 .brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-family: Georgia, serif; font-size: 1.55rem; line-height: 1; padding-bottom: 2px; }
 .brand-muted { color: var(--accent); }
 .header-nav { display: flex; align-items: center; gap: 6px; font-size: var(--text-base); font-weight: 500; color: var(--ink-secondary); }
-.header-nav a { position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 0 11px; border-radius: 6px; white-space: nowrap; }
-.header-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+.header-nav a { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 11px; border-radius: 6px; white-space: nowrap; }
+.header-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); --kubai-duo-tone: color-mix(in oklab, var(--accent) 34%, var(--accent-soft)); }
 .header-actions { display: flex; align-items: center; gap: 8px; font-size: var(--text-base); font-weight: 500; flex-shrink: 0; }
 .header-actions a,
 .theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; border-radius: 6px; }
@@ -77,7 +85,7 @@ h1 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.35rem); line-height: 1.15; lett
 .kind-tabs {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
   padding: 2px 0 8px;
@@ -86,13 +94,13 @@ h1 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.35rem); line-height: 1.15; lett
 .kind-tab {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   flex-shrink: 0;
-  min-height: 38px;
-  padding: 0 13px;
+  min-height: 36px;
+  padding: 0 11px;
   border-radius: 999px;
   border: 1px solid transparent;
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--ink-secondary);
   white-space: nowrap;
@@ -102,11 +110,19 @@ h1 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.35rem); line-height: 1.15; lett
   background: var(--accent);
   color: var(--accent-ink);
 }
+.kind-tab[aria-current="true"] .kubai-icon {
+  color: var(--accent-ink);
+  --kd-b: color-mix(in oklab, var(--accent-ink) 42%, var(--accent));
+}
 .kind-tab[aria-current="true"] .kind-tab-count { color: var(--accent-ink); opacity: .85; }
 .kind-tab[data-parent-active="true"] {
   background: var(--accent-soft);
   color: var(--accent);
   border-color: var(--accent-border);
+}
+.kind-tab[data-parent-active="true"] .kubai-icon {
+  color: var(--accent);
+  --kd-b: color-mix(in oklab, var(--accent) 34%, var(--accent-soft));
 }
 .kind-tab[data-parent-active="true"] .kind-tab-count { color: var(--accent); }
 
@@ -263,8 +279,8 @@ h1 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.35rem); line-height: 1.15; lett
 .copy-button[data-copied] { color: var(--accent); font-weight: 550; }
 .install-instructions { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-sm); font-weight: 500; color: var(--accent); min-height: 36px; }
 
-.empty-state { text-align: center; padding: 72px 24px; color: var(--ink-muted); border: 1px dashed var(--line); border-radius: 12px; margin-top: 8px; }
-.empty-state > svg { color: var(--ink-faint); }
+.empty-state { text-align: center; padding: 56px 24px; color: var(--ink-muted); border: 1px dashed var(--line); border-radius: 12px; margin-top: 8px; }
+.empty-state > .kubai-icon { display: block; margin-inline: auto; }
 .empty-state h3 { margin: 16px 0 8px; font-size: var(--text-lg); color: var(--ink-primary); }
 .empty-state p { font-size: var(--text-base); }
 .empty-state button { padding: 10px 16px; border-radius: 6px; border: 1px solid var(--accent-border); color: var(--accent); background: var(--accent-soft); margin-top: 8px; font-weight: 500; }

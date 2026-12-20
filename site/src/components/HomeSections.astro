@@ -1,9 +1,11 @@
 ---
 import DirectoryGuides from './DirectoryGuides.astro';
+import KubaiIcon from './KubaiIcon.astro';
 import ResourceCard from './ResourceCard.astro';
 import type { Locale } from '../lib/catalog';
 import type { homeSections } from '../lib/directory-data';
 import { directoryPath } from '../lib/directory-paths';
+import type { DuotoneIconName, KubaiTone } from '../lib/kubai-registry';
 
 interface Props {
   locale: Locale;
@@ -19,6 +21,12 @@ const labels = {
   themes: [zh ? '精选主题' : 'Featured themes', directoryPath(locale, 'themes')],
   clients: [zh ? '客户端与 SDK' : 'Clients & SDKs', directoryPath(locale, 'clients')],
 };
+const sectionIcons: Record<keyof typeof labels, { icon: DuotoneIconName; tone: KubaiTone }> = {
+  newest: { icon: 'sparkles', tone: 'emerald' },
+  popular: { icon: 'package', tone: 'sky' },
+  themes: { icon: 'paintbrush', tone: 'rose' },
+  clients: { icon: 'terminal', tone: 'violet' },
+};
 ---
 <div data-home-sections>
   {sections.map(({ id, resources }) => (
@@ -27,7 +35,10 @@ const labels = {
       {resources.length > 0 && (
         <section class="home-section" data-section={id} aria-labelledby={`heading-${id}`}>
           <header class="section-heading">
-            <h2 id={`heading-${id}`}>{labels[id][0]}</h2>
+            <h2 id={`heading-${id}`} data-kubai-trigger>
+              <KubaiIcon style="duotone" name={sectionIcons[id].icon} size={20} tone={sectionIcons[id].tone} />
+              <span>{labels[id][0]}</span>
+            </h2>
             <a href={labels[id][1]} aria-label={`${zh ? '查看全部' : 'View all'} ${labels[id][0]}`}>
               {zh ? '查看全部' : 'View all'} <span aria-hidden="true">→</span>
             </a>

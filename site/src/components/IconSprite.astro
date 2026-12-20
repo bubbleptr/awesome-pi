@@ -1,11 +1,14 @@
 ---
-import { iconPaths } from '../lib/icons';
+import { getSpriteData } from '../lib/icons';
+
+const { defsHtml, symbols } = getSpriteData();
 ---
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
   <defs>
-    {Object.entries(iconPaths).map(([name, path]) => (
+    {defsHtml && <Fragment set:html={defsHtml} />}
+    {symbols.map(({ name, bodyHtml }) => (
       <symbol id={`icon-${name}`} viewBox="0 0 24 24">
-        <path d={path} />
+        <Fragment set:html={bodyHtml} />
       </symbol>
     ))}
   </defs>

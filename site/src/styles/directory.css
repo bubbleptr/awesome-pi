@@ -23,6 +23,7 @@
 [data-directory] .kind-tab { padding-inline: 12px; }
 [data-surface="home"] .kind-tab { border-color: var(--line); min-height: 36px; }
 [data-surface="home"] .kind-tab:first-child { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+[data-surface="home"] .kind-tab:first-child .kubai-icon { color: var(--accent); --kd-b: color-mix(in oklab, var(--accent) 34%, var(--accent-soft)); }
 [data-surface="home"] .kind-tab:first-child .kind-tab-count { color: inherit; }
 [data-directory] .directory-toolbar { border-bottom: 0; }
 [data-surface="directory"] .directory-toolbar { border-bottom: 1px solid var(--line); }
@@ -40,6 +41,9 @@
   margin-bottom: 12px;
 }
 .section-heading h2, [data-home-sections] .guides-heading h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-size: var(--text-xl);
   letter-spacing: -.025em;
   line-height: 1.4;
