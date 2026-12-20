@@ -1,12 +1,15 @@
 ---
 import Analytics from './Analytics.astro';
 import HeadFonts from './HeadFonts.astro';
+import Icon from './Icon.astro';
 import JsonLd from './JsonLd.astro';
+import KubaiIcon from './KubaiIcon.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
 import ThemeInit from './ThemeInit.astro';
 import type { Locale } from '../lib/catalog';
 import { getEditorial } from '../lib/editorial';
+import { guideVisual } from '../lib/kubai-registry';
 import { routePath, type RouteKind } from '../lib/published-routes';
 import { talks, talkPath, timestamp, type Talk } from '../lib/talks';
 import { pageHeadline, talkGraph, talksIndexGraph } from '../lib/structured-data';
@@ -121,7 +124,7 @@ const schema = talk ? talkGraph({
     <SiteHeader locale={locale} active="talks" languageHref={talkPath(zh ? 'en' : 'zh', talk?.slug)} />
     <main id="content" class="page-shell talks-shell" data-interactions data-locale={locale} data-surface="talk">
       {talk ? <>
-        <a class="talk-back" href={talkPath(locale)}>← {zh ? '全部播客' : 'All conversations'}</a>
+        <a class="talk-back" href={talkPath(locale)}><Icon name="arrow-left" size={14} /><span>{zh ? '全部播客' : 'All conversations'}</span></a>
         <header class="talk-heading">
           <p class="eyebrow">{talk.series} <span aria-hidden="true">/</span> <time datetime={talk.date}>{date(talk.date)}</time></p>
           <h1>{talk.title[locale]}</h1>
@@ -141,25 +144,25 @@ const schema = talk ? talkGraph({
               </video>
             )}
             <div class="video-captions" data-video-captions hidden aria-hidden="true"><span lang={zh ? "zh-CN" : "en"}></span></div>
-            {!talk.youtube && <div class="caption-controls" data-caption-controls hidden><button type="button" data-captions-toggle aria-pressed="true">{zh ? '字幕' : 'Captions'}</button><button type="button" data-player-fullscreen aria-label={zh ? '切换全屏' : 'Toggle fullscreen'}>⛶</button></div>}
+            {!talk.youtube && <div class="caption-controls" data-caption-controls hidden><button type="button" data-captions-toggle aria-pressed="true"><Icon name="captions" size={14} /><span>{zh ? '字幕' : 'Captions'}</span></button><button type="button" data-player-fullscreen aria-label={zh ? '切换全屏' : 'Toggle fullscreen'}><Icon name="fullscreen" size={16} /></button></div>}
           </div>
-          <div class="talk-source"><span>{zh ? '来源' : 'Source'} <a href={talk.source} target="_blank" rel="noopener noreferrer">@pidotdev ↗</a>{talk.slug === 'harness-and-workflow' && <span> · Syntax.fm {zh ? '访谈剪辑' : 'interview excerpt'}</span>}</span><span class="talk-source-links">{talk.youtube && <span data-caption-controls hidden><button type="button" data-captions-toggle aria-pressed="true">{zh ? '字幕' : 'Captions'}</button></span>}<a href={talk.youtube ? `https://www.youtube.com/watch?v=${talk.youtube}` : talk.video} target="_blank" rel="noopener noreferrer">{talk.youtube ? (zh ? '在 YouTube 上观看' : 'Watch on YouTube') : (zh ? '打开原视频' : 'Open original video')} ↗</a></span></div>
+          <div class="talk-source"><span>{zh ? '来源' : 'Source'} <a href={talk.source} target="_blank" rel="noopener noreferrer">@pidotdev ↗</a>{talk.slug === 'harness-and-workflow' && <span> · Syntax.fm {zh ? '访谈剪辑' : 'interview excerpt'}</span>}</span><span class="talk-source-links">{talk.youtube && <span data-caption-controls hidden><button type="button" data-captions-toggle aria-pressed="true"><Icon name="captions" size={14} /><span>{zh ? '字幕' : 'Captions'}</span></button></span>}<a href={talk.youtube ? `https://www.youtube.com/watch?v=${talk.youtube}` : talk.video} target="_blank" rel="noopener noreferrer">{talk.youtube ? (zh ? '在 YouTube 上观看' : 'Watch on YouTube') : (zh ? '打开原视频' : 'Open original video')} ↗</a></span></div>
           <p class="talk-error" role="status" data-video-error hidden>{zh ? '视频暂时无法加载，请通过上方链接打开原视频或 X 原帖。' : 'The video could not load. Open the original video or the X post using the links above.'}</p>
           </div>
           <aside class="transcript-aside">
             <section class="transcript-panel" aria-labelledby="transcript-heading">
-              <div class="reading-heading"><h2 id="transcript-heading">{zh ? '滚动字幕' : 'Transcript'} <span>{zh ? "ZH" : "EN"}</span></h2><label class="follow-control"><input type="checkbox" data-follow checked />{zh ? '跟随播放' : 'Follow playback'}</label></div>
+              <div class="reading-heading"><h2 id="transcript-heading"><KubaiIcon style="duotone" name="notebook" size={18} tone="sky" /><span>{zh ? '滚动字幕' : 'Transcript'}</span> <span>{zh ? "ZH" : "EN"}</span></h2><label class="follow-control"><input type="checkbox" data-follow checked />{zh ? '跟随播放' : 'Follow playback'}</label></div>
               <div class="transcript-scroll" tabindex="0" role="region" aria-label={zh ? '中文字幕' : 'English transcript'}>
                 {talk.segments.map(segment => <button type="button" class="transcript-line" data-start={segment.start} data-end={segment.end}>
                   <span class="cue-time">{timestamp(segment.start)}</span><span lang={zh ? "zh-CN" : "en"}>{zh ? segment.zh : segment.text}</span>
                 </button>)}
               </div>
-              <a class="transcript-download" href={`${zh ? "/zh" : ""}/talks/${talk.slug}.vtt`} download>{zh ? '下载字幕 .vtt ↓' : 'Download captions .vtt ↓'}</a>
+              <a class="transcript-download" href={`${zh ? "/zh" : ""}/talks/${talk.slug}.vtt`} download><Icon name="download" size={14} /><span>{zh ? '下载字幕 .vtt' : 'Download captions .vtt'}</span></a>
             </section>
           </aside>
           </div>
             <section class="summary-panel" aria-labelledby="summary-heading">
-              <div class="reading-heading"><h2 id="summary-heading">{zh ? 'AI 总结' : 'AI summary'}</h2><span class="summary-label">{zh ? '阅读要点' : 'Reading notes'}</span></div>
+              <div class="reading-heading"><h2 id="summary-heading"><KubaiIcon style="duotone" name="sparkles" size={18} tone="violet" /><span>{zh ? 'AI 总结' : 'AI summary'}</span></h2><span class="summary-label">{zh ? '阅读要点' : 'Reading notes'}</span></div>
               <p class="reading-note">{zh ? '根据本期转写整理；点击时间戳回听原话。' : 'Based on this transcript. Use timestamps to check the original discussion.'}</p>
               <ol class="summary-list">{talk.summary[locale].map(point => <li><button type="button" class="summary-time" data-seek={point.start} aria-label={`${zh ? '跳转到' : 'Seek to'} ${timestamp(point.start)}`}>{timestamp(point.start)} ↗</button><h3>{point.title}</h3><p>{point.text}</p></li>)}</ol>
             </section>
@@ -171,22 +174,44 @@ const schema = talk ? talkGraph({
               <a href={`${base}guides/`}>{zh ? '全部指南' : 'All guides'} →</a>
             </div>
             <div class="talk-guides-grid">
-              {relatedGuides.map(guide => (
-                <a class="talk-guide-card" data-guide={guide.slug} data-placement="talk_related" href={guide.href}>
-                  <span class="talk-guide-kicker">{guide.label}</span>
-                  <strong>{guide.title} ↗</strong>
+              {relatedGuides.map(guide => {
+                const visual = guideVisual(guide.slug);
+                return (
+                <a class="talk-guide-card" data-guide={guide.slug} data-placement="talk_related" data-kubai-trigger href={guide.href}>
+                  <div class="talk-guide-top">
+                    <KubaiIcon style="layered" name={visual.icon} size={24} tone={visual.tone} />
+                    <div>
+                      <span class="talk-guide-kicker">{guide.label}</span>
+                      <strong>{guide.title} ↗</strong>
+                    </div>
+                  </div>
                   <p>{guide.description}</p>
                 </a>
-              ))}
+                );
+              })}
             </div>
           </section>
         )}
         <section class="more-talks"><h2>{zh ? '继续听' : 'Keep listening'}</h2><div class="talk-related">{talks.filter(item => item.slug !== talk.slug).map(item => <a href={talkPath(locale, item.slug)}><span>{date(item.date)} · {timestamp(item.duration)}</span><strong>{item.title[locale]} →</strong></a>)}</div></section>
       </> : <>
-        <section class="talks-intro"><p class="eyebrow">PI CONVERSATIONS</p><h1>{heading}</h1><p>{zh ? '从 harness 到工作方式，从代码质量到模型变化。听 Mario 和 Armin 聊聊他们正在思考的问题。' : 'From harnesses and workflows to code quality and changing models. Listen to what Mario and Armin are thinking about.'}</p><div class="collection-meta"><span>{zh ? '5 期播客' : '5 conversations'}</span><span>{zh ? '约 74 分钟' : 'About 74 minutes'}</span><span>{zh ? '中文字幕 · AI 总结' : 'English transcripts · AI summaries'}</span></div></section>
+        <section class="talks-intro" data-kubai-trigger>
+          <div class="talks-intro-head">
+            <KubaiIcon style="layered" name="podcast" size={38} tone="rose" />
+            <div>
+              <p class="eyebrow">PI CONVERSATIONS</p>
+              <h1>{heading}</h1>
+            </div>
+          </div>
+          <p>{zh ? '从 harness 到工作方式，从代码质量到模型变化。听 Mario 和 Armin 聊聊他们正在思考的问题。' : 'From harnesses and workflows to code quality and changing models. Listen to what Mario and Armin are thinking about.'}</p>
+          <div class="collection-meta">
+            <span><Icon name="play" size={13} />{zh ? '5 期播客' : '5 conversations'}</span>
+            <span><Icon name="clock" size={13} />{zh ? '约 74 分钟' : 'About 74 minutes'}</span>
+            <span><Icon name="captions" size={13} />{zh ? '中文字幕 · AI 总结' : 'English transcripts · AI summaries'}</span>
+          </div>
+        </section>
         <div class="talk-list">{talks.map((item, index) => <article class="talk-card">
-          <a class="talk-cover" href={talkPath(locale, item.slug)} aria-label={`${zh ? '观看' : 'Watch'}: ${item.title[locale]}`}><img src={item.poster} alt="" width="960" height={item.portrait ? '1704' : '540'} loading={index === 0 ? 'eager' : 'lazy'} /><span class="cover-play" aria-hidden="true">▶</span><span class="cover-duration">{timestamp(item.duration)}</span></a>
-          <div class="talk-card-copy"><p class="talk-card-date"><time datetime={item.date}>{date(item.date)}</time> · {item.series}</p><h2><a href={talkPath(locale, item.slug)}>{item.title[locale]}</a></h2><p>{item.summary[locale][0]?.text}</p><div class="talk-tags">{item.tags.map(tag => <span>{tag}</span>)}</div><a class="talk-watch" href={talkPath(locale, item.slug)}>{zh ? '观看播客' : 'Watch conversation'} →</a></div>
+          <a class="talk-cover" href={talkPath(locale, item.slug)} aria-label={`${zh ? '观看' : 'Watch'}: ${item.title[locale]}`}><img src={item.poster} alt="" width="960" height={item.portrait ? '1704' : '540'} loading={index === 0 ? 'eager' : 'lazy'} /><span class="cover-play" aria-hidden="true"><Icon name="play" size={18} /></span><span class="cover-duration">{timestamp(item.duration)}</span></a>
+          <div class="talk-card-copy"><p class="talk-card-date"><time datetime={item.date}>{date(item.date)}</time> · {item.series}</p><h2><a href={talkPath(locale, item.slug)}>{item.title[locale]}</a></h2><p>{item.summary[locale][0]?.text}</p><div class="talk-tags">{item.tags.map(tag => <span>{tag}</span>)}</div><a class="talk-watch" href={talkPath(locale, item.slug)}><span>{zh ? '观看播客' : 'Watch conversation'}</span><Icon name="arrow-right" size={14} /></a></div>
         </article>)}</div>
       </>}
       <SiteFooter locale={locale}>

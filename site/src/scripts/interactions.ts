@@ -23,6 +23,9 @@ export function initializeInteractions(document: Document, window: Window): void
     const button = target.closest<HTMLButtonElement>('[data-copy]');
     if (button) {
       const label = button.querySelector<HTMLElement>('[data-copy-label]');
+      const iconUse = button.querySelector<SVGUseElement>('svg use');
+      const iconHref = iconUse?.getAttribute('href');
+      const originalIconHref = iconHref === '#icon-copy' || iconHref === '#icon-check' ? '#icon-copy' : iconHref;
       const originalLabel = label?.textContent ?? t.copy;
       button.disabled = true;
       try {
@@ -34,10 +37,12 @@ export function initializeInteractions(document: Document, window: Window): void
         button.disabled = false;
       }
       if (label) label.textContent = t.copied;
+      if (iconUse && originalIconHref === '#icon-copy') iconUse.setAttribute('href', '#icon-check');
       announceCopy(button.dataset.package ? t.copiedStatus : (locale === 'zh' ? '已复制。' : 'Copied.'));
       button.dataset.copied = 'true';
       window.setTimeout(() => {
         if (label) label.textContent = originalLabel;
+        if (iconUse && originalIconHref) iconUse.setAttribute('href', originalIconHref);
         delete button.dataset.copied;
       }, 1800);
       if (button.dataset.package) {
