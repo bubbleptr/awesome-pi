@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 157,
+      "count": 158,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -96,7 +96,7 @@
       "name": "Security & Permission",
       "nameZh": "安全与权限",
       "kind": "packages",
-      "count": 17,
+      "count": 18,
       "piindexUrl": "https://piindex.dev/?category=security-permission",
       "guideUrl": null
     },
@@ -2337,6 +2337,37 @@
       "weeklyTrendPercent": 182,
       "piindexUrl": "https://piindex.dev/?q=pi-verdict",
       "directoryUrl": "https://piindex.dev/?q=pi-verdict",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "gagansd-pi-automode-0b7e1205",
+      "name": "@gagansd/pi-automode",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Checks tool calls against command and path rules, with local approvals and optional model review. This beta is off by default. Enable it with /automode on. Approved commands run with your full user permissions. Requires macOS or Linux, Pi 1.0+, and Node 22.19+. By GaganSD. MIT."
+        ],
+        "zh": [
+          "按命令和路径规则检查工具调用，支持本地审批和可选的模型审核。测试版默认关闭，用 /automode on 启用。获准命令以当前用户的完整权限运行。仅支持 macOS 和 Linux，需 Pi 1.0+ 和 Node 22.19+。作者：GaganSD。MIT。"
+        ]
+      },
+      "categories": [
+        "security-permission"
+      ],
+      "searchText": " @gagansd/pi-automode Checks tool calls against command and path rules, with local approvals and optional model review. This beta is off by default. Enable it with /automode on. Approved commands run with your full user permissions. Requires macOS or Linux, Pi 1.0+, and Node 22.19+. By GaganSD. MIT. 按命令和路径规则检查工具调用，支持本地审批和可选的模型审核。测试版默认关闭，用 /automode on 启用。获准命令以当前用户的完整权限运行。仅支持 macOS 和 Linux，需 Pi 1.0+ 和 Node 22.19+。作者：GaganSD。MIT。 Security & Permission packages pi install npm:@gagansd/pi-automode 安全与权限",
+      "projectUrl": "https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-automode",
+      "repoUrl": "https://github.com/GaganSD/coding-agent-toolkit",
+      "npmPackage": "@gagansd/pi-automode",
+      "npmUrl": "https://www.npmjs.com/package/@gagansd/pi-automode",
+      "install": "pi install npm:@gagansd/pi-automode",
+      "stars": 104,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-automode",
+      "directoryUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-automode",
       "guideUrl": null,
       "guides": []
     },
