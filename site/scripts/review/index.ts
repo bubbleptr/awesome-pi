@@ -3,7 +3,10 @@ import { appendFileSync } from 'node:fs';
 import { fingerprint } from '../../src/lib/curation';
 import { loadPublishedCatalog } from '../../src/lib/published-routes';
 import { loadStats } from '../../src/lib/stats';
-import { reviewWithAI } from './ai';
+import { assess, inspect, type Proposal } from './advisory';
+import { adviseWithAI, alternatives, enabled, reviewWithAI } from './ai';
+import { discover, DiscoveryError } from './discover';
+import { loadSource } from './source';
 import { extractCandidate } from './candidate';
 import { generatedIssues, git, readProposal } from './inputs';
 import { collectMetadata, type Metadata } from './metadata';
@@ -43,18 +46,62 @@ async function readReviews(): Promise<Review[] | null> {
   } catch { return null; }
 }
 
-function publish(summary: string, tier: string, points?: number, digest = '') {
+function publish(summary: string, tier: 'review' | 'listed' | 'featured', points?: number, digest = '', advice = '') {
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
   else console.log(summary);
   if (process.env.GITHUB_OUTPUT) {
-    appendFileSync(process.env.GITHUB_OUTPUT, `tier=${tier}\npoints=${points ?? ''}\nreviews=${digest}\n`);
+    appendFileSync(process.env.GITHUB_OUTPUT, `tier=${tier}\npoints=${points ?? ''}\nreviews=${digest}\nadvice=${advice}\n`);
   }
+}
+
+const options = {
+  mode: process.env.CATALOG_AI_MODE, recheck: process.env.CATALOG_RECHECK === 'true',
+  key: process.env.CATALOG_DEEPSEEK_API_KEY,
+};
+
+// Advisory results have no approval digest or path to integration. Only fixed
+// labels and numeric scores may reach workflow outputs and commit statuses.
+async function advise(head: string, proposal: Proposal, issues: string[], strict?: {
+  meta: Metadata; points: number; ai: Awaited<ReturnType<typeof reviewWithAI>> | null;
+}) {
+  const { repo, resource, pkg } = proposal;
+  const catalog = loadPublishedCatalog().resources;
+  const { meta, evidence } = await inspect(proposal, strict?.meta);
+  const ai = strict?.ai ?? (evidence && !evidence.archived && enabled(options)
+    ? await adviseWithAI(proposal, evidence, catalog, options) : null);
+  const { advice, action, kind, total, table } = assess(proposal, evidence, meta, catalog, ai?.action);
+  const peers = alternatives(resource, catalog).slice(0, 3);
+  const upstream = 'https://github.com/' + repo + (evidence ? '/tree/' + evidence.sha : '');
+  const notes = [
+    '## ' + advice + ' · 资料分 ' + total + '/100 · ' + kind,
+    '**' + action + '** · [' + repo + '](' + upstream + ')' + (meta?.version ? ' · npm ' + meta.version : ''),
+    table,
+    '资料分衡量可查证的信息完整度，仅用于排序。未运行项目，不抵扣正式审核要求。',
+    evidence?.truncated ? '文档较长，本次核对开头节选。缺少证据可能是因为相关信息位于节选之外。' : '',
+    peers.length ? '同类项目 · ' + peers.map(p => '`' + p.name + '`').join('、') : '没有找到同类对照项。',
+    meta ? popularity(catalog, loadStats(), meta) : 'GitHub Star ' + (evidence?.stars ?? '未知') + ' · 无 npm 下载指标。热度不计分。',
+    ai?.summary || (enabled(options) ? '缺少可核实的公开材料，未请求模型。' : '本次未启用模型，依据公开资料评分。'),
+    '### 合并前需要处理',
+    issues.map(x => '- ' + x).join('\n'),
+    strict ? '正式审核分 ' + strict.points + '/100。普通收录需至少 65 分并满足全部硬性条件。'
+      : pkg ? '自动合并需在 Packages 对应分类新增同一个包名、仓库根地址、纯文本描述和安装命令。'
+        : '此类项目支持独立评估，自动合并仅支持符合条件的 npm 扩展。',
+    '投稿提交 `' + head + '`',
+  ];
+  publish(notes.filter(Boolean).join('\n\n'), 'review', strict?.points ?? total, '', advice + ' · ' + total + '/100 · ' + action);
 }
 
 async function review(head: string) {
   const base = process.env.BASE_SHA ?? git('rev-parse', 'HEAD').trim();
-  const { baseText, next, files } = readProposal(base, head);
-  const proposal = extractCandidate(baseText, next);
+  let input, proposal;
+  try {
+    input = readProposal(base, head);
+    proposal = extractCandidate(input.baseText, input.next);
+  } catch {
+    const candidate = discover(base, head);
+    return advise(head, candidate, candidate.issues);
+  }
+  const { next, files } = input;
   const { resource, pkg, repo } = proposal;
   const [meta, reviews] = await Promise.all([collectMetadata(pkg, repo), readReviews()]);
   const trusted = process.env.CATALOG_REVIEWER_IDS?.split(',').map(Number).filter(id => Number.isSafeInteger(id) && id > 0) ?? [];
@@ -65,18 +112,19 @@ async function review(head: string) {
   const blockers = generatedIssues(next, resource, files);
   if (!reviews && process.env.PR_NUMBER) blockers.push('未取得完整的 PR 审核记录，请人工复核。');
   if (reviews && decisions(reviews).some(r => r.state === 'CHANGES_REQUESTED')) blockers.push('仍有审核意见要求修改。');
-  // Only spend on otherwise eligible proposals. Human evidence takes precedence.
+  // Only the original strict path, with complete source, may earn credit.
   const eligible = !initial.reviewed && !blockers.length && score(resource, meta, { reviewed: true }).tier === 'listed';
-  const ai = eligible ? await reviewWithAI(proposal, meta, resources, {
-    mode: process.env.CATALOG_AI_MODE, recheck: process.env.CATALOG_RECHECK === 'true',
-    key: process.env.CATALOG_DEEPSEEK_API_KEY,
-  }) : null;
+  const source = eligible && enabled(options) && options.key ? await loadSource(repo, pkg, meta) : null;
+  const ai = source ? await reviewWithAI(proposal, meta, resources, { ...options, load: async () => source }) : null;
   const rating = ai?.credit ? score(resource, meta, { reviewed: true }) : initial;
   blockers.push(...rating.blockers);
+  if (blockers.length || rating.tier === 'review') {
+    return advise(head, proposal, blockers, { meta, points: rating.total, ai });
+  }
   const digest = reviews ? createHash('sha256').update(JSON.stringify(reviews.map(r =>
     [r.user.id, r.state, r.commit_id, r.body]))).digest('hex') : '';
-  const tier = blockers.length ? 'review' : rating.tier;
-  const result = tier === 'review' ? '待核验' : tier === 'featured' ? '精选推荐' : '普通收录';
+  const tier = rating.tier;
+  const result = tier === 'featured' ? '精选推荐' : '普通收录';
   const notes = [
     '## ' + result + ' · ' + rating.total + '/100',
     '`' + pkg + '` · npm ' + (meta.version ?? '未知') + ' · [源码](https://github.com/' + repo
@@ -85,9 +133,8 @@ async function review(head: string) {
     popularity(resources, loadStats(), meta),
     ...(ai?.summary ? [ai.summary] : []),
     ...(ai?.credit ? ['AI 静态核验增加 25 分。功能增量 10、安装说明 5、使用边界 10。未独立运行插件。'] : []),
-    '### ' + (blockers.length ? '需要处理' : '下一步'),
-    blockers.length ? blockers.map(x => '- ' + x).join('\n') :
-      '满足内容门槛。合并还取决于仓库开关、最新提交、站点与 MCP 检查，以及分支保护。',
+    '### 下一步',
+    '满足内容门槛。合并还取决于仓库开关、最新提交、站点与 MCP 检查，以及分支保护。',
     rating.featured ? '已核验版本的独立实测记录见目录卡片。' :
       '精选需至少 80 分，并有对应版本的集成测试、通过检查和独立实测记录。热度和自荐不计分。',
     'PR `' + head + '` · 发布提交 `' + (meta.gitHead ?? '未知') + '`\n\n条目指纹 `' + fingerprint(resource) + '`',
@@ -98,9 +145,11 @@ async function review(head: string) {
 if (import.meta.main) {
   try { await review(process.env.HEAD_SHA ?? process.argv[2] ?? ''); }
   catch (error) {
-    // Parser diagnostics can contain contributor text. Never use those as
-    // workflow outputs, annotations, executable commands or raw Markdown.
-    const msg = error instanceof Error && !('status' in error) ? error.message : 'Could not read the proposal safely.';
-    publish('## 转人工审查 · 未打分\n\n    ' + msg.slice(0, 350).replace(/[\p{C}\p{Zl}\p{Zp}]/gu, ' '), 'review');
+    if (!(error instanceof DiscoveryError)) {
+      console.error('未能完成目录评估。请检查工作流依赖和 Git 数据。');
+      process.exitCode = 1;
+    } else {
+      publish('## 请修改投稿\n\n' + error.message, 'review', undefined, '', '请修改投稿 · ' + error.action);
+    }
   }
 }

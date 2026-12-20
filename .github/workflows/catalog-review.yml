@@ -27,6 +27,7 @@ jobs:
       reviews: ${{ steps.review.outputs.reviews }}
       tier: ${{ steps.review.outputs.tier }}
       points: ${{ steps.review.outputs.points }}
+      advice: ${{ steps.review.outputs.advice }}
     steps:
       # Older PRs can report a base.sha that predates the reviewer. Resolve
       # trusted main once and pin both scoring and integration to that commit.
@@ -35,6 +36,8 @@ jobs:
         id: base
         with:
           ref: refs/heads/main
+          # Find the fork point of older submissions without checking out a PR.
+          fetch-depth: 0
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
@@ -99,6 +102,7 @@ jobs:
           TIER: ${{ needs.score.outputs.tier }}
           CHECKS: ${{ needs.score.result }}
           POINTS: ${{ needs.score.outputs.points }}
+          ADVICE: ${{ needs.score.outputs.advice }}
         run: |
           state=success
           case "$TIER" in
@@ -106,13 +110,35 @@ jobs:
             featured) text="精选推荐 · $POINTS/100" ;;
             review)
               state=failure
-              if [ -n "$POINTS" ]; then text="待核验 · $POINTS/100"; else text="转人工审查 · 未打分"; fi ;;
+              text="${ADVICE:-请修改投稿 · 检查投稿格式和差异}" ;;
             *) state=error; text="核验未完成" ;;
           esac
           if [ "$CHECKS" != success ]; then state=error; text="核验未完成"; fi
           gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" \
             -f context='Pi Index / catalog' -f state="$state" -f description="$text · 查看核验明细" \
             -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+  queue:
+    needs: [score, report]
+    if: always() && !cancelled() && needs.report.result == 'success' && needs.score.outputs.base_sha != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.score.outputs.base_sha }}
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.12
+      - name: Summarize open submissions at their latest commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bun site/scripts/review/queue.ts
 
   integrate:
     needs: [score, report]

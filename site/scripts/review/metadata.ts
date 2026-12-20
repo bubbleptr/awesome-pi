@@ -18,7 +18,7 @@ const versionPattern = /^\d+\.\d+\.\d+(?:-[\w.-]+)?(?:\+[\w.-]+)?$/;
 const maxBytes = 4 * 1024 * 1024;
 
 // Limit decoded bytes as well as the advertised size, including for compressed responses.
-async function readJson(request: Fetch, url: string, extra: Record<string, string> = {}): Promise<Json | null> {
+export async function readJson(request: Fetch, url: string, extra: Record<string, string> = {}): Promise<Json | null> {
   try {
     const response = await request(url, {
       headers: { 'User-Agent': 'awesome-pi-review', ...extra },
@@ -87,7 +87,7 @@ async function downloadStats(request: Fetch, pkg: string) {
   return stats;
 }
 
-function ciStatus(data: Json | null, sha: string): Metadata['ci'] {
+export function ciStatus(data: Json | null, sha: string): Metadata['ci'] {
   if (!Array.isArray(data?.workflow_runs)) return 'unknown';
   const runs = data.workflow_runs.filter(run => run?.event === 'push' && run.head_sha === sha);
   if (runs.some(run => ['failure', 'timed_out', 'startup_failure'].includes(run.conclusion))) return 'failed';
