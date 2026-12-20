@@ -38,8 +38,8 @@ export function score(resource: Resource, meta: Metadata, options: {
   if (meta.ci !== 'passed') blockers.push(meta.ci === 'failed' ? '上游发布提交的 CI 失败，需复查影响。' : '未确认发布提交的上游 CI 已通过。');
   if (!reviewed) blockers.push('需独立核实 Pi 接入、功能增量、安装及权限和费用边界。');
   if (record && !proof) blockers.push('既有核验对应其他版本或提交，需重新核验。');
-  if (total < 65) blockers.push('低于自动收录的 65 分门槛，转人工核验。');
-  const tier = blockers.length ? 'review' : featured && total >= 80 ? 'featured' : 'listed';
+  if (total < 65) blockers.push('正式审核分不足 65 分，请补充上述缺失证据。');
+  const tier: 'review' | 'featured' | 'listed' = blockers.length ? 'review' : featured && total >= 80 ? 'featured' : 'listed';
   return { total, parts, blockers, tier, proof, reviewed, featured };
 }
 

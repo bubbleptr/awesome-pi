@@ -41,6 +41,13 @@ const options = {
 const run = (o: Parameters<typeof reviewWithAI>[3] = {}) => reviewWithAI(proposal, meta, catalog, { ...options, ...o });
 
 describe('optional catalog AI review', () => {
+  test('rejects quotes cut from an install command for a different package or version', async () => {
+    for (const suffix of ['-extra', '@next', '/submodule']) {
+      const readme = source.readme.replace(proposal.resource.install!, proposal.resource.install! + suffix);
+      expect((await run({ load: async () => ({ ...source, readme }) })).credit).toBeFalse();
+    }
+  });
+
   test('disabled, missing credentials, and unlabeled pilot never submit source', async () => {
     let calls = 0;
     for (const extra of [{ mode: undefined }, { mode: 'other' }, { mode: 'pilot' }, { key: '' }]) {
