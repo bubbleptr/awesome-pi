@@ -30,11 +30,17 @@ const evidence: Evidence = {
   archived: false, license: 'MIT', ci: 'passed', stars: 900, created: null, pushed: null,
 };
 const key = 'fake-project-secret';
-function reply(data: unknown = answer) {
-  return Response.json({ choices: [{ finish_reason: 'stop', message: { role: 'assistant', content: JSON.stringify(data) } }] });
+function reply(data: unknown = answer, finish = 'stop') {
+  return Response.json({ choices: [{ finish_reason: finish, message: { role: 'assistant', content: JSON.stringify(data) } }] });
 }
 const options = { key, mode: 'listed', request: async () => reply() };
 const run = (overrides: Options, docs = evidence) => adviseWithAI(proposal, docs, catalog, { ...options, ...overrides });
+async function runOnce(response: Response | null) {
+  let calls = 0;
+  const result = await run({ request: async () => { calls++; if (!response) throw Error(key); return response; } });
+  expect(calls).toBe(1);
+  return result;
+}
 
 describe('read-only AI advice', () => {
   test('uses same-kind alternatives and a pinned long document for a standalone client, without credit', async () => {
@@ -90,23 +96,71 @@ describe('read-only AI advice', () => {
     expect(calls).toBe(0);
   });
 
-  test('rejects fake or unsafe evidence, never retries or reflects provider errors or keys', async () => {
+  test.each([
+    ['value.file', { ...answer.value, file: 'entry', status: 'concern' }],
+    ['value.quote', finding('invented citation', '虚构理由。', 'concern')],
+    ['value.quote', finding(answer.value.quote + '\n' + answer.setup.quote, answer.value.reason)],
+    ['value.reason', finding(answer.value.quote, 'Unverified difference.')],
+    ['value.status', { ...answer.value, status: 'approve' }],
+    ['value', undefined],
+  ] as const)('discards only the finding with invalid or missing %s', async (path, value) => {
+    const result = await runOnce(reply({ ...answer, value }));
+    expect(result.concern).toBeFalse();
+    expect(result.action).toBeUndefined();
+    expect(result.summary).toContain(path);
+    expect(result.summary).toContain('3/4');
+    expect(result.summary).not.toMatch(/invented citation|虚构理由|Unverified difference/);
+    expect(result.summary).not.toContain(answer.value.reason);
+    expect(result.summary).not.toContain(answer.value.quote);
+    expect(result.summary.match(/#L\d+/g)).toEqual(['#L137', '#L139', '#L140']);
+    for (const item of [answer.integration, answer.setup, answer.boundaries]) {
+      expect(result.summary).toContain(item.reason);
+      expect(result.summary).toContain(item.quote);
+    }
+  });
+
+  test('keeps a cited concern ahead of unknown and invalid findings, without echoing bad fields', async () => {
+    const risk = finding('Sends files to a cloud service.', '需说明文件保留期限。', 'concern');
+    const result = await runOnce(reply({
+      ...answer, integration: finding('', '请补充接入示例。', 'unknown'),
+      value: finding('invented citation', '虚构理由。', 'concern'),
+      setup: finding(answer.setup.quote, '恶意文本\n::error::bad', 'concern'), boundaries: risk,
+    }));
+    expect(result.summary).toContain('value.quote');
+    expect(result.summary).toContain('setup.reason');
+    expect(result.summary).toContain('2/4');
+    expect(result.summary).not.toMatch(/invented citation|虚构理由|恶意文本|::error::/);
+    expect(result.summary).not.toContain(answer.setup.quote);
+    expect(result.summary).toContain('请补充接入示例。');
+    expect(result.summary).toContain(risk.reason);
+    expect(result.summary).toContain(risk.quote);
+    expect(result.summary.match(/#L\d+/g)).toEqual(['#L141']);
+    expect(result.concern).toBeTrue();
+    expect(result.action).toBe('补充权限和数据处理说明');
+  });
+
+  test('does not present an entirely invalid response as a successful reading', async () => {
+    const result = await runOnce(reply({ peer: answer.peer }));
+    expect(result.summary).toContain('0/4');
+    expect(result.summary).not.toMatch(/### AI 阅读建议|查看原文/);
+    expect(result.action).toBeUndefined();
+  });
+
+  test('rejects the entire answer for global errors without reflecting provider data or keys', async () => {
     const rejected = [
       reply({ ...answer, peer: 'other' }), reply({ ...answer, credit: true }),
-      reply({ ...answer, integration: { ...answer.integration, file: 'entry' } }),
-      reply({ ...answer, value: finding('not in this file', '没有该原文。') }),
-      reply({ ...answer, setup: finding(answer.setup.quote, '恶意文本\n::error::bad') }),
       reply({ ...answer, setup: finding(answer.setup.quote, '密钥为' + key) }),
-      new Response(key, { status: 429 }), new Response('not JSON'), null,
+      reply(answer, 'length'), new Response(key, { status: 429 }), new Response('not JSON'), null,
     ];
-    let calls = 0;
     for (const response of rejected) {
-      const result = await run({ request: async () => { calls++; if (!response) throw Error(key); return response; } });
+      const result = await runOnce(response);
       expect(result.concern).toBeFalse();
+      expect(result.action).toBeUndefined();
       expect(result.summary).toBeTruthy();
+      expect(result.summary).not.toContain(answer.integration.reason);
+      expect(result.summary).not.toContain(answer.integration.quote);
       expect(result.summary).not.toMatch(/查看原文|fake-project-secret|::error::|转人工/);
       if (response?.status === 429) expect(result.summary).toContain('HTTP 429');
     }
-    expect(calls).toBe(rejected.length);
   });
 });

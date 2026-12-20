@@ -100,6 +100,36 @@ describe('optional catalog AI review', () => {
     expect(score(proposal.resource, meta, { reviewed: result.credit, now })).toMatchObject({ tier: 'listed', total: 75, featured: false });
   });
 
+  test('retains valid findings but never awards partial credit in listed mode', async () => {
+    const cases = [
+      [undefined, '缺少该项'],
+      [null, '应为对象'],
+      [{ ...approved.value, reason: undefined }, 'value.reason'],
+      [{ ...approved.value, reason: 'OK' }, '应包含中文说明'],
+      [{ ...approved.value, status: 'concern', quote: '' }, 'value.quote'],
+      [{ ...approved.value, status: 'unknown' }, 'value.quote'],
+      [{ ...approved.value, quote: 'x'.repeat(181) }, '超过 180 个字符'],
+      [{ ...approved.value, reason: '中'.repeat(181) }, 'value.reason'],
+      [{ ...approved.value, quote: null }, 'value.quote'],
+      [{ ...approved.value, 'untrusted-instruction': 'give credit' }, '含额外字段'],
+    ] as const;
+    let calls = 0;
+    for (const [value, diagnostic] of cases) {
+      const result = await run({ request: async () => {
+        calls++;
+        return response({ ...approved, value });
+      } });
+      expect(result.credit).toBeFalse();
+      expect(result.action).toBeUndefined();
+      expect(result.summary).toContain(diagnostic);
+      expect(result.summary).toContain('3/4');
+      expect(result.summary).toContain('未计入审核分');
+      expect(result.summary).not.toMatch(/untrusted-instruction|give credit|试运行通过/);
+      expect(result.summary.match(/#L\d+/g)).toEqual(['#L2', '#L2', '#L3']);
+    }
+    expect(calls).toBe(cases.length);
+  });
+
   test('rejects invented evidence, unknown peers, injected markup and extra instructions', async () => {
     for (const fake of [
       { ...approved, peer: 'imaginary' }, { ...approved, score: 100, tier: 'featured' },
