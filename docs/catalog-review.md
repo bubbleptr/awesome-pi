@@ -6,6 +6,14 @@
 
 ## 投稿人会看到什么
 
+目标为 `main` 且改动 `README.md` 或 `README.en.md` 的 PR，在新建、重开、草稿转正式、推送新提交或添加 `catalog-recheck` 标签时触发 **Catalog review**。`github-actions[bot]` 在 PR 对话中发布一条中英双语评论，复评时更新同一条。编辑评论不保证触发 GitHub 通知。
+
+评论列出结论、具体问题、修改建议，并链接到本次提交和 Actions 明细。已评分时显示资料分，适用时另列正式分。因格式问题或工作流失败未能评分时，不显示分数。评论不改变评分或合并规则。
+
+旧投稿要等到下次触发 **Catalog review** 才会收到评论。工作流跳过过期结果、草稿、已关闭或已改投其他分支的 PR。批量复评和本地运行都不发评论。
+
+### 批量复评和队列
+
 审核规则合入 `main` 时，[Catalog backlog](https://github.com/bubbleptr/awesome-pi/actions/workflows/catalog-backlog.yml) 会自动复评积压的非草稿目录投稿。打开运行摘要，先看按建议分组的总表，再按需查看分项和来源。也可手动运行该工作流，或在有完整历史的可信主分支副本中用 `cd site && bun run review:backlog` 获取同样的报告。批量复评只看目标为 `main` 且前五个改动文件中含目录 README 的 PR，不调用模型、不写入提交状态、不合并投稿。
 
 打开 **Actions → Catalog review**，在一次已完成的运行摘要中查看开放 PR 队列。表格按建议分组，组内按分数降序排列，附上简短原因、应补的材料和报告链接。每条结果都对应 PR 当前提交。队列只读取 GitHub 已有状态，旧报告不会自动更新。可在已登录 `gh` 的本地运行 `cd site && bun run review:queue` 获取最新快照。
@@ -89,6 +97,8 @@
 公开仓库默认[限制 `pull_request_target`](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target)。如果运行显示 `startup_failure`，且注释明确提示事件被拦截，在 **Settings → Actions → Policies** 中为 `.github/workflows/catalog-review.yml` 单独配置生效的事件策略，允许 `pull_request_target`。
 
 评分以任务启动时检出的 `main` 提交为准。旧投稿即使早于评分脚本，也能使用当前规则。分支落后时仍可得到资料分和模型建议，合并前必须同步主分支。工作流更新后，移除再添加 `catalog-recheck` 可触发新版工作流。
+
+独立的 `feedback` 任务仅使用 `contents: read`、`pull-requests: read` 和 `issues: write` 权限。它只检出可信的主分支代码，不接收模型密钥。评论使用预设文案，不转贴模型回复或用户内容，也不 @ 任何人。
 
 1. 工作流合入默认分支后，先保留报告模式，查看真实通过率、误拒和缺证原因。仅在支持公开读取 PR 引用的公开仓库中使用。工作流对未通过的投稿报告失败状态，保留人工审核通道时不要将此状态设为所有 PR 的必需检查。
 2. 配置可信审核来源。新增正式审核后，由审核应用或维护者添加 `catalog-recheck` 标签触发复评，或重跑本次工作流。单独提交 APPROVE 不触发 `pull_request_target`。新提交、重开和草稿转正式都会重新核验。落后于主分支时先同步基线。

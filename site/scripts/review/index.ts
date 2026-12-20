@@ -6,6 +6,7 @@ import { loadStats } from '../../src/lib/stats';
 import { assess, inspect, type Proposal } from './advisory';
 import { adviseWithAI, alternatives, enabled, reviewWithAI } from './ai';
 import { discover, DiscoveryError } from './discover';
+import { jobOutputs, type Outcome } from './feedback';
 import { loadSource } from './source';
 import { extractCandidate } from './candidate';
 import { generatedIssues, git, readProposal } from './inputs';
@@ -46,12 +47,10 @@ async function readReviews(): Promise<Review[] | null> {
   } catch { return null; }
 }
 
-function publish(summary: string, tier: 'review' | 'listed' | 'featured', points?: number, digest = '', advice = '') {
+function publish(summary: string, result: Outcome, digest = '') {
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
   else console.log(summary);
-  if (process.env.GITHUB_OUTPUT) {
-    appendFileSync(process.env.GITHUB_OUTPUT, `tier=${tier}\npoints=${points ?? ''}\nreviews=${digest}\nadvice=${advice}\n`);
-  }
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, jobOutputs(result, digest));
 }
 
 const options = {
@@ -88,7 +87,9 @@ async function advise(head: string, proposal: Proposal, issues: string[], strict
         : '此类项目支持独立评估，自动合并仅支持符合条件的 npm 扩展。',
     '投稿提交 `' + head + '`',
   ];
-  publish(notes.filter(Boolean).join('\n\n'), 'review', strict?.points ?? total, '', advice + ' · ' + total + '/100 · ' + action);
+  publish(notes.filter(Boolean).join('\n\n'), {
+    tier: 'review', advice, action, evidence: total, points: strict?.points, issues,
+  });
 }
 
 async function review(head: string) {
@@ -139,7 +140,7 @@ async function review(head: string) {
       '精选需至少 80 分，并有对应版本的集成测试、通过检查和独立实测记录。热度和自荐不计分。',
     'PR `' + head + '` · 发布提交 `' + (meta.gitHead ?? '未知') + '`\n\n条目指纹 `' + fingerprint(resource) + '`',
   ];
-  publish(notes.join('\n\n'), tier, rating.total, digest);
+  publish(notes.join('\n\n'), { tier, points: rating.total }, digest);
 }
 
 if (import.meta.main) {
@@ -149,7 +150,9 @@ if (import.meta.main) {
       console.error('未能完成目录评估。请检查工作流依赖和 Git 数据。');
       process.exitCode = 1;
     } else {
-      publish('## 请修改投稿\n\n' + error.message, 'review', undefined, '', '请修改投稿 · ' + error.action);
+      publish('## 请修改投稿\n\n' + error.message, {
+        tier: 'review', advice: '请修改投稿', action: error.action, issues: [error.message],
+      });
     }
   }
 }

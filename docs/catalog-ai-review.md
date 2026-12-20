@@ -8,7 +8,9 @@
 2. 在 [DeepSeek 开放平台](https://platform.deepseek.com/api_keys) 获取 API 密钥并确认账户有可用余额。建议为本工作流单独创建一把，方便后续轮换。当前接入的是 DeepSeek 官方直连 API，模型为 `deepseek-flash`。
 3. 进入 GitHub 仓库 **Settings → Secrets and variables → Actions**。在 [Secrets](https://github.com/bubbleptr/awesome-pi/settings/secrets/actions) 新建仓库密钥 `CATALOG_DEEPSEEK_API_KEY`，值为上一步的密钥。只将密钥填入 Secret，不要放在 Variables、源码或 PR 中。
 4. 在 [Variables](https://github.com/bubbleptr/awesome-pi/settings/variables/actions) 新建仓库变量 `CATALOG_AI_MODE`，设为 `pilot`。保留 `CATALOG_AUTO_MERGE` 为空或 `false`。
-5. 在 [Labels](https://github.com/bubbleptr/awesome-pi/labels) 创建 `catalog-recheck`。为符合下述条件的非草稿 PR 添加该标签。打开 PR 的 **Pi Index / catalog → Details**，在运行摘要中查看 AI 建议、引用、分项和队列总表。试运行不增加正式分数。新提交需要重新添加标签才能试跑。重跑已有的标签事件也会再次调用模型。
+5. 在 [Labels](https://github.com/bubbleptr/awesome-pi/labels) 创建 `catalog-recheck`。为符合下述条件的非草稿 PR 添加该标签。查看 [PR 双语评论](catalog-review.md#投稿人会看到什么)中的结论和修改建议，打开 **Pi Index / catalog → Details** 查看 AI 建议、引用、分项和队列总表。试运行不增加正式分数。
+
+推送新提交会自动复评并更新原评论。在 `pilot` 模式下，需移除再添加 `catalog-recheck` 才会对新提交调用模型。重跑已有的标签事件也会再次调用模型。独立的 `feedback` 任务没有模型密钥，只用预设文案发布结果，不转贴模型回复或投稿原文。
 
 ## 选择模式
 
