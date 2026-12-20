@@ -84,6 +84,7 @@ Web search and content fetching packages that give Pi access to internet informa
 - [@keenable/pi-search](https://pi.dev/packages/@keenable/pi-search) - Keenable web search and page fetch as native tools (`keenable_search`, `keenable_fetch`). Keyless by default on a rate-limited public tier; `KEENABLE_API_KEY` lifts the hourly cap. `pi install npm:@keenable/pi-search`
 - [pi-free-search](https://github.com/terry2010/pi-free-search) - Search across multiple engines with deduplicated rankings and failure cooldowns. Default search needs no API key. Some sources require keys or opt-in. Parallel mode sends queries to multiple providers. By [terry2010](https://github.com/terry2010). `pi install npm:pi-free-search`
 - [youtube-transcript-skills](https://github.com/tubeagentkit/youtube-transcript-skills) - Agent skill that fetches YouTube video transcripts (available caption languages, optional timestamps) and searches videos and channels through the GetYouTubeTranscript API; needs a paid GetYouTubeTranscript API key (100 free credits on sign-up). `pi install git:github.com/tubeagentkit/youtube-transcript-skills`
+- [@gagansd/pi-web-search](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-web-search) - Use `search` to find web pages and code or read URLs. Results include citations and can be ranked by a model. Queries go to external search providers. No API key is required by default. Requires Pi 1.0+ and Node 22.19+. By [GaganSD](https://github.com/GaganSD). MIT. `pi install npm:@gagansd/pi-web-search`
 
 ---
 
@@ -314,6 +315,7 @@ Other utility packages.
 - 🔥 [pi-markdown-preview](https://pi.dev/packages/pi-markdown-preview) - Renders markdown + LaTeX previews with terminal, browser, and PDF output. `pi install npm:pi-markdown-preview`
 - 🔥 [pi-studio](https://pi.dev/packages/pi-studio) - Dual-pane browser workspace with prompt/response editing, annotations, and live preview. `pi install npm:pi-studio`
 - [pi-ask-user](https://pi.dev/packages/pi-ask-user) - Interactive ask_user tool. `pi install npm:pi-ask-user`
+- [@gagansd/pi-ask](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-ask) - Interactive `ask_user` terminal forms with single-select, multi-select, and free-text answers. In background mode, the agent can keep working while it waits for a reply. Requires Pi 1.0+. By [GaganSD](https://github.com/GaganSD). MIT. `pi install npm:@gagansd/pi-ask`
 - [@code-yeongyu/pi-rules](https://github.com/code-yeongyu/pi-rules) - Auto-discovers rule files like .claude/rules, .cursor/rules, AGENTS.md, etc. `pi install git:github.com/code-yeongyu/pi-rules`
 - [@ravan08/pi-langfuse](https://github.com/saravananravi08/pi-langfuse-extension) - Langfuse observability, tracking tokens, cost, model, and tool calls. `pi install npm:@ravan08/pi-langfuse`
 - [pi-venice](https://github.com/tunnckoCore/pi-venice) - Venice.AI extension supporting text/image/video models. `pi install npm:pi-venice`

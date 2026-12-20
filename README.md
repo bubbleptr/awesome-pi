@@ -84,6 +84,7 @@ Web 搜索和内容获取 Package，让 Pi 能够访问互联网信息。
 - [@keenable/pi-search](https://pi.dev/packages/@keenable/pi-search) - Keenable 联网搜索与网页抓取（返回干净 Markdown），注册为原生工具 `keenable_search`、`keenable_fetch`；默认无需 API Key（公共额度按 IP 限流），设置 `KEENABLE_API_KEY` 可解除每小时上限。`pi install npm:@keenable/pi-search`
 - [pi-free-search](https://github.com/terry2010/pi-free-search) - 多引擎联网搜索，支持结果去重排序和失败冷却。默认搜索无需 API 密钥，部分来源需密钥或单独启用。并行模式会向多个服务商发送查询。 作者：[terry2010](https://github.com/terry2010)。 `pi install npm:pi-free-search`
 - [youtube-transcript-skills](https://github.com/tubeagentkit/youtube-transcript-skills) - 获取 YouTube 视频字幕/文字稿（视频可用的字幕语言，可选时间戳），并可搜索视频与频道的 Agent 技能，基于 GetYouTubeTranscript API；需要付费的 GetYouTubeTranscript API Key（注册赠送 100 免费积分）。`pi install git:github.com/tubeagentkit/youtube-transcript-skills`
+- [@gagansd/pi-web-search](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-web-search) - 用 `search` 搜索网页和代码、读取链接，返回带出处的结果，可选用模型重排。默认无需 API 密钥，查询会发送给外部搜索服务。需 Pi 1.0+ 和 Node 22.19+。作者：[GaganSD](https://github.com/GaganSD)。MIT。`pi install npm:@gagansd/pi-web-search`
 
 ---
 
@@ -314,6 +315,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - 🔥 [pi-markdown-preview](https://pi.dev/packages/pi-markdown-preview) - 渲染 markdown + LaTeX 预览，支持终端、浏览器和 PDF 输出。`pi install npm:pi-markdown-preview`
 - 🔥 [pi-studio](https://pi.dev/packages/pi-studio) - 双窗格浏览器工作空间，支持提示/响应编辑、注释、实时预览。`pi install npm:pi-studio`
 - [pi-ask-user](https://pi.dev/packages/pi-ask-user) - 交互式 ask_user 工具。`pi install npm:pi-ask-user`
+- [@gagansd/pi-ask](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-ask) - 通过 `ask_user` 在终端提问，支持单选、多选和自由输入。后台模式下，代理可在等待回答时继续工作。需 Pi 1.0+。作者：[GaganSD](https://github.com/GaganSD)。MIT。`pi install npm:@gagansd/pi-ask`
 - [@code-yeongyu/pi-rules](https://github.com/code-yeongyu/pi-rules) - 自动发现 .claude/rules, .cursor/rules, AGENTS.md 等规则文件。`pi install git:github.com/code-yeongyu/pi-rules`
 - [@ravan08/pi-langfuse](https://github.com/saravananravi08/pi-langfuse-extension) - Langfuse 可观测性，追踪 token、费用、模型和工具调用。`pi install npm:@ravan08/pi-langfuse`
 - [pi-venice](https://github.com/tunnckoCore/pi-venice) - Venice.AI 扩展，支持文本/图像/视频模型。`pi install npm:pi-venice`
