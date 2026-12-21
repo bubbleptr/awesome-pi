@@ -160,7 +160,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [security](https://github.com/michalvavra/agents) - 阻止危险命令（如 sudo），需要显式用户批准。`pi install git:github.com/michalvavra/agents`
 - [pi-vetter](https://github.com/jesset/pi-vetter) - npm 插件安装/更新前的供应链风险评估：通过 `/vet`、`/vet-install` 主动检查 OSV 漏洞、发布来源、静态模式与版本差异，报告 ALLOW/ASK/DENY；未发现风险不代表安全。`pi install npm:pi-vetter`
 - [pi-verdict](https://github.com/jesset/pi-verdict) - 实验性工具调用权限控制：规则优先，结合会话上下文的模型分类器处理不确定操作，支持 allow/ask/deny；模型调用会增加延迟和成本，不替代系统级沙箱。`pi install npm:pi-verdict`
-- [@gagansd/pi-automode](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-automode) - 按命令和路径规则检查工具调用，支持本地审批和可选的模型审核。测试版默认关闭，用 `/automode on` 启用。获准命令以当前用户的完整权限运行。仅支持 macOS 和 Linux，需 Pi 1.0+ 和 Node 22.19+。作者：[GaganSD](https://github.com/GaganSD)。MIT。`pi install npm:@gagansd/pi-automode`
+- [@gagansd/pi-automode](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-automode) - 按命令和路径规则检查工具调用，支持本地审批。测试版默认关闭，用 `/automode on` 启用后会拦截 MCP 和自定义工具。可选的模型审核可能发送命令原文和路径信息。获准命令以当前用户的完整权限运行。仅支持 macOS 和 Linux，需 Pi 1.0+ 和 Node 22.19+。作者：[GaganSD](https://github.com/GaganSD)。MIT。`pi install npm:@gagansd/pi-automode`
 - [cc-safety-net](https://github.com/kenryu42/cc-safety-net) - 在工具调用执行前拦截破坏性 Git 与文件系统命令，例如 `git reset --hard` 和 `rm -rf`，并阻止访问 SSH 密钥、`.env` 文件等机密。按命令的实际行为判断，`bash -c` 中的命令同样会被检查；本身不是沙箱。`pi install npm:cc-safety-net`
 - [pi-github-app-auth](https://github.com/tonyputi/pi-github-app-auth) - 为 Pi Agent 的 `bash` 工具中的 `git` 和 `gh` 命令提供独立的 GitHub App 身份与短期安装令牌，不更改个人终端凭据。作者：[tonyputi](https://github.com/tonyputi)。`pi install npm:pi-github-app-auth`
 - [claude-bulkhead](https://github.com/dooly6276/claude-bulkhead) - Pi 扩展（`pi/extension.js`，同一套检查也作为 Claude Code、Codex 插件提供），在 Pi 执行 bash 命令前读取命令文本，拦截无法撤销的命令并给出原因和安全写法，例如变量可能为空的 `rm -rf $D/`、`rsync --delete`，以及 `pkill -f node` 误伤其他会话。无依赖，只检查命令文本，不检查脚本内部的删除，也不是沙箱。作者：[dooly6276](https://github.com/dooly6276)。`pi install npm:claude-bulkhead`
@@ -316,7 +316,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - 🔥 [pi-markdown-preview](https://pi.dev/packages/pi-markdown-preview) - 渲染 markdown + LaTeX 预览，支持终端、浏览器和 PDF 输出。`pi install npm:pi-markdown-preview`
 - 🔥 [pi-studio](https://pi.dev/packages/pi-studio) - 双窗格浏览器工作空间，支持提示/响应编辑、注释、实时预览。`pi install npm:pi-studio`
 - [pi-ask-user](https://pi.dev/packages/pi-ask-user) - 交互式 ask_user 工具。`pi install npm:pi-ask-user`
-- [@gagansd/pi-ask](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-ask) - 通过 `ask_user` 在终端提问，支持单选、多选和自由输入。后台模式下，代理可在等待回答时继续工作。需 Pi 1.0+。作者：[GaganSD](https://github.com/GaganSD)。MIT。`pi install npm:@gagansd/pi-ask`
+- [@gagansd/pi-ask](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-ask) - 通过 `ask_user` 在终端提问，支持单选、多选和自由输入。在 Pi 交互式终端中，代理可在后台等待回答时继续工作。回答、备注和未提交的草稿会写入 Pi 会话文件。需 Pi 1.0+。作者：[GaganSD](https://github.com/GaganSD)。MIT。`pi install npm:@gagansd/pi-ask`
 - [@code-yeongyu/pi-rules](https://github.com/code-yeongyu/pi-rules) - 自动发现 .claude/rules, .cursor/rules, AGENTS.md 等规则文件。`pi install git:github.com/code-yeongyu/pi-rules`
 - [@ravan08/pi-langfuse](https://github.com/saravananravi08/pi-langfuse-extension) - Langfuse 可观测性，追踪 token、费用、模型和工具调用。`pi install npm:@ravan08/pi-langfuse`
 - [pi-venice](https://github.com/tunnckoCore/pi-venice) - Venice.AI 扩展，支持文本/图像/视频模型。`pi install npm:pi-venice`

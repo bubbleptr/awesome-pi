@@ -2348,16 +2348,16 @@
       "kindNameZh": "扩展包",
       "descriptions": {
         "en": [
-          "Checks tool calls against command and path rules, with local approvals and optional model review. This beta is off by default. Enable it with /automode on. Approved commands run with your full user permissions. Requires macOS or Linux, Pi 1.0+, and Node 22.19+. By GaganSD. MIT."
+          "Checks tool calls against command and path rules with local approvals. This beta is off by default. Enabling it with /automode on blocks MCP and custom tools. Optional model review may send full commands and path metadata to the model. Approved commands run with your full user permissions. Requires macOS or Linux, Pi 1.0+, and Node 22.19+. By GaganSD. MIT."
         ],
         "zh": [
-          "按命令和路径规则检查工具调用，支持本地审批和可选的模型审核。测试版默认关闭，用 /automode on 启用。获准命令以当前用户的完整权限运行。仅支持 macOS 和 Linux，需 Pi 1.0+ 和 Node 22.19+。作者：GaganSD。MIT。"
+          "按命令和路径规则检查工具调用，支持本地审批。测试版默认关闭，用 /automode on 启用后会拦截 MCP 和自定义工具。可选的模型审核可能发送命令原文和路径信息。获准命令以当前用户的完整权限运行。仅支持 macOS 和 Linux，需 Pi 1.0+ 和 Node 22.19+。作者：GaganSD。MIT。"
         ]
       },
       "categories": [
         "security-permission"
       ],
-      "searchText": " @gagansd/pi-automode Checks tool calls against command and path rules, with local approvals and optional model review. This beta is off by default. Enable it with /automode on. Approved commands run with your full user permissions. Requires macOS or Linux, Pi 1.0+, and Node 22.19+. By GaganSD. MIT. 按命令和路径规则检查工具调用，支持本地审批和可选的模型审核。测试版默认关闭，用 /automode on 启用。获准命令以当前用户的完整权限运行。仅支持 macOS 和 Linux，需 Pi 1.0+ 和 Node 22.19+。作者：GaganSD。MIT。 Security & Permission packages pi install npm:@gagansd/pi-automode 安全与权限",
+      "searchText": " @gagansd/pi-automode Checks tool calls against command and path rules with local approvals. This beta is off by default. Enabling it with /automode on blocks MCP and custom tools. Optional model review may send full commands and path metadata to the model. Approved commands run with your full user permissions. Requires macOS or Linux, Pi 1.0+, and Node 22.19+. By GaganSD. MIT. 按命令和路径规则检查工具调用，支持本地审批。测试版默认关闭，用 /automode on 启用后会拦截 MCP 和自定义工具。可选的模型审核可能发送命令原文和路径信息。获准命令以当前用户的完整权限运行。仅支持 macOS 和 Linux，需 Pi 1.0+ 和 Node 22.19+。作者：GaganSD。MIT。 Security & Permission packages pi install npm:@gagansd/pi-automode 安全与权限",
       "projectUrl": "https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-automode",
       "repoUrl": "https://github.com/GaganSD/coding-agent-toolkit",
       "npmPackage": "@gagansd/pi-automode",
@@ -4818,16 +4818,16 @@
       "kindNameZh": "扩展包",
       "descriptions": {
         "en": [
-          "Interactive ask_user terminal forms with single-select, multi-select, and free-text answers. In background mode, the agent can keep working while it waits for a reply. Requires Pi 1.0+. By GaganSD. MIT."
+          "Interactive ask_user forms with single-select, multi-select, and free-text answers. In Pi’s terminal UI, background questions let the agent keep working while it waits. Answers, notes, and unfinished drafts are saved in the Pi session file. Requires Pi 1.0+. By GaganSD. MIT."
         ],
         "zh": [
-          "通过 ask_user 在终端提问，支持单选、多选和自由输入。后台模式下，代理可在等待回答时继续工作。需 Pi 1.0+。作者：GaganSD。MIT。"
+          "通过 ask_user 在终端提问，支持单选、多选和自由输入。在 Pi 交互式终端中，代理可在后台等待回答时继续工作。回答、备注和未提交的草稿会写入 Pi 会话文件。需 Pi 1.0+。作者：GaganSD。MIT。"
         ]
       },
       "categories": [
         "utilities"
       ],
-      "searchText": " @gagansd/pi-ask Interactive ask_user terminal forms with single-select, multi-select, and free-text answers. In background mode, the agent can keep working while it waits for a reply. Requires Pi 1.0+. By GaganSD. MIT. 通过 ask_user 在终端提问，支持单选、多选和自由输入。后台模式下，代理可在等待回答时继续工作。需 Pi 1.0+。作者：GaganSD。MIT。 Utilities packages pi install npm:@gagansd/pi-ask 实用工具",
+      "searchText": " @gagansd/pi-ask Interactive ask_user forms with single-select, multi-select, and free-text answers. In Pi’s terminal UI, background questions let the agent keep working while it waits. Answers, notes, and unfinished drafts are saved in the Pi session file. Requires Pi 1.0+. By GaganSD. MIT. 通过 ask_user 在终端提问，支持单选、多选和自由输入。在 Pi 交互式终端中，代理可在后台等待回答时继续工作。回答、备注和未提交的草稿会写入 Pi 会话文件。需 Pi 1.0+。作者：GaganSD。MIT。 Utilities packages pi install npm:@gagansd/pi-ask 实用工具",
       "projectUrl": "https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-ask",
       "repoUrl": "https://github.com/GaganSD/coding-agent-toolkit",
       "npmPackage": "@gagansd/pi-ask",
