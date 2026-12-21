@@ -19,7 +19,10 @@ const guidesHref = `${base}guides/`;
 <IconSprite />
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href={base} aria-label="Pi Index"><span class="brand-mark" aria-hidden="true">π</span><span><span class="brand-muted">pi</span>index</span></a>
+    <a class="brand" href={base} aria-label="Pi Index">
+      <img src="/logo-96.png" alt="" width="96" height="96" />
+      <span class="wordmark" aria-hidden="true"></span>
+    </a>
     <nav class="header-nav" aria-label={t.mainNav}>
       <a href={`${base}directory/`} data-kubai-trigger aria-current={active === 'directory' ? 'page' : undefined}>
         <KubaiIcon style="duotone" name="compass" size={16} />

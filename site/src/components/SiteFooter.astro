@@ -6,7 +6,12 @@ const { locale } = Astro.props as { locale: Locale };
 const t = text[locale];
 ---
 <footer class="site-footer">
-  <div><slot /></div>
+  <div>
+    <a class="footer-brand" href={locale === 'zh' ? '/zh/' : '/'} aria-label="Pi Index">
+      <span class="wordmark" aria-hidden="true"></span>
+    </a>
+    <slot />
+  </div>
   <div class="footer-links">
     <a href={infoPath('about', locale)}>{t.about}</a>
     <a href={infoPath('methodology', locale)}>{t.methodology}</a>
