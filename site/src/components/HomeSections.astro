@@ -51,6 +51,9 @@ const sectionIcons: Record<keyof typeof labels, { icon: DuotoneIconName; tone: K
     </>
   ))}
   <div class="browse-all">
-    <a href={directory}>{zh ? `浏览全部 ${total} 项资源` : `Browse all ${total} resources`} <span aria-hidden="true">→</span></a>
+    <a href={directory}>
+      <span class="browse-all-label">{zh ? `浏览全部 ${total} 项资源` : `Browse all ${total} resources`}</span>
+      <span class="browse-all-arrow" aria-hidden="true">→</span>
+    </a>
   </div>
 </div>

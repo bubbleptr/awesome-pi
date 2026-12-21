@@ -36,6 +36,21 @@
 
   --card-shadow: 0 0 0 1px rgb(20 42 28 / 0.08), 0 1px 2px rgb(20 42 28 / 0.04);
   --card-shadow-hover: 0 0 0 1px oklch(50% 0.125 152 / 0.34), 0 4px 12px -4px rgb(20 42 28 / 0.09);
+
+  --btn-primary-bg: linear-gradient(180deg, oklch(55.5% 0.13 152) 0%, oklch(49.5% 0.128 152) 55%, oklch(45.5% 0.122 152) 100%);
+  --btn-primary-bg-hover: linear-gradient(180deg, oklch(57.5% 0.132 152) 0%, oklch(51.5% 0.128 152) 55%, oklch(47% 0.124 152) 100%);
+  --btn-primary-bg-active: linear-gradient(180deg, oklch(45.5% 0.122 152) 0%, oklch(48.5% 0.125 152) 100%);
+  --btn-primary-shadow: inset 0 1px 0 oklch(82% 0.08 152 / 0.55), inset 0 -1px 0 oklch(30% 0.08 152 / 0.35), 0 0 0 1px oklch(36% 0.095 152), 0 3px 0 oklch(34% 0.095 152), 0 5px 10px -2px rgb(15 32 20 / 0.24);
+  --btn-primary-shadow-hover: inset 0 1px 0 oklch(86% 0.075 152 / 0.62), inset 0 -1px 0 oklch(30% 0.08 152 / 0.35), 0 0 0 1px oklch(35% 0.095 152), 0 4px 0 oklch(33% 0.095 152), 0 7px 14px -3px rgb(15 32 20 / 0.26);
+  --btn-primary-shadow-active: inset 0 2px 4px oklch(24% 0.07 152 / 0.45), inset 0 1px 1px oklch(24% 0.07 152 / 0.3), 0 0 0 1px oklch(34% 0.095 152);
+  --btn-primary-text-shadow: 0 -1px 0 oklch(26% 0.08 152 / 0.42);
+  --btn-key-bg: linear-gradient(180deg, oklch(100% 0 0) 0%, oklch(96.4% 0.008 151) 100%);
+  --btn-key-bg-hover: linear-gradient(180deg, oklch(99.5% 0.008 151) 0%, oklch(94.8% 0.02 151) 100%);
+  --btn-key-bg-active: linear-gradient(180deg, oklch(94.2% 0.012 151) 0%, oklch(96% 0.008 151) 100%);
+  --btn-key-shadow: inset 0 1px 0 oklch(100% 0 0), inset 0 -1px 0 oklch(86% 0.014 151 / 0.7), 0 0 0 1px oklch(79% 0.018 151), 0 2px 0 oklch(78% 0.018 151), 0 3px 6px -2px rgb(15 32 20 / 0.14);
+  --btn-key-shadow-hover: inset 0 1px 0 oklch(100% 0 0), inset 0 -1px 0 oklch(80% 0.035 152 / 0.65), 0 0 0 1px oklch(66% 0.055 152), 0 2.5px 0 oklch(64% 0.058 152), 0 5px 10px -3px rgb(15 32 20 / 0.16);
+  --btn-key-shadow-active: inset 0 1.5px 3px oklch(24% 0.02 150 / 0.18), 0 0 0 1px oklch(74% 0.025 151);
+  --btn-key-text-shadow: 0 1px 0 oklch(100% 0 0 / 0.8);
   --toast-bg: oklch(28% 0.04 152);
   --toast-ink: oklch(98% 0.005 150);
   --toast-shadow: 0 4px 18px rgb(20 46 32 / 0.14);
@@ -100,6 +115,21 @@
 
   --card-shadow: 0 0 0 1px rgb(255 255 255 / 0.09);
   --card-shadow-hover: 0 0 0 1px oklch(77% 0.11 152 / 0.48);
+
+  --btn-primary-bg: linear-gradient(180deg, oklch(79% 0.112 152) 0%, oklch(73.5% 0.11 152) 55%, oklch(68.5% 0.106 152) 100%);
+  --btn-primary-bg-hover: linear-gradient(180deg, oklch(81.5% 0.114 152) 0%, oklch(75.5% 0.112 152) 55%, oklch(70.5% 0.108 152) 100%);
+  --btn-primary-bg-active: linear-gradient(180deg, oklch(68.5% 0.106 152) 0%, oklch(72% 0.108 152) 100%);
+  --btn-primary-shadow: inset 0 1px 0 oklch(94% 0.045 152 / 0.72), inset 0 -1px 0 oklch(46% 0.088 152 / 0.45), 0 0 0 1px oklch(48% 0.085 152), 0 3px 0 oklch(45% 0.088 152), 0 6px 12px -2px rgb(0 0 0 / 0.5);
+  --btn-primary-shadow-hover: inset 0 1px 0 oklch(96% 0.04 152 / 0.8), inset 0 -1px 0 oklch(46% 0.088 152 / 0.45), 0 0 0 1px oklch(50% 0.088 152), 0 4px 0 oklch(45% 0.088 152), 0 8px 16px -2px rgb(0 0 0 / 0.56);
+  --btn-primary-shadow-active: inset 0 2px 4px oklch(34% 0.07 152 / 0.52), 0 0 0 1px oklch(46% 0.085 152);
+  --btn-primary-text-shadow: 0 1px 0 oklch(92% 0.06 152 / 0.42);
+  --btn-key-bg: linear-gradient(180deg, oklch(29% 0.018 152) 0%, oklch(24% 0.015 152) 100%);
+  --btn-key-bg-hover: linear-gradient(180deg, oklch(31.5% 0.028 152) 0%, oklch(25.8% 0.022 152) 100%);
+  --btn-key-bg-active: linear-gradient(180deg, oklch(22.5% 0.015 152) 0%, oklch(25% 0.016 152) 100%);
+  --btn-key-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.14), inset 0 -1px 0 rgb(0 0 0 / 0.35), 0 0 0 1px oklch(39% 0.02 152), 0 2px 0 oklch(13% 0.01 152), 0 3px 6px rgb(0 0 0 / 0.42);
+  --btn-key-shadow-hover: inset 0 1px 0 oklch(92% 0.05 152 / 0.18), inset 0 -1px 0 rgb(0 0 0 / 0.38), 0 0 0 1px oklch(52% 0.065 152), 0 2.5px 0 oklch(12% 0.01 152), 0 5px 10px rgb(0 0 0 / 0.48);
+  --btn-key-shadow-active: inset 0 2px 3px rgb(0 0 0 / 0.45), 0 0 0 1px oklch(38% 0.024 152);
+  --btn-key-text-shadow: 0 -1px 0 rgb(0 0 0 / 0.5);
   --toast-bg: oklch(91% 0.015 152);
   --toast-ink: oklch(18% 0.015 152);
   --toast-shadow: 0 4px 18px rgb(0 0 0 / 0.35);
@@ -155,6 +185,21 @@
 
     --card-shadow: 0 0 0 1px rgb(255 255 255 / 0.09);
     --card-shadow-hover: 0 0 0 1px oklch(77% 0.11 152 / 0.48);
+
+    --btn-primary-bg: linear-gradient(180deg, oklch(79% 0.112 152) 0%, oklch(73.5% 0.11 152) 55%, oklch(68.5% 0.106 152) 100%);
+    --btn-primary-bg-hover: linear-gradient(180deg, oklch(81.5% 0.114 152) 0%, oklch(75.5% 0.112 152) 55%, oklch(70.5% 0.108 152) 100%);
+    --btn-primary-bg-active: linear-gradient(180deg, oklch(68.5% 0.106 152) 0%, oklch(72% 0.108 152) 100%);
+    --btn-primary-shadow: inset 0 1px 0 oklch(94% 0.045 152 / 0.72), inset 0 -1px 0 oklch(46% 0.088 152 / 0.45), 0 0 0 1px oklch(48% 0.085 152), 0 3px 0 oklch(45% 0.088 152), 0 6px 12px -2px rgb(0 0 0 / 0.5);
+    --btn-primary-shadow-hover: inset 0 1px 0 oklch(96% 0.04 152 / 0.8), inset 0 -1px 0 oklch(46% 0.088 152 / 0.45), 0 0 0 1px oklch(50% 0.088 152), 0 4px 0 oklch(45% 0.088 152), 0 8px 16px -2px rgb(0 0 0 / 0.56);
+    --btn-primary-shadow-active: inset 0 2px 4px oklch(34% 0.07 152 / 0.52), 0 0 0 1px oklch(46% 0.085 152);
+    --btn-primary-text-shadow: 0 1px 0 oklch(92% 0.06 152 / 0.42);
+    --btn-key-bg: linear-gradient(180deg, oklch(29% 0.018 152) 0%, oklch(24% 0.015 152) 100%);
+    --btn-key-bg-hover: linear-gradient(180deg, oklch(31.5% 0.028 152) 0%, oklch(25.8% 0.022 152) 100%);
+    --btn-key-bg-active: linear-gradient(180deg, oklch(22.5% 0.015 152) 0%, oklch(25% 0.016 152) 100%);
+    --btn-key-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.14), inset 0 -1px 0 rgb(0 0 0 / 0.35), 0 0 0 1px oklch(39% 0.02 152), 0 2px 0 oklch(13% 0.01 152), 0 3px 6px rgb(0 0 0 / 0.42);
+    --btn-key-shadow-hover: inset 0 1px 0 oklch(92% 0.05 152 / 0.18), inset 0 -1px 0 rgb(0 0 0 / 0.38), 0 0 0 1px oklch(52% 0.065 152), 0 2.5px 0 oklch(12% 0.01 152), 0 5px 10px rgb(0 0 0 / 0.48);
+    --btn-key-shadow-active: inset 0 2px 3px rgb(0 0 0 / 0.45), 0 0 0 1px oklch(38% 0.024 152);
+    --btn-key-text-shadow: 0 -1px 0 rgb(0 0 0 / 0.5);
     --toast-bg: oklch(91% 0.015 152);
     --toast-ink: oklch(18% 0.015 152);
     --toast-shadow: 0 4px 18px rgb(0 0 0 / 0.35);
