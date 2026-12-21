@@ -1,6 +1,6 @@
 ---
 import Analytics from './Analytics.astro';
-import HeadFonts from './HeadFonts.astro';
+import HeadAssets from './HeadAssets.astro';
 import Icon from './Icon.astro';
 import JsonLd from './JsonLd.astro';
 import KubaiIcon from './KubaiIcon.astro';
@@ -129,9 +129,7 @@ const schema = guidesIndexGraph({
     <title>{title}</title>
     <meta name="description" content={description} />
     <ThemeInit />
-    <HeadFonts />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/logo-512.png" />
+    <HeadAssets />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={english} />
     <link rel="alternate" hreflang="zh-CN" href={chinese} />

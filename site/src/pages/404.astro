@@ -1,6 +1,6 @@
 ---
 import Analytics from '../components/Analytics.astro';
-import HeadFonts from '../components/HeadFonts.astro';
+import HeadAssets from '../components/HeadAssets.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import ThemeInit from '../components/ThemeInit.astro';
@@ -16,13 +16,11 @@ const t = text.en;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <ThemeInit />
-    <HeadFonts />
+    <HeadAssets />
     <title>Page not found (404) | Pi Index</title>
     <meta name="description" content="The requested page on Pi Index could not be found. Browse the directory, guides, or talks." />
     <meta name="robots" content="noindex, follow" />
     <meta property="og:site_name" content="Pi Index" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/logo-512.png" />
     <Analytics />
   </head>
   <body>

@@ -1,6 +1,6 @@
 ---
 import Analytics from './Analytics.astro';
-import HeadFonts from './HeadFonts.astro';
+import HeadAssets from './HeadAssets.astro';
 import HomeSections from './HomeSections.astro';
 import Icon from './Icon.astro';
 import JsonLd from './JsonLd.astro';
@@ -87,7 +87,7 @@ const structuredData = directoryGraph({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <ThemeInit />
-    <HeadFonts />
+    <HeadAssets />
     <meta property="og:site_name" content="Pi Index" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -104,8 +104,6 @@ const structuredData = directoryGraph({
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl.href} />
     <meta name="twitter:image:alt" content={title} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/logo-512.png" />
     <link rel="canonical" href={canonicalUrl.href} />
     <link rel="alternate" hreflang="en" href={new URL(path('en'), Astro.site)} />
     <link rel="alternate" hreflang="zh-CN" href={new URL(path('zh'), Astro.site)} />
