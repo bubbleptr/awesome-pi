@@ -184,6 +184,7 @@ Development tools and code intelligence packages.
 - [@code-yeongyu/pi-ast-grep](https://github.com/code-yeongyu/pi-ast-grep) - AST-aware code search/replace supporting 25 languages. `pi install git:github.com/code-yeongyu/pi-ast-grep`
 - 🔥 [pi-interactive-shell](https://github.com/nicobailon/pi-interactive-shell) - Run interactive CLIs (vim / psql / ssh / rebase) in a TUI overlay the user can take over. `pi install npm:pi-interactive-shell`
 - [pi-tiaforge](https://github.com/tia-forge/tiaforge-plugins/tree/main/pi-plugin) - Search Siemens TIA Portal documentation and generate or render ladder diagrams. Cloud services require separate keys. Rendering is metered. Project access requires TiaLink on Windows and is read-only without authorization. By [tia-forge](https://github.com/tia-forge). `pi install npm:pi-tiaforge`
+- [pi-coding-harness](https://github.com/0xZeus1111/pi-coding-harness) - Quality-gate harness template (unofficial): `verify.sh` exit code 0 is the only definition of "done" — wording doesn't count. Ships four-phase workflow skills, tool_call interception, human-approval gates, independent qa/code-reviewer subagents, and incident notes promoted into automated checks. Zero third-party deps, language-agnostic. By [0xZeus1111](https://github.com/0xZeus1111). Install: `npx -y pi-coding-harness /path/to/project`
 
 > Code review: `pi-simplify` in [Code Review](#code-review). Browser tools: [Browser Automation](#browser-automation).
 
