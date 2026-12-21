@@ -644,12 +644,18 @@ describe('conversation pages', () => {
   test('SEO metadata, sprite icons, single description markup, and home HTML budget', () => {
     const dist = new URL('../dist/', import.meta.url);
     const htmlFiles = readdirSync(dist, { recursive: true }).map(String).filter(file => file.endsWith('.html'));
+    const favicons = new Set<string>();
     for (const file of htmlFiles) {
       const win = createWindow();
       try {
         const html = readFileSync(new URL(file, dist), 'utf8');
         win.document.write(html.split('</head>', 1)[0] + '</head>');
         expect(win.document.querySelector('meta[property="og:site_name"]')?.getAttribute('content'), file).toBe('Pi Index');
+        const icons = win.document.querySelectorAll('link[rel="icon"]');
+        expect(icons, file).toHaveLength(1);
+        const favicon = new URL(icons[0]!.getAttribute('href') ?? '', `https://piindex.dev/${file}`);
+        expect(favicon.searchParams.get('v'), file).toBeTruthy();
+        favicons.add(favicon.href);
         expect(win.document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href'), file).toBe('/logo-512.png');
         if (file !== '404.html') {
           expect(win.document.querySelector('meta[property="og:locale"]')?.getAttribute('content'), file).toBeTruthy();
@@ -664,6 +670,8 @@ describe('conversation pages', () => {
         }
       } finally { win.happyDOM.abort(); }
     }
+
+    expect(favicons.size).toBe(1);
 
     for (const locale of ['en', 'zh'] as const) {
       const homeHtml = readFileSync(new URL(locale === 'zh' ? 'zh/index.html' : 'index.html', dist), 'utf8');
