@@ -236,7 +236,6 @@ const structuredData = directoryGraph({
       </div>
       <template id="search-card"><ResourceCard {locale} /></template>
       <SiteFooter locale={locale}>
-        <a class="footer-brand" href={base}><span>pi</span>index</a>
         <p>{t.notice}</p>
         {statsDate && <p class="stats-updated">{t.statsUpdated.replace('{date}', statsDate)}</p>}
         <a slot="links" href={`${repository}/issues/new`} target="_blank" rel="noopener noreferrer">{t.contribute}</a>

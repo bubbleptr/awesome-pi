@@ -64,7 +64,7 @@
 .guide-card-link:active { opacity: .7; }
 .guide-card:focus-within { box-shadow: var(--card-shadow-hover); }
 .package-guides { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 10px; font-size: var(--text-base); font-weight: 550; color: var(--ink-secondary); }
-.package-guides a { display: inline-flex; align-items: center; min-height: 36px; font-family: var(--mono); font-size: var(--text-sm); color: var(--accent); overflow-wrap: anywhere; }
+.package-guides a { display: inline-flex; align-items: center; min-height: 36px; font-size: var(--text-sm); color: var(--accent); overflow-wrap: anywhere; }
 .resource-guide-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--ink-muted); font-size: var(--text-sm); }
 .resource-guide-links a { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; }
 .resource-guide-links .package-link { color: var(--accent); font-weight: 550; }

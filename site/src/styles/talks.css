@@ -19,7 +19,7 @@
 .talk-watch { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: .85rem; font-weight: 600; color: var(--accent); }
 .talk-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink-muted); font-size: .8rem; margin-top: 24px; }
 .talk-heading { padding: 20px 0 26px; }
-.talk-heading h1 { font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: -.035em; line-height: 1.3; }
+.talk-heading h1 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.3; }
 .talk-heading .eyebrow { flex-wrap: wrap; letter-spacing: .01em; }
 .talk-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: .82rem; color: var(--ink-muted); margin: 16px 0 0; }
 .talk-video { position: relative; overflow: hidden; border-radius: 10px; background: oklch(14% 0.015 150); aspect-ratio: 16 / 9; }
@@ -57,7 +57,7 @@
 .talk-video:fullscreen .video-captions span { font-size: clamp(20px, 2vw, 32px); }
 .reading-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; min-height: 44px; }
 .reading-heading h2 { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; margin: 0; }
-.reading-heading h2 span, .summary-label { font: .7rem var(--mono); color: var(--ink-muted); }
+.reading-heading h2 span, .summary-label { font-size: .7rem; font-weight: 400; color: var(--ink-muted); }
 .reading-note { color: var(--ink-muted); font-size: .75rem; line-height: 1.7; margin: 8px 0 20px; }
 .follow-control { display: flex; align-items: center; gap: 6px; min-height: 44px; font-size: .75rem; cursor: pointer; }
 .follow-control input { accent-color: var(--accent); width: 16px; height: 16px; }
@@ -80,7 +80,7 @@
 .talk-guide-card { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-subtle); transition: border-color 150ms ease-out, background 150ms ease-out; }
 .talk-guide-top { display: flex; align-items: flex-start; gap: 11px; }
 .talk-guide-top > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.talk-guide-kicker { font-family: var(--mono); font-size: .7rem; letter-spacing: .05em; color: var(--accent); text-transform: uppercase; }
+.talk-guide-kicker { font-size: .7rem; letter-spacing: .05em; color: var(--accent); text-transform: uppercase; }
 .talk-guide-card strong { font-size: .95rem; line-height: 1.45; color: var(--ink-primary); }
 .talk-guide-card p { margin: 0; font-size: .84rem; line-height: 1.6; color: var(--ink-muted); }
 @media (hover: hover) and (pointer: fine) {

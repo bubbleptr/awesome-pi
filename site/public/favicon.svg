@@ -1,1 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#187a45"/><text x="32" y="47" text-anchor="middle" font-family="Georgia,serif" font-size="52" fill="#fff">π</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="mint" x2="0" y2="1">
+      <stop stop-color="#fafffd"/>
+      <stop offset="1" stop-color="#d6f1d9"/>
+    </linearGradient>
+    <linearGradient id="emerald" x2=".3" y2="1">
+      <stop stop-color="#41d694"/>
+      <stop offset=".32" stop-color="#029252"/>
+      <stop offset=".73" stop-color="#00ab60"/>
+      <stop offset="1" stop-color="#58de6f"/>
+    </linearGradient>
+    <linearGradient id="lime" x2=".34" y2="1">
+      <stop stop-color="#bae849"/>
+      <stop offset=".47" stop-color="#5aa10d"/>
+      <stop offset="1" stop-color="#b1dc28"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#mint)" d="M256 1C358.6 1 409.4 1 445.26 22.91C465.18 34.87 477.13 46.82 489.09 66.74C511 102.6 511 153.4 511 256C511 358.6 511 409.4 489.09 445.26C477.13 465.18 465.18 477.13 445.26 489.09C409.4 511 358.6 511 256 511C153.4 511 102.6 511 66.74 489.09C46.82 477.13 34.87 465.18 22.91 445.26C1 409.4 1 358.6 1 256C1 153.4 1 102.6 22.91 66.74C34.87 46.82 46.82 34.87 66.74 22.91C102.6 1 153.4 1 256 1Z"/>
+  <g fill="url(#emerald)">
+    <circle cx="167" cy="112" r="49"/>
+    <rect x="119" y="195" width="96" height="251" rx="27"/>
+  </g>
+  <g fill="url(#lime)" transform="translate(328.92 59.15) rotate(12)">
+    <rect width="98" height="98" rx="26"/>
+    <rect y="132" width="98" height="242" rx="26"/>
+  </g>
+</svg>
