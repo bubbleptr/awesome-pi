@@ -184,7 +184,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [@code-yeongyu/pi-ast-grep](https://github.com/code-yeongyu/pi-ast-grep) - AST 感知代码搜索/替换，支持 25 种语言。`pi install git:github.com/code-yeongyu/pi-ast-grep`
 - 🔥 [pi-interactive-shell](https://github.com/nicobailon/pi-interactive-shell) - TUI overlay 里跑交互式 CLI（vim / psql / ssh / rebase），用户可随时接管。`pi install npm:pi-interactive-shell`
 - [pi-tiaforge](https://github.com/tia-forge/tiaforge-plugins/tree/main/pi-plugin) - 检索 Siemens TIA Portal 文档、生成和渲染梯形图。云服务各需密钥，渲染计费。访问工程需 Windows 上的 TiaLink 网关，未授权时只读。 作者：[tia-forge](https://github.com/tia-forge)。 `pi install npm:pi-tiaforge`
-- [rust-convert](https://github.com/TranHoaiPhu/rust-convert) - 零依赖多语言 Rust 迁移评估（支持 11 种语言，将 `port-hot-path`、`port-batch-ffi` 与应保留在宿主语言的 UI/ORM/原生内核区分开）、防测试弱化门禁（`guard lock` / `verify --against`）与脱敏 3 环字节级差分 Oracle。提供 5 个原生 Pi 工具（`rust_convert_assess`、`rust_convert_plan`、`rust_convert_guard`、`rust_convert_oracle`、`rust_convert_memory`）、3 个 TUI 命令、6 个技能与 5 个提示模板。纯本地静态分析与差分运行，无需外部 API Key。作者：[TranHoaiPhu](https://github.com/TranHoaiPhu)。MIT。`pi install npm:rust-convert`
+- [rust-convert](https://github.com/TranHoaiPhu/rust-convert) - 零依赖多语言 Rust 迁移评估工具，支持 11 种语言的迁移可行性分类、FFI 边界分析、防测试弱化门禁与脱敏 3 环字节级差分 Oracle。内置 5 个原生 Pi 工具、3 个 TUI 命令、6 个技能与 5 个提示模板，纯本地静态分析与差分运行，无需外部 API Key。作者：TranHoaiPhu。MIT。`pi install npm:rust-convert`
 
 > 代码审查见 [Code Review](#code-review) 的 `pi-simplify`。浏览器工具见 [Browser Automation](#browser-automation)。
 

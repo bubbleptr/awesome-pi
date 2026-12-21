@@ -2882,16 +2882,16 @@
       "kindNameZh": "扩展包",
       "descriptions": {
         "en": [
-          "Zero-dependency polyglot Rust migration triage across 11 languages (separating port-hot-path and port-batch-ffi from keep-in-host UI/ORM/compiled kernels), anti-test-weakening guard (guard lock / verify --against), and redacted 3-loop byte-level differential oracle. Ships 5 native Pi tools (rust_convert_assess, rust_convert_plan, rust_convert_guard, rust_convert_oracle, rust_convert_memory), 3 TUI commands, 6 skills, and 5 prompt templates. Static analysis and local diff runner; no external API keys required. By TranHoaiPhu. MIT."
+          "Zero-dependency polyglot Rust migration triage across 11 languages, FFI-boundary analyzer, anti-test-weakening guard, and redacted 3-loop byte-level differential oracle. Ships 5 native Pi tools, 3 TUI commands, 6 skills, and 5 prompt templates. Local static analysis and diff runner with no external API keys required. By TranHoaiPhu. MIT."
         ],
         "zh": [
-          "零依赖多语言 Rust 迁移评估（支持 11 种语言，将 port-hot-path、port-batch-ffi 与应保留在宿主语言的 UI/ORM/原生内核区分开）、防测试弱化门禁（guard lock / verify --against）与脱敏 3 环字节级差分 Oracle。提供 5 个原生 Pi 工具（rust_convert_assess、rust_convert_plan、rust_convert_guard、rust_convert_oracle、rust_convert_memory）、3 个 TUI 命令、6 个技能与 5 个提示模板。纯本地静态分析与差分运行，无需外部 API Key。作者：TranHoaiPhu。MIT。"
+          "零依赖多语言 Rust 迁移评估工具，支持 11 种语言的迁移可行性分类、FFI 边界分析、防测试弱化门禁与脱敏 3 环字节级差分 Oracle。内置 5 个原生 Pi 工具、3 个 TUI 命令、6 个技能与 5 个提示模板，纯本地静态分析与差分运行，无需外部 API Key。作者：TranHoaiPhu。MIT。"
         ]
       },
       "categories": [
         "dev-tools-code-intelligence"
       ],
-      "searchText": " rust-convert Zero-dependency polyglot Rust migration triage across 11 languages (separating port-hot-path and port-batch-ffi from keep-in-host UI/ORM/compiled kernels), anti-test-weakening guard (guard lock / verify --against), and redacted 3-loop byte-level differential oracle. Ships 5 native Pi tools (rust_convert_assess, rust_convert_plan, rust_convert_guard, rust_convert_oracle, rust_convert_memory), 3 TUI commands, 6 skills, and 5 prompt templates. Static analysis and local diff runner; no external API keys required. By TranHoaiPhu. MIT. 零依赖多语言 Rust 迁移评估（支持 11 种语言，将 port-hot-path、port-batch-ffi 与应保留在宿主语言的 UI/ORM/原生内核区分开）、防测试弱化门禁（guard lock / verify --against）与脱敏 3 环字节级差分 Oracle。提供 5 个原生 Pi 工具（rust_convert_assess、rust_convert_plan、rust_convert_guard、rust_convert_oracle、rust_convert_memory）、3 个 TUI 命令、6 个技能与 5 个提示模板。纯本地静态分析与差分运行，无需外部 API Key。作者：TranHoaiPhu。MIT。 Dev Tools & Code Intelligence packages pi install npm:rust-convert 开发与代码智能",
+      "searchText": " rust-convert Zero-dependency polyglot Rust migration triage across 11 languages, FFI-boundary analyzer, anti-test-weakening guard, and redacted 3-loop byte-level differential oracle. Ships 5 native Pi tools, 3 TUI commands, 6 skills, and 5 prompt templates. Local static analysis and diff runner with no external API keys required. By TranHoaiPhu. MIT. 零依赖多语言 Rust 迁移评估工具，支持 11 种语言的迁移可行性分类、FFI 边界分析、防测试弱化门禁与脱敏 3 环字节级差分 Oracle。内置 5 个原生 Pi 工具、3 个 TUI 命令、6 个技能与 5 个提示模板，纯本地静态分析与差分运行，无需外部 API Key。作者：TranHoaiPhu。MIT。 Dev Tools & Code Intelligence packages pi install npm:rust-convert 开发与代码智能",
       "projectUrl": "https://github.com/TranHoaiPhu/rust-convert",
       "repoUrl": "https://github.com/TranHoaiPhu/rust-convert",
       "npmPackage": "rust-convert",
