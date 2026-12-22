@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 158,
+      "count": 159,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -150,7 +150,7 @@
       "name": "Task Management",
       "nameZh": "任务管理",
       "kind": "packages",
-      "count": 14,
+      "count": 15,
       "piindexUrl": "https://piindex.dev/?category=task-management",
       "guideUrl": null
     },
@@ -4149,6 +4149,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=YYLO",
       "directoryUrl": "https://piindex.dev/?q=YYLO",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-binder-2f534009",
+      "name": "pi-binder",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Keeps the story of each agent session in one binder: the plan and the status of its steps, review findings and how they were resolved, checks, decisions and evidence such as logs and screenshots. Gives the agent persistent memory for what matters, tracks progress step by step, and leaves an audit trail you can browse in the terminal with /binder. By andykog."
+        ],
+        "zh": [
+          "将每个 agent 会话的工作脉络集中保存在一个 binder 中：计划及各步骤状态、审查发现及处理结果、检查、决策，以及日志、截图等证据。为 agent 持久记住重要信息，逐步跟踪任务进度，并留下可在终端用 /binder 浏览的审计记录。作者：andykog。"
+        ]
+      },
+      "categories": [
+        "task-management"
+      ],
+      "searchText": " pi-binder Keeps the story of each agent session in one binder: the plan and the status of its steps, review findings and how they were resolved, checks, decisions and evidence such as logs and screenshots. Gives the agent persistent memory for what matters, tracks progress step by step, and leaves an audit trail you can browse in the terminal with /binder. By andykog. 将每个 agent 会话的工作脉络集中保存在一个 binder 中：计划及各步骤状态、审查发现及处理结果、检查、决策，以及日志、截图等证据。为 agent 持久记住重要信息，逐步跟踪任务进度，并留下可在终端用 /binder 浏览的审计记录。作者：andykog。 Task Management packages pi install npm:pi-binder 任务管理",
+      "projectUrl": "https://github.com/andykog/pi-binder",
+      "repoUrl": "https://github.com/andykog/pi-binder",
+      "npmPackage": "pi-binder",
+      "npmUrl": "https://www.npmjs.com/package/pi-binder",
+      "install": "pi install npm:pi-binder",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=pi-binder",
+      "directoryUrl": "https://piindex.dev/?q=pi-binder",
       "guideUrl": null,
       "guides": []
     },

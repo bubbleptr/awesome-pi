@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T09:03:34.250Z",
+  "generatedAt": "2026-12-22T16:40:25.230Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@accodev/hairline|https://github.com/accodev/hairline": "2026-12-17",
@@ -132,6 +132,7 @@
     "pi-async-shell|https://github.com/Zhuocheng-Lang/pi-async-shell": "2026-12-06",
     "pi-attachments (qddfxp)|https://github.com/qddfxp/pi-attachments": "2026-10-12",
     "pi-better-web-search|https://github.com/zhexusun10/pi-better-web-search": "2026-10-23",
+    "pi-binder|https://github.com/andykog/pi-binder": "2026-12-22",
     "pi-btw|https://github.com/dbachelder/pi-btw": "2026-08-19",
     "pi-cache-graph|https://github.com/championswimmer/pi-cache-graph": "2026-05-30",
     "pi-caveman|https://github.com/jonjonrankin/pi-caveman": "2026-08-19",
