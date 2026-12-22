@@ -165,7 +165,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [pi-github-app-auth](https://github.com/tonyputi/pi-github-app-auth) - 为 Pi Agent 的 `bash` 工具中的 `git` 和 `gh` 命令提供独立的 GitHub App 身份与短期安装令牌，不更改个人终端凭据。作者：[tonyputi](https://github.com/tonyputi)。`pi install npm:pi-github-app-auth`
 - [claude-bulkhead](https://github.com/dooly6276/claude-bulkhead) - Pi 扩展（`pi/extension.js`，同一套检查也作为 Claude Code、Codex 插件提供），在 Pi 执行 bash 命令前读取命令文本，拦截无法撤销的命令并给出原因和安全写法，例如变量可能为空的 `rm -rf $D/`、`rsync --delete`，以及 `pkill -f node` 误伤其他会话。无依赖，只检查命令文本，不检查脚本内部的删除，也不是沙箱。作者：[dooly6276](https://github.com/dooly6276)。`pi install npm:claude-bulkhead`
 - [hardenship](https://github.com/TranHoaiPhu/hardenship) - 在 Pi 中静态检查源码和发布目录，提示可能泄露的密钥和误打包的文件。检查结果需人工复核。 作者：[TranHoaiPhu](https://github.com/TranHoaiPhu)。 `pi install npm:hardenship`
-- [@pushary/pi](https://github.com/Pushary/pushary-pi) - 将 Pi 与 oh-my-pi 中需要确认的工具调用发送到手机，可在手机或终端批准、拒绝，以先作出的回答为准；无人应答不会视为同意。扩展为 MIT 许可，手机推送需要 Pushary 付费订阅（含 3 天试用）。作者：[Pushary](https://github.com/Pushary)。`pi install npm:@pushary/pi`
+- [@pushary/pi](https://github.com/Pushary/pushary-pi) - 将 Pi 与 oh-my-pi 中需要确认的工具调用发送到手机，可在手机或终端批准、拒绝，以先作出的回答为准；无人应答不会视为同意。扩展为 MIT 许可，手机推送需要 Pushary 付费订阅（含 3 天试用）。`pi install npm:@pushary/pi`
 
 ---
 
