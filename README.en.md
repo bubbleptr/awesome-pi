@@ -165,6 +165,7 @@ Security and permission control packages.
 - [pi-github-app-auth](https://github.com/tonyputi/pi-github-app-auth) - Separate GitHub App identity with short-lived installation tokens for `git` and `gh` commands in Pi's agent `bash` tool, without changing personal terminal credentials. By [tonyputi](https://github.com/tonyputi). `pi install npm:pi-github-app-auth`
 - [claude-bulkhead](https://github.com/dooly6276/claude-bulkhead) - Pi extension (`pi/extension.js`, the same guards also ship as a Claude Code and Codex plugin) that reads the bash command text before Pi runs it and blocks commands that cannot be undone, with the reason and the safe form, for example `rm -rf $D/` and `rsync --delete` when the variable can be empty, or `pkill -f node` hitting other sessions. No dependencies. It only sees command text, not deletes inside a script, and is not a sandbox. By [dooly6276](https://github.com/dooly6276). `pi install npm:claude-bulkhead`
 - [hardenship](https://github.com/TranHoaiPhu/hardenship) - Check source code and release artifacts for potential secret exposure and unintended files. Review the static analysis findings before publishing. By [TranHoaiPhu](https://github.com/TranHoaiPhu). `pi install npm:hardenship`
+- [@pushary/pi](https://github.com/Pushary/pushary-pi) - Sends gated Pi and oh-my-pi tool calls to your phone. Approve or deny on the phone or in the terminal, and the first answer counts. No answer is never a yes. The extension is MIT. Phone delivery needs a paid Pushary plan, with a 3-day trial. `pi install npm:@pushary/pi`
 
 ---
 
