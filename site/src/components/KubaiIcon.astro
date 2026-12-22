@@ -1,0 +1,50 @@
+---
+import type { KubaiLineVariant, KubaiVariant } from 'kubai-icons/runtime';
+import { renderKubaiSvg, type RenderKubaiOptions } from '../lib/kubai';
+import type { DuotoneIconName, KubaiTone, LayeredIconName, LineIconName } from '../lib/kubai-registry';
+
+type Props = (
+  | { style?: 'layered'; name: LayeredIconName }
+  | { style: 'duotone'; name: DuotoneIconName }
+  | { style: 'line'; name: LineIconName }
+) & {
+  size?: number;
+  tone?: KubaiTone;
+  color?: string;
+  variant?: KubaiVariant | KubaiLineVariant;
+  strokeWidth?: number;
+  badgeColor?: string;
+  title?: string;
+  class?: string;
+  animated?: boolean;
+};
+
+const {
+  style = 'layered',
+  name,
+  size = 24,
+  tone,
+  color,
+  variant,
+  strokeWidth,
+  badgeColor,
+  title,
+  class: className,
+  animated = true,
+} = Astro.props as Props;
+
+const svg = renderKubaiSvg({
+  style,
+  name,
+  size,
+  tone,
+  color,
+  variant,
+  strokeWidth,
+  badgeColor,
+  title,
+  className,
+  animated,
+} as RenderKubaiOptions);
+---
+<Fragment set:html={svg} />

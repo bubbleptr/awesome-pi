@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import IconSprite from './IconSprite.astro';
+import KubaiIcon from './KubaiIcon.astro';
 import type { Locale } from '../lib/catalog';
 import { repository, text } from '../lib/i18n';
 
@@ -18,24 +19,49 @@ const guidesHref = `${base}guides/`;
 <IconSprite />
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href={base} aria-label="Pi Index"><span class="brand-mark" aria-hidden="true">π</span><span><span class="brand-muted">pi</span>index</span></a>
+    <a class="brand" href={base} aria-label="Pi Index">
+      <img src="/logo-96.png" alt="" width="96" height="96" />
+      <span class="wordmark" aria-hidden="true"></span>
+    </a>
     <nav class="header-nav" aria-label={t.mainNav}>
-      <a href={`${base}directory/`} aria-current={active === 'directory' ? 'page' : undefined}>{t.navDirectory}</a>
-      <a href={guidesHref} aria-current={active === 'guides' ? 'page' : undefined}>{t.navGuides}</a>
-      <a href={`${base}talks/`} aria-current={active === 'talks' ? 'page' : undefined}>{t.navTalks}</a>
+      <a href={`${base}directory/`} data-kubai-trigger aria-current={active === 'directory' ? 'page' : undefined}>
+        <KubaiIcon style="duotone" name="compass" size={16} />
+        <span>{t.navDirectory}</span>
+      </a>
+      <a href={guidesHref} data-kubai-trigger aria-current={active === 'guides' ? 'page' : undefined}>
+        <KubaiIcon style="duotone" name="book-open" size={16} />
+        <span>{t.navGuides}</span>
+      </a>
+      <a href={`${base}talks/`} data-kubai-trigger aria-current={active === 'talks' ? 'page' : undefined}>
+        <KubaiIcon style="duotone" name="podcast" size={16} />
+        <span>{t.navTalks}</span>
+      </a>
     </nav>
     <div class="header-actions">
-      <a class="language-link" data-language href={languageHref} lang={locale === 'en' ? 'zh-CN' : 'en'}><Icon name="globe" size={15} /><span>{locale === 'en' ? '中文' : 'English'}</span></a>
-      <button type="button" class="theme-toggle" data-theme-toggle aria-label={t.themeToggle} title={t.themeToggle} aria-pressed="false">
-        <span class="icon-sun"><Icon name="sun" size={16} /></span>
-        <span class="icon-moon"><Icon name="moon" size={16} /></span>
+      <a class="language-link" data-language data-kubai-trigger href={languageHref} lang={locale === 'en' ? 'zh-CN' : 'en'}>
+        <KubaiIcon style="line" name="globe" size={15} strokeWidth={1.85} />
+        <span>{locale === 'en' ? '中文' : 'English'}</span>
+      </a>
+      <button type="button" class="theme-toggle" data-theme-toggle data-kubai-trigger aria-label={t.themeToggle} title={t.themeToggle} aria-pressed="false">
+        <span class="icon-sun"><KubaiIcon style="line" name="sun" size={16} strokeWidth={1.85} /></span>
+        <span class="icon-moon"><KubaiIcon style="line" name="moon" size={16} strokeWidth={1.85} /></span>
       </button>
       <a class="github-link" href={repository} aria-label="GitHub" target="_blank" rel="noopener noreferrer"><Icon name="github" size={16} /></a>
-      <a class="contribute-link" href={`${repository}/issues/new`} target="_blank" rel="noopener noreferrer"><Icon name="plus" size={15} /><span>{t.contribute}</span></a>
+      <a class="contribute-link" data-kubai-trigger href={`${repository}/issues/new`} target="_blank" rel="noopener noreferrer">
+        <KubaiIcon style="line" name="plus" size={15} strokeWidth={1.85} />
+        <span>{t.contribute}</span>
+      </a>
     </div>
   </div>
 </header>
 <script>
   import { initializeTheme } from '../scripts/theme';
+  import { initializeKubaiIcons } from '../scripts/kubai-icons';
+
   initializeTheme(document, window);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => initializeKubaiIcons(document, window), { once: true });
+  } else {
+    initializeKubaiIcons(document, window);
+  }
 </script>

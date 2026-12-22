@@ -1,6 +1,6 @@
 ---
 import Analytics from './Analytics.astro';
-import HeadFonts from './HeadFonts.astro';
+import HeadAssets from './HeadAssets.astro';
 import HomeSections from './HomeSections.astro';
 import Icon from './Icon.astro';
 import JsonLd from './JsonLd.astro';
@@ -16,8 +16,10 @@ import { directoryOrder, directoryPath, PAGE_SIZE } from '../lib/directory-paths
 import { getEditorial } from '../lib/editorial';
 import { filterResources } from '../lib/filter';
 import { categoryLabel, kindOrder, repository, text } from '../lib/i18n';
+import { kindVisual } from '../lib/kubai-registry';
 import { routePath } from '../lib/published-routes';
 import { directoryGraph, pageHeadline } from '../lib/structured-data';
+import KubaiIcon from './KubaiIcon.astro';
 import '../styles/global.css';
 import '../styles/directory.css';
 
@@ -85,7 +87,7 @@ const structuredData = directoryGraph({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <ThemeInit />
-    <HeadFonts />
+    <HeadAssets />
     <meta property="og:site_name" content="Pi Index" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -102,8 +104,6 @@ const structuredData = directoryGraph({
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl.href} />
     <meta name="twitter:image:alt" content={title} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/logo-512.png" />
     <link rel="canonical" href={canonicalUrl.href} />
     <link rel="alternate" hreflang="en" href={new URL(path('en'), Astro.site)} />
     <link rel="alternate" hreflang="zh-CN" href={new URL(path('zh'), Astro.site)} />
@@ -174,15 +174,18 @@ const structuredData = directoryGraph({
         </div>
 
         <nav class="kind-tabs" aria-label={t.filter}>
-          <a class="kind-tab" data-category="all" data-kind-tab="all" href={categoryUrl('all')} aria-current={!home && category === 'all' ? 'true' : undefined}>
+          <a class="kind-tab" data-category="all" data-kind-tab="all" data-kubai-trigger href={categoryUrl('all')} aria-current={!home && category === 'all' ? 'true' : undefined}>
+            <KubaiIcon style="duotone" name={kindVisual('all').icon} size={15} tone={kindVisual('all').tone} />
             <span>{t.all}</span><span class="kind-tab-count">{total}</span>
           </a>
-          {groups.map(({ kind, total: count }) => (
-            <a class="kind-tab" data-category={kind} data-kind-tab={kind} href={categoryUrl(kind)}
+          {groups.map(({ kind, total: count }) => {
+            const visual = kindVisual(kind);
+            return <a class="kind-tab" data-category={kind} data-kind-tab={kind} data-kubai-trigger href={categoryUrl(kind)}
               aria-current={kind === category ? 'true' : undefined} data-parent-active={child?.kind === kind ? 'true' : undefined}>
+              <KubaiIcon style="duotone" name={visual.icon} size={15} tone={visual.tone} />
               <span>{t.kinds[kind]}</span><span class="kind-tab-count">{count}</span>
-            </a>
-          ))}
+            </a>;
+          })}
         </nav>
         <noscript>
           <p class="no-script">{t.noScript} <a href={categoryUrl('all')}>{t.all} →</a></p>
@@ -221,7 +224,7 @@ const structuredData = directoryGraph({
               ))}
               {page < pageCount && <a rel="next" href={categoryUrl(category, page + 1)}>{zh ? '下一页' : 'Next'}</a>}
             </nav>
-            <div class="empty-state" id="empty-state" hidden><Icon name="search" size={32} /><h3>{t.emptyTitle}</h3><p>{t.emptyBody}</p><button data-reset>{t.reset}</button></div>
+            <div class="empty-state" id="empty-state" hidden data-kubai-trigger><KubaiIcon style="layered" name="folder-search" size={42} tone="emerald" /><h3>{t.emptyTitle}</h3><p>{t.emptyBody}</p><button data-reset>{t.reset}</button></div>
             <div class="empty-state" id="search-error" role="alert" hidden>
               <p>{zh ? '暂时无法加载搜索数据。你可以重试，或直接浏览目录。' : 'Search is unavailable. Try again or browse the directory.'}</p>
               <button data-retry>{zh ? '重试' : 'Retry'}</button> <a href={categoryUrl('all')}>{t.all} →</a>
@@ -231,7 +234,6 @@ const structuredData = directoryGraph({
       </div>
       <template id="search-card"><ResourceCard {locale} /></template>
       <SiteFooter locale={locale}>
-        <a class="footer-brand" href={base}><span>pi</span>index</a>
         <p>{t.notice}</p>
         {statsDate && <p class="stats-updated">{t.statsUpdated.replace('{date}', statsDate)}</p>}
         <a slot="links" href={`${repository}/issues/new`} target="_blank" rel="noopener noreferrer">{t.contribute}</a>

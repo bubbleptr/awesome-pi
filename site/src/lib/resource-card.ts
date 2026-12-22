@@ -7,7 +7,7 @@ import type { SearchEntry } from './search-index';
 /** The static directory and search results share labels, links and tracking attributes. */
 export function resourceCard(entry: SearchEntry, locale: Locale, categories: Category[], referenceDate: string) {
   const t = text[locale];
-  const { id, name, kind, added, stars, downloads, trend, install } = entry;
+  const { id, name, kind, added, stars, downloads, trend, install, featured } = entry;
   const projectUrl = new URL(entry.url);
   if (!['https:', 'http:'].includes(projectUrl.protocol)) throw new Error('Invalid resource URL');
   const host = projectUrl.hostname.replace(/^www\./, '');
@@ -34,6 +34,11 @@ export function resourceCard(entry: SearchEntry, locale: Locale, categories: Cat
   });
   return {
     name, project, guide, install, description,
+    featured: featured?.version && featured.url.startsWith('https://') && URL.canParse(featured.url) ? {
+      href: featured.url,
+      badge: locale === 'zh' ? '精选推荐' : 'Featured',
+      label: locale === 'zh' ? `实测 ${featured.version} · 查看记录` : `Tested ${featured.version} · View results`,
+    } : null,
     article: {
       class: 'resource', id, 'data-resource': '', 'data-kind': kind, 'data-categories': entry.categories.join(' '),
       'data-stars': stars ?? undefined, 'data-downloads': downloads ?? undefined,

@@ -1,0 +1,235 @@
+name: Catalog review
+
+on:
+  pull_request_target:
+    branches: [main]
+    paths: ['README.md', 'README.en.md']
+    types: [opened, reopened, synchronize, ready_for_review, labeled]
+
+permissions: {}
+
+concurrency:
+  group: catalog-review-${{ github.event.pull_request.number }}-${{ github.event.action == 'labeled' && github.event.label.name != 'catalog-recheck' && github.run_id || 'active' }}
+  cancel-in-progress: true
+
+jobs:
+  score:
+    if: >-
+      !github.event.pull_request.draft &&
+      (github.event.action != 'labeled' || github.event.label.name == 'catalog-recheck')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      base_sha: ${{ steps.base.outputs.commit }}
+      reviews: ${{ steps.review.outputs.reviews }}
+      tier: ${{ steps.review.outputs.tier }}
+      points: ${{ steps.review.outputs.points }}
+      advice: ${{ steps.review.outputs.advice }}
+      feedback: ${{ steps.review.outputs.feedback }}
+    steps:
+      # Older PRs can report a base.sha that predates the reviewer. Resolve
+      # trusted main once and pin both scoring and integration to that commit.
+      # Never check out the fork, run its scripts, restore caches or load artifacts.
+      - uses: actions/checkout@v4
+        id: base
+        with:
+          ref: refs/heads/main
+          # Find the fork point of older submissions without checking out a PR.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.12
+      - run: bun install --frozen-lockfile --ignore-scripts
+        working-directory: site
+      - name: Fetch the public PR as Git objects only
+        env:
+          PR_NUMBER: ${{ github.event.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags --no-recurse-submodules --depth=64 origin "refs/pull/$PR_NUMBER/head"
+          test "$(git rev-parse FETCH_HEAD)" = "$HEAD_SHA"
+      - name: Score the data with the trusted base rules
+        id: review
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ steps.base.outputs.commit }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.id }}
+          CATALOG_REVIEWER_IDS: ${{ vars.CATALOG_REVIEWER_IDS }}
+          CATALOG_AI_MODE: ${{ vars.CATALOG_AI_MODE }}
+          CATALOG_RECHECK: ${{ github.event.action == 'labeled' && github.event.label.name == 'catalog-recheck' }}
+          # Only the trusted, read-only scoring step can access the model secret.
+          CATALOG_DEEPSEEK_API_KEY: >-
+            ${{ (vars.CATALOG_AI_MODE == 'report' || vars.CATALOG_AI_MODE == 'listed' ||
+            (vars.CATALOG_AI_MODE == 'pilot' && github.event.action == 'labeled' && github.event.label.name == 'catalog-recheck'))
+            && secrets.CATALOG_DEEPSEEK_API_KEY || '' }}
+        working-directory: site
+        run: bun run review
+
+      # Validate the actual four approved data blobs, with no secrets, in
+      # the trusted base tree. Never reuse unrelated checks on another PR.
+      - uses: actions/setup-node@v4
+        if: vars.CATALOG_AUTO_MERGE == 'true' && steps.review.outputs.tier != 'review'
+        with:
+          node-version: 24
+      - name: Validate both catalogs before integration
+        if: vars.CATALOG_AUTO_MERGE == 'true' && (steps.review.outputs.tier == 'listed' || steps.review.outputs.tier == 'featured')
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          for file in README.md README.en.md site/src/data/added-dates.json mcp/catalog.snapshot.json; do
+            git cat-file blob "$HEAD_SHA:$file" > "$file"
+          done
+          (cd site && bun run validate)
+          (cd mcp && npm ci --ignore-scripts && npm test)
+
+  report:
+    needs: score
+    if: always() && !cancelled() && needs.score.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      statuses: write
+    outputs:
+      superseded: ${{ steps.status.outputs.superseded }}
+    steps:
+      - name: Show the score on the submitted commit
+        id: status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          TIER: ${{ needs.score.outputs.tier }}
+          CHECKS: ${{ needs.score.result }}
+          POINTS: ${{ needs.score.outputs.points }}
+          ADVICE: ${{ needs.score.outputs.advice }}
+        run: |
+          # A maintainer may retry an older run after a newer review on the same SHA.
+          if [ "$GITHUB_RUN_ATTEMPT" -gt 1 ]; then
+            url=$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/status" \
+              --jq '[.statuses[] | select(.context == "Pi Index / catalog") | .target_url][0] // ""')
+            prefix="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/"
+            latest=${url#"$prefix"}
+            if [[ "$url" == "$prefix"* && "$latest" =~ ^[1-9][0-9]{0,15}$ ]] && (( latest > GITHUB_RUN_ID )); then
+              echo "superseded=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          state=success
+          case "$TIER" in
+            listed) text="普通收录 · $POINTS/100" ;;
+            featured) text="精选推荐 · $POINTS/100" ;;
+            review)
+              state=failure
+              text="${ADVICE:-请修改投稿 · 检查投稿格式和差异}" ;;
+            *) state=error; text="核验未完成" ;;
+          esac
+          if [ "$CHECKS" != success ]; then state=error; text="核验未完成"; fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" \
+            -f context='Pi Index / catalog' -f state="$state" -f description="$text · 查看核验明细" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+  feedback:
+    needs: [score, report]
+    if: >-
+      always() && !cancelled() && needs.score.result != 'skipped' &&
+      needs.report.outputs.superseded != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    concurrency:
+      group: catalog-comment-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: write
+    steps:
+      # Only the two trusted scripts. No PR checkout, dependencies or model key.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.score.outputs.base_sha || github.workflow_sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /site/scripts/review/feedback.ts
+            /site/scripts/review/comment.ts
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.12
+      - name: Create or update the catalog comment for this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CHECKS: ${{ needs.score.result }}
+          FEEDBACK: ${{ needs.score.outputs.feedback }}
+        run: bun site/scripts/review/feedback.ts
+
+  queue:
+    needs: [score, report]
+    if: always() && !cancelled() && needs.report.result == 'success' && needs.score.outputs.base_sha != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.score.outputs.base_sha }}
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.12
+      - name: Summarize open submissions at their latest commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bun site/scripts/review/queue.ts
+
+  integrate:
+    # Wait for the comment before merging. Its outcome grants no approval.
+    needs: [score, report, feedback]
+    if: >-
+      !cancelled() && needs.report.result == 'success' && needs.report.outputs.superseded != 'true' &&
+      needs.score.result == 'success' && vars.CATALOG_AUTO_MERGE == 'true' &&
+      (needs.score.outputs.tier == 'listed' || needs.score.outputs.tier == 'featured')
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      # No checkout or PR-supplied code in this write-enabled job.
+      - name: Recheck the reviews and merge only the validated SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ needs.score.outputs.base_sha }}
+          REVIEWS: ${{ needs.score.outputs.reviews }}
+        shell: node {0}
+        run: |
+          const { execFileSync } = require('node:child_process');
+          const { createHash } = require('node:crypto');
+          const { HEAD_SHA, BASE_SHA, PR_NUMBER, GITHUB_REPOSITORY, REVIEWS } = process.env;
+          const api = (path, ...args) => JSON.parse(execFileSync('gh', ['api', 'repos/' + GITHUB_REPOSITORY + path, ...args]));
+          const path = '/pulls/' + PR_NUMBER;
+          const reviews = api(path + '/reviews?per_page=100');
+          const digest = createHash('sha256').update(JSON.stringify(reviews.map(r =>
+            [r.user.id, r.state, r.commit_id, r.body]))).digest('hex');
+          if (digest !== REVIEWS || reviews.length >= 100) throw Error('Reviews changed. Recheck the proposal.');
+          const pr = api(path);
+          const main = api('/branches/main');
+          if (!main.protected) throw Error('Require protected main.');
+          if (main.commit.sha !== BASE_SHA) throw Error('Main changed after scoring. Recheck the proposal.');
+          if (pr.state !== 'open' || pr.draft || pr.base.ref !== 'main' || pr.base.sha !== BASE_SHA ||
+              pr.head.sha !== HEAD_SHA || !pr.mergeable || pr.mergeable_state !== 'clean') {
+            throw Error('PR, base or branch checks changed. Recheck after CI completes.');
+          }
+          const result = api(path + '/merge', '--method', 'PUT', '-f', 'sha=' + HEAD_SHA, '-f', 'merge_method=merge');
+          if (!result.merged) throw Error('GitHub declined the merge.');
