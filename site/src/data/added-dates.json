@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T09:03:34.250Z",
+  "generatedAt": "2026-12-22T14:46:15.254Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@accodev/hairline|https://github.com/accodev/hairline": "2026-12-17",
@@ -136,6 +136,7 @@
     "pi-cache-graph|https://github.com/championswimmer/pi-cache-graph": "2026-05-30",
     "pi-caveman|https://github.com/jonjonrankin/pi-caveman": "2026-08-19",
     "pi-chrome|https://pi.dev/packages/pi-chrome": "2026-05-30",
+    "pi-claude-code-ui|https://github.com/FammasMaz/pi-claude-code-ui": "2026-12-22",
     "pi-claude-marketplace|https://github.com/acolomba/pi-claude-marketplace": "2026-08-19",
     "pi-code-render|https://github.com/chengyayu/pi-code-render": "2026-10-13",
     "pi-compaction-recall|https://github.com/shttty/compaction-recall": "2026-11-29",
