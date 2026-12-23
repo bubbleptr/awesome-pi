@@ -1,3 +1,4 @@
+import { YAML } from 'bun';
 import { describe, expect, test } from 'bun:test';
 import { upsertComment } from '../scripts/review/comment';
 
@@ -26,6 +27,13 @@ function fixture(...responses: unknown[]) {
 }
 
 describe('catalog PR feedback', () => {
+  test('grants the comment writer PR access and keeps the evaluator read-only', async () => {
+    const file = Bun.file(new URL('../../.github/workflows/catalog-review.yml', import.meta.url));
+    const { jobs } = YAML.parse(await file.text()) as { jobs: Record<string, { permissions: Record<string, string> }> };
+    expect(jobs.feedback.permissions).toEqual({ contents: 'read', 'pull-requests': 'write' });
+    expect(jobs.score.permissions).toEqual({ contents: 'read', 'pull-requests': 'read' });
+  });
+
   test('creates one marked comment, ignoring copies, other bots, other PRs and unrelated comments', async () => {
     const copied = comment(12);
     const { calls, run } = fixture([
@@ -89,15 +97,30 @@ describe('catalog PR feedback', () => {
     expect(calls).toHaveLength(0);
   });
 
-  test('never retries or repeats API payloads or credentials when reads or writes fail', async () => {
+  test('distinguishes GitHub failures without exposing credentials, responses or arbitrary headers', async () => {
     const secret = 'upstream response ' + input.token;
-    for (const responses of [
-      [new Response(secret, { status: 302 })], [new Response(secret)], [{ message: secret }], [[null]],
-      [Array(100).fill({}), new Error(secret)], [[], live, new Error(secret)],
-      [[comment(9)], live, new Response(secret, { status: 429 })],
-    ]) {
+    const denied = (id: string) => new Response(secret, {
+      status: 403, statusText: secret, headers: { 'x-github-request-id': id },
+    });
+    const id = 'A012:9AC3:21DD:1AB3:67509FEB';
+    const cases: [unknown[], string][] = [
+      [[denied(secret)], 'GET /issues/123/comments?per_page=100&page=1 failed (HTTP 403)'],
+      [[[], denied(id)], 'GET /pulls/123 failed (HTTP 403, request ID ' + id + ')'],
+      [[[], live, denied(id)], 'POST /issues/123/comments failed (HTTP 403, request ID ' + id + ')'],
+      [[[comment(9)], live, new Response(secret, { status: 429 })], 'PATCH /issues/comments/45 failed (HTTP 429)'],
+      [[new Response(secret, { status: 302 })], 'HTTP 302'],
+      [[new Response(secret)], 'invalid JSON'],
+      [[{ message: secret }], 'Invalid GitHub comment list'],
+      [[[null]], 'Invalid GitHub comment list'],
+      [[Array(100).fill({}), new Error(secret)], 'page=2 failed (request failed)'],
+      [[[], live, new Error(secret)], 'POST /issues/123/comments failed (request failed)'],
+    ];
+    for (const [responses, expected] of cases) {
       const { calls, run } = fixture(...responses);
-      expect(await run().catch(error => error.message)).toMatch(/^(GitHub catalog comment (GET|PATCH|POST) failed|Invalid GitHub comment list)\.$/);
+      const message = await run().catch(error => error.message);
+      expect(message).toContain(expected);
+      expect(message).not.toContain(input.token);
+      expect(message).not.toContain('upstream response');
       expect(calls).toHaveLength(responses.length);
     }
   });

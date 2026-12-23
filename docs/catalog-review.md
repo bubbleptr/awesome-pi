@@ -98,7 +98,9 @@
 
 评分以任务启动时检出的 `main` 提交为准。旧投稿即使早于评分脚本，也能使用当前规则。分支落后时仍可得到资料分和模型建议，合并前必须同步主分支。工作流更新后，移除再添加 `catalog-recheck` 可触发新版工作流。
 
-独立的 `feedback` 任务仅使用 `contents: read`、`pull-requests: read` 和 `issues: write` 权限。它只检出可信的主分支代码，不接收模型密钥。评论使用预设文案，不转贴模型回复或用户内容，也不 @ 任何人。
+独立的 `feedback` 任务仅使用 `contents: read` 和 `pull-requests: write` 权限。虽然评论接口使用 `/issues/` 路径，但在 PR 对话中创建或更新评论需要 [PR 写权限](https://github.com/github/rest-api-description/issues/6994#issuecomment-6573216980)。任务只检出可信的主分支代码，不接收模型密钥。评论使用预设文案，不转贴模型回复或用户内容，也不 @ 任何人。
+
+评论未发布时，先检查 `feedback` 任务的日志。若 GitHub 返回错误，日志会列出请求方法、路径、HTTP 状态码及可用的 GitHub 请求 ID。若 `POST` 或 `PATCH` 返回 403，在任务开头的 `GITHUB_TOKEN Permissions` 中确认 `PullRequests: write` 已生效。修复工作流权限后需要触发新运行，重跑旧工作流仍会沿用原来的权限配置。
 
 1. 工作流合入默认分支后，先保留报告模式，查看真实通过率、误拒和缺证原因。仅在支持公开读取 PR 引用的公开仓库中使用。工作流对未通过的投稿报告失败状态，保留人工审核通道时不要将此状态设为所有 PR 的必需检查。
 2. 配置可信审核来源。新增正式审核后，由审核应用或维护者添加 `catalog-recheck` 标签触发复评，或重跑本次工作流。单独提交 APPROVE 不触发 `pull_request_target`。新提交、重开和草稿转正式都会重新核验。落后于主分支时先同步基线。
