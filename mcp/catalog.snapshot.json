@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 166,
+      "count": 167,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -204,7 +204,7 @@
       "name": "Package Collections",
       "nameZh": "扩展合集",
       "kind": "packages",
-      "count": 8,
+      "count": 9,
       "piindexUrl": "https://piindex.dev/?category=package-collections",
       "guideUrl": null
     },
@@ -5706,6 +5706,37 @@
       "weeklyTrendPercent": -2,
       "piindexUrl": "https://piindex.dev/?q=pi-workstation",
       "directoryUrl": "https://piindex.dev/?q=pi-workstation",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "craftos-agent-app-pi-cdc416f7",
+      "name": "@craftos/agent-app-pi",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Build, modify and operate full-stack apps with /agent-app and six skills. First run npm i -g agent-app-framework. The extension registers Pi in the local bridge config on load. An enabled bridge lets apps run commands through Pi unattended."
+        ],
+        "zh": [
+          "用 /agent-app 和六个技能构建、修改和操作全栈应用。需先运行 npm i -g agent-app-framework。扩展加载时会写入本机桥接配置，启用桥接后应用可调用 Pi 无人值守执行命令。"
+        ]
+      },
+      "categories": [
+        "package-collections"
+      ],
+      "searchText": " @craftos/agent-app-pi Build, modify and operate full-stack apps with /agent-app and six skills. First run npm i -g agent-app-framework. The extension registers Pi in the local bridge config on load. An enabled bridge lets apps run commands through Pi unattended. 用 /agent-app 和六个技能构建、修改和操作全栈应用。需先运行 npm i -g agent-app-framework。扩展加载时会写入本机桥接配置，启用桥接后应用可调用 Pi 无人值守执行命令。 Package Collections packages pi install npm:@craftos/agent-app-pi 扩展合集",
+      "projectUrl": "https://github.com/CraftOS-dev/Agent-App/tree/main/harness-plugins/pi",
+      "repoUrl": "https://github.com/CraftOS-dev/Agent-App",
+      "npmPackage": "@craftos/agent-app-pi",
+      "npmUrl": "https://www.npmjs.com/package/@craftos/agent-app-pi",
+      "install": "pi install npm:@craftos/agent-app-pi",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=%40craftos%2Fagent-app-pi",
+      "directoryUrl": "https://piindex.dev/?q=%40craftos%2Fagent-app-pi",
       "guideUrl": null,
       "guides": []
     },

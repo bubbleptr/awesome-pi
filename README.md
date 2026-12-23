@@ -352,6 +352,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - [jayshah5696/pi-agent-extensions](https://github.com/jayshah5696/pi-agent-extensions) - 15+ 扩展集合（sessions, ask_user, handoff, powerline-footer 等）。`pi install git:github.com/jayshah5696/pi-agent-extensions`
 - [pi-toolbox](https://www.npmjs.com/package/pi-toolbox) - 17 个扩展 + 11 个主题 + 技能和智能体编排模板的综合工具包。`pi install npm:pi-toolbox`
 - [pi-workstation](https://github.com/marv1nnnnn/pi-workstation) - 9 个手工制作主题（前卫剧场、赛博朋克、葛饰北斋风格等）+ 扩展。`pi install npm:pi-workstation`
+- [@craftos/agent-app-pi](https://github.com/CraftOS-dev/Agent-App/tree/main/harness-plugins/pi) - 用 `/agent-app` 和六个技能构建、修改和操作全栈应用。需先运行 `npm i -g agent-app-framework`。扩展加载时会写入本机桥接配置，启用桥接后应用可调用 Pi 无人值守执行命令。`pi install npm:@craftos/agent-app-pi`
 
 ---
 
