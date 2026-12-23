@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 163,
+      "count": 164,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -87,7 +87,7 @@
       "name": "UI Enhancement",
       "nameZh": "界面增强",
       "kind": "packages",
-      "count": 20,
+      "count": 21,
       "piindexUrl": "https://piindex.dev/?category=ui-enhancement",
       "guideUrl": "https://piindex.dev/categories/ui-enhancement/"
     },
@@ -1920,6 +1920,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=%40accodev%2Fhairline",
       "directoryUrl": "https://piindex.dev/?q=%40accodev%2Fhairline",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-claude-code-ui-31d86cc5",
+      "name": "pi-claude-code-ui",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Groups consecutive tool calls and highlights file changes in Pi’s terminal. Patches the UI at runtime. By default the model adds a brief label to each Bash call. Disable labels with /cc-tools intent off. By FammasMaz."
+        ],
+        "zh": [
+          "在 Pi 终端中折叠连续工具调用，高亮显示文件改动。扩展会在运行时修改界面，默认让模型为 Bash 命令补写简短标签，可用 /cc-tools intent off 关闭。作者 FammasMaz。"
+        ]
+      },
+      "categories": [
+        "ui-enhancement"
+      ],
+      "searchText": " pi-claude-code-ui Groups consecutive tool calls and highlights file changes in Pi’s terminal. Patches the UI at runtime. By default the model adds a brief label to each Bash call. Disable labels with /cc-tools intent off. By FammasMaz. 在 Pi 终端中折叠连续工具调用，高亮显示文件改动。扩展会在运行时修改界面，默认让模型为 Bash 命令补写简短标签，可用 /cc-tools intent off 关闭。作者 FammasMaz。 UI Enhancement packages pi install npm:pi-claude-code-ui 界面增强",
+      "projectUrl": "https://github.com/FammasMaz/pi-claude-code-ui",
+      "repoUrl": "https://github.com/FammasMaz/pi-claude-code-ui",
+      "npmPackage": "pi-claude-code-ui",
+      "npmUrl": "https://www.npmjs.com/package/pi-claude-code-ui",
+      "install": "pi install npm:pi-claude-code-ui",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=pi-claude-code-ui",
+      "directoryUrl": "https://piindex.dev/?q=pi-claude-code-ui",
       "guideUrl": null,
       "guides": []
     },
