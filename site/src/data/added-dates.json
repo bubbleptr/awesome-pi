@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T05:30:39.110Z",
+  "generatedAt": "2026-12-23T05:30:40.443Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@accodev/hairline|https://github.com/accodev/hairline": "2026-12-17",
@@ -142,6 +142,7 @@
     "pi-chrome|https://pi.dev/packages/pi-chrome": "2026-05-30",
     "pi-claude-marketplace|https://github.com/acolomba/pi-claude-marketplace": "2026-08-19",
     "pi-code-render|https://github.com/chengyayu/pi-code-render": "2026-10-13",
+    "pi-coding-harness|https://github.com/0xZeus1111/pi-coding-harness": "2026-12-21",
     "pi-compaction-recall|https://github.com/shttty/compaction-recall": "2026-11-29",
     "pi-context-kit|https://github.com/HugoLopes45/pi-context-kit": "2026-11-11",
     "pi-context-prune|https://github.com/championswimmer/pi-context-prune": "2026-05-30",

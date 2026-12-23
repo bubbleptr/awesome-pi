@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 161,
+      "count": 162,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -105,7 +105,7 @@
       "name": "Dev Tools & Code Intelligence",
       "nameZh": "开发与代码智能",
       "kind": "packages",
-      "count": 12,
+      "count": 13,
       "piindexUrl": "https://piindex.dev/?category=dev-tools-code-intelligence",
       "guideUrl": null
     },
@@ -2871,6 +2871,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=pi-tiaforge",
       "directoryUrl": "https://piindex.dev/?q=pi-tiaforge",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-coding-harness-823caf87",
+      "name": "pi-coding-harness",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Adds Pi extensions and verification scripts to a Git project. Blocks selected edits pending approval and checks delivery. Cross-review requires pi-subagents. By 0xZeus1111. npx -y pi-coding-harness@0.2.17 /path/to/project"
+        ],
+        "zh": [
+          "在 Git 项目中写入 Pi 扩展和验证脚本，按审批记录拦截部分编辑并检查交付结果。交叉评审另需 pi-subagents。作者 0xZeus1111。npx -y pi-coding-harness@0.2.17 /path/to/project"
+        ]
+      },
+      "categories": [
+        "dev-tools-code-intelligence"
+      ],
+      "searchText": " pi-coding-harness Adds Pi extensions and verification scripts to a Git project. Blocks selected edits pending approval and checks delivery. Cross-review requires pi-subagents. By 0xZeus1111. npx -y pi-coding-harness@0.2.17 /path/to/project 在 Git 项目中写入 Pi 扩展和验证脚本，按审批记录拦截部分编辑并检查交付结果。交叉评审另需 pi-subagents。作者 0xZeus1111。npx -y pi-coding-harness@0.2.17 /path/to/project Dev Tools & Code Intelligence packages  开发与代码智能",
+      "projectUrl": "https://github.com/0xZeus1111/pi-coding-harness",
+      "repoUrl": "https://github.com/0xZeus1111/pi-coding-harness",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=pi-coding-harness",
+      "directoryUrl": "https://piindex.dev/?q=pi-coding-harness",
       "guideUrl": null,
       "guides": []
     },
