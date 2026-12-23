@@ -265,6 +265,7 @@ Task management and goal tracking packages.
 - [@dinglz/pi-worktree](https://github.com/dingdinglz/pi-worktree) - Git worktree workflows for Pi with verified PR publishing and resumable merges back to the original checkout. `pi install npm:@dinglz/pi-worktree`
 - [YYLO](https://github.com/yylo-dev/yylo) - Command-line orchestrator for coding agents that drives Pi as a subagent (`yy pi` / `--subagent pi`, supports `.pi/skills`): typed task lifecycle, dedicated branch/worktree per task, independent pre-merge validation, hash-linked receipts. Standalone CLI, not a Pi package. `npm install --global @yylo/cli`
 - [@aholbreich/pi-tl](https://github.com/aholbreich/pi-tl) - Share a Git task board in `.tl/` with Pi and let the agent claim and update tasks. On Bun, avoid concurrent writes from the tl CLI. By [aholbreich](https://github.com/aholbreich). `pi install npm:@aholbreich/pi-tl`
+- [pi-binder](https://github.com/andykog/pi-binder) - Tracks plans, review findings, checks and decisions locally per session. Browse them with /binder. Attachments are moved into storage by default, with a copy option. Requires Node.js 22.19 or later. By [andykog](https://github.com/andykog). `pi install npm:pi-binder`
 
 ---
 

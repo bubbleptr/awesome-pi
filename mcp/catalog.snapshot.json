@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 164,
+      "count": 165,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -150,7 +150,7 @@
       "name": "Task Management",
       "nameZh": "任务管理",
       "kind": "packages",
-      "count": 15,
+      "count": 16,
       "piindexUrl": "https://piindex.dev/?category=task-management",
       "guideUrl": null
     },
@@ -4304,6 +4304,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=%40aholbreich%2Fpi-tl",
       "directoryUrl": "https://piindex.dev/?q=%40aholbreich%2Fpi-tl",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-binder-2f534009",
+      "name": "pi-binder",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Tracks plans, review findings, checks and decisions locally per session. Browse them with /binder. Attachments are moved into storage by default, with a copy option. Requires Node.js 22.19 or later. By andykog."
+        ],
+        "zh": [
+          "按会话在本地记录计划、评审意见、验证结果和决策，可用 /binder 查看。附件默认移入本地存储，可改为复制。需要 Node.js 22.19 或更高版本。作者 andykog。"
+        ]
+      },
+      "categories": [
+        "task-management"
+      ],
+      "searchText": " pi-binder Tracks plans, review findings, checks and decisions locally per session. Browse them with /binder. Attachments are moved into storage by default, with a copy option. Requires Node.js 22.19 or later. By andykog. 按会话在本地记录计划、评审意见、验证结果和决策，可用 /binder 查看。附件默认移入本地存储，可改为复制。需要 Node.js 22.19 或更高版本。作者 andykog。 Task Management packages pi install npm:pi-binder 任务管理",
+      "projectUrl": "https://github.com/andykog/pi-binder",
+      "repoUrl": "https://github.com/andykog/pi-binder",
+      "npmPackage": "pi-binder",
+      "npmUrl": "https://www.npmjs.com/package/pi-binder",
+      "install": "pi install npm:pi-binder",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=pi-binder",
+      "directoryUrl": "https://piindex.dev/?q=pi-binder",
       "guideUrl": null,
       "guides": []
     },
