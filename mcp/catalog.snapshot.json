@@ -36,7 +36,7 @@
       "id": "clients",
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
-      "count": 8,
+      "count": 9,
       "piindexUrl": "https://piindex.dev/?category=clients"
     },
     {
@@ -276,7 +276,7 @@
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
       "kind": "clients",
-      "count": 8,
+      "count": 9,
       "piindexUrl": "https://piindex.dev/?category=clients-sdks",
       "guideUrl": null
     },
@@ -7752,6 +7752,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=pi-n",
       "directoryUrl": "https://piindex.dev/?q=pi-n",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "amble-d929a5bc",
+      "name": "Amble",
+      "kind": "clients",
+      "kindName": "Clients & SDKs",
+      "kindNameZh": "客户端与 SDK",
+      "descriptions": {
+        "en": [
+          "Runs your installed Pi via pi --mode rpc and lets you preview web apps on your phone while the host stays online. Local network access is free. Remote access uses a paid relay or your own Tailscale setup."
+        ],
+        "zh": [
+          "通过 pi --mode rpc 运行本机已安装的 Pi，可用手机预览正在开发的网页应用。主机需保持在线。局域网免费，外网可用付费中继或自配 Tailscale。"
+        ]
+      },
+      "categories": [
+        "clients-sdks"
+      ],
+      "searchText": " Amble Runs your installed Pi via pi --mode rpc and lets you preview web apps on your phone while the host stays online. Local network access is free. Remote access uses a paid relay or your own Tailscale setup. 通过 pi --mode rpc 运行本机已安装的 Pi，可用手机预览正在开发的网页应用。主机需保持在线。局域网免费，外网可用付费中继或自配 Tailscale。 Clients & SDKs clients  客户端与 SDK",
+      "projectUrl": "https://github.com/AmbleCode/Amble",
+      "repoUrl": "https://github.com/AmbleCode/Amble",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Amble",
+      "directoryUrl": "https://piindex.dev/?q=Amble",
       "guideUrl": null,
       "guides": []
     },

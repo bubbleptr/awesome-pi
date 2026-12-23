@@ -482,6 +482,7 @@ Projects that do not fork Pi's agent core. They run the Pi you already have inst
 - [PiRC](https://github.com/pirc-dev/pirc) - Monitor and control Pi sessions on multiple Macs and Linux hosts from a phone or browser. The project documents end-to-end encryption for the hosted relay only. By [soarez](https://github.com/soarez). `pi install npm:pirc-extension`
 - [Ordewell](https://github.com/ordewell/ordewell) - Open-source tool (maintainer: [ac-ciano](https://github.com/ac-ciano)) that turns one goal into an editable plan of tasks run in parallel, each on its own branch and worktree in a Git repository, for you to review and merge. Runs your installed Pi (1.5.2 or later) over RPC mode, as planner and as task runner. Standalone app (terminal, desktop, VS Code), not a Pi package. `npm install -g ordewell`
 - [pi-n](https://github.com/zhexusun10/pi-n) - Coding workbench with a bundled Pi runtime. Review diffs beside a chat or run Pi agents in parallel and pass file changes to dependent tasks. Sign in to your own model provider. [Download](https://github.com/zhexusun10/pi-n/releases/latest) the desktop app for macOS or Windows, or the local browser build for Linux.
+- [Amble](https://github.com/AmbleCode/Amble) - Runs your installed Pi via `pi --mode rpc` and lets you preview web apps on your phone while the host stays online. Local network access is free. Remote access uses a paid relay or your own Tailscale setup.
 
 
 ## Alternative Distributions
