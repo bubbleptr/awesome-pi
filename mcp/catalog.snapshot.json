@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 159,
+      "count": 160,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -150,7 +150,7 @@
       "name": "Task Management",
       "nameZh": "任务管理",
       "kind": "packages",
-      "count": 14,
+      "count": 15,
       "piindexUrl": "https://piindex.dev/?category=task-management",
       "guideUrl": null
     },
@@ -4149,6 +4149,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=YYLO",
       "directoryUrl": "https://piindex.dev/?q=YYLO",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "aholbreich-pi-tl-29d58f24",
+      "name": "@aholbreich/pi-tl",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Share a Git task board in .tl/ with Pi and let the agent claim and update tasks. On Bun, avoid concurrent writes from the tl CLI. By aholbreich."
+        ],
+        "zh": [
+          "在 Pi 中用 .tl/ 共享 Git 任务看板，让代理认领和更新任务。Bun 下请避免与 tl 命令行同时写入。作者 aholbreich。"
+        ]
+      },
+      "categories": [
+        "task-management"
+      ],
+      "searchText": " @aholbreich/pi-tl Share a Git task board in .tl/ with Pi and let the agent claim and update tasks. On Bun, avoid concurrent writes from the tl CLI. By aholbreich. 在 Pi 中用 .tl/ 共享 Git 任务看板，让代理认领和更新任务。Bun 下请避免与 tl 命令行同时写入。作者 aholbreich。 Task Management packages pi install npm:@aholbreich/pi-tl 任务管理",
+      "projectUrl": "https://github.com/aholbreich/pi-tl",
+      "repoUrl": "https://github.com/aholbreich/pi-tl",
+      "npmPackage": "@aholbreich/pi-tl",
+      "npmUrl": "https://www.npmjs.com/package/@aholbreich/pi-tl",
+      "install": "pi install npm:@aholbreich/pi-tl",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=%40aholbreich%2Fpi-tl",
+      "directoryUrl": "https://piindex.dev/?q=%40aholbreich%2Fpi-tl",
       "guideUrl": null,
       "guides": []
     },
