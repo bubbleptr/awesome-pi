@@ -1,5 +1,5 @@
 import type { Advice } from './advisory';
-import { upsertComment } from './comment';
+import { CommentError, upsertComment } from './comment';
 
 export type Outcome =
   | { tier: 'listed' | 'featured'; points: number }
@@ -141,8 +141,10 @@ if (import.meta.main) {
     const body = feedbackBody(FEEDBACK, CHECKS, repo, head, runId);
     const state = await upsertComment({ repo, pr: Number(PR_NUMBER), head, runId, attempt: Number(GITHUB_RUN_ATTEMPT), body, token });
     console.log('Catalog review comment ' + state + '.');
-  } catch {
-    console.error('Could not publish catalog feedback. Check job outputs and issue comment permissions.');
+  } catch (error) {
+    // JSON parsing errors may contain excerpts of the input. Only log controlled diagnostics.
+    const detail = error instanceof CommentError ? error.message : 'Check the feedback job inputs and scoring output.';
+    console.error('Could not publish catalog feedback. ' + detail);
     process.exitCode = 1;
   }
 }
