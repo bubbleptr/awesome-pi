@@ -50,7 +50,7 @@
       "id": "community",
       "name": "Community Resources",
       "nameZh": "社区资源",
-      "count": 2,
+      "count": 3,
       "piindexUrl": "https://piindex.dev/?category=community"
     }
   ],
@@ -294,7 +294,7 @@
       "name": "Community Resources",
       "nameZh": "社区资源",
       "kind": "community",
-      "count": 2,
+      "count": 3,
       "piindexUrl": "https://piindex.dev/?category=community-resources",
       "guideUrl": null
     }
@@ -7659,6 +7659,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=Piagent",
       "directoryUrl": "https://piindex.dev/?q=Piagent",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "best-pi-extensions-for-unattended-runs-73c9b9e5",
+      "name": "Best Pi extensions for unattended runs",
+      "kind": "community",
+      "kindName": "Community Resources",
+      "kindNameZh": "社区资源",
+      "descriptions": {
+        "en": [
+          "The Orbi team tested 20 Pi extensions without a terminal or desktop session and noted which require a UI or change settings for later runs."
+        ],
+        "zh": [
+          "Orbi 团队在无终端和桌面会话的环境中测试了 20 个 Pi 扩展，记录哪些需要交互界面、哪些会改写后续会话的配置。"
+        ]
+      },
+      "categories": [
+        "community-resources"
+      ],
+      "searchText": " Best Pi extensions for unattended runs The Orbi team tested 20 Pi extensions without a terminal or desktop session and noted which require a UI or change settings for later runs. Orbi 团队在无终端和桌面会话的环境中测试了 20 个 Pi 扩展，记录哪些需要交互界面、哪些会改写后续会话的配置。 Community Resources community  社区资源",
+      "projectUrl": "https://orbi.build/blog/best-pi-extensions/",
+      "repoUrl": null,
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Best+Pi+extensions+for+unattended+runs",
+      "directoryUrl": "https://piindex.dev/?q=Best+Pi+extensions+for+unattended+runs",
       "guideUrl": null,
       "guides": []
     }

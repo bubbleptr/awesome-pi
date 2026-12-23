@@ -491,6 +491,7 @@ Websites, catalogs, and other community resources that are not forks of Pi.
 
 - [omp packages](https://omppackages.com) - Catalog of oh-my-pi plugins on npm, with user reports on whether each Pi package works on omp and a status badge for package READMEs. Website, not a Pi package. By [paymog](https://github.com/paymog/omp-packages).
 - [Piagent](https://piagent.fyi/) - Browse Pi extensions, themes, skills and tools by use case, with getting-started guides, release notes and community news.
+- [Best Pi extensions for unattended runs](https://orbi.build/blog/best-pi-extensions/) - The Orbi team tested 20 Pi extensions without a terminal or desktop session and noted which require a UI or change settings for later runs.
 
 
 ## Contributing
