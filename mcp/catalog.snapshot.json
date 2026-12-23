@@ -2534,7 +2534,7 @@
       "kindNameZh": "扩展包",
       "descriptions": {
         "en": [
-          "Saves encrypted snapshots of the Pi agent directory and trusted projects’ .pi directories for rollback or migration. Requires Node.js 22.19+ and a passphrase. Local backups are free. Cloud history requires UndoHaven Pro."
+          "Saves encrypted snapshots of the Pi agent directory and the .pi directory of trusted projects for rollback or migration. Requires Node.js 22.19+ and a passphrase. Local backups are free. Cloud history requires UndoHaven Pro."
         ],
         "zh": [
           "为 Pi 的 agent 目录和受信项目的 .pi 目录保存加密快照，可回滚或迁移。需要 Node.js 22.19+ 和口令。本地备份免费，云端历史需要 UndoHaven Pro。"
@@ -2543,7 +2543,7 @@
       "categories": [
         "security-permission"
       ],
-      "searchText": " pi-undohaven Saves encrypted snapshots of the Pi agent directory and trusted projects’ .pi directories for rollback or migration. Requires Node.js 22.19+ and a passphrase. Local backups are free. Cloud history requires UndoHaven Pro. 为 Pi 的 agent 目录和受信项目的 .pi 目录保存加密快照，可回滚或迁移。需要 Node.js 22.19+ 和口令。本地备份免费，云端历史需要 UndoHaven Pro。 Security & Permission packages pi install npm:pi-undohaven 安全与权限",
+      "searchText": " pi-undohaven Saves encrypted snapshots of the Pi agent directory and the .pi directory of trusted projects for rollback or migration. Requires Node.js 22.19+ and a passphrase. Local backups are free. Cloud history requires UndoHaven Pro. 为 Pi 的 agent 目录和受信项目的 .pi 目录保存加密快照，可回滚或迁移。需要 Node.js 22.19+ 和口令。本地备份免费，云端历史需要 UndoHaven Pro。 Security & Permission packages pi install npm:pi-undohaven 安全与权限",
       "projectUrl": "https://github.com/Antipas/undohaven",
       "repoUrl": "https://github.com/Antipas/undohaven",
       "npmPackage": "pi-undohaven",
@@ -5779,16 +5779,16 @@
       "kindNameZh": "扩展包",
       "descriptions": {
         "en": [
-          "Build, modify and operate full-stack apps with /agent-app and six skills. First run npm i -g agent-app-framework. The extension registers Pi in the local bridge config on load. An enabled bridge lets apps run commands through Pi unattended."
+          "Build, modify and operate full-stack apps with /agent-app and six skills. First run npm i -g agent-app-framework. The extension registers Pi in the local bridge config on load. Enable the bridge only for trusted apps, as it lets them run commands through Pi unattended."
         ],
         "zh": [
-          "用 /agent-app 和六个技能构建、修改和操作全栈应用。需先运行 npm i -g agent-app-framework。扩展加载时会写入本机桥接配置，启用桥接后应用可调用 Pi 无人值守执行命令。"
+          "用 /agent-app 和六个技能构建、修改和操作全栈应用。需先运行 npm i -g agent-app-framework。扩展加载时会写入本机桥接配置，应用可通过桥接让 Pi 无人值守执行命令，仅应为可信应用启用。"
         ]
       },
       "categories": [
         "package-collections"
       ],
-      "searchText": " @craftos/agent-app-pi Build, modify and operate full-stack apps with /agent-app and six skills. First run npm i -g agent-app-framework. The extension registers Pi in the local bridge config on load. An enabled bridge lets apps run commands through Pi unattended. 用 /agent-app 和六个技能构建、修改和操作全栈应用。需先运行 npm i -g agent-app-framework。扩展加载时会写入本机桥接配置，启用桥接后应用可调用 Pi 无人值守执行命令。 Package Collections packages pi install npm:@craftos/agent-app-pi 扩展合集",
+      "searchText": " @craftos/agent-app-pi Build, modify and operate full-stack apps with /agent-app and six skills. First run npm i -g agent-app-framework. The extension registers Pi in the local bridge config on load. Enable the bridge only for trusted apps, as it lets them run commands through Pi unattended. 用 /agent-app 和六个技能构建、修改和操作全栈应用。需先运行 npm i -g agent-app-framework。扩展加载时会写入本机桥接配置，应用可通过桥接让 Pi 无人值守执行命令，仅应为可信应用启用。 Package Collections packages pi install npm:@craftos/agent-app-pi 扩展合集",
       "projectUrl": "https://github.com/CraftOS-dev/Agent-App/tree/main/harness-plugins/pi",
       "repoUrl": "https://github.com/CraftOS-dev/Agent-App",
       "npmPackage": "@craftos/agent-app-pi",
@@ -7856,16 +7856,16 @@
       "kindNameZh": "客户端与 SDK",
       "descriptions": {
         "en": [
-          "Coding workbench with a bundled Pi runtime. Review diffs beside a chat or run Pi agents in parallel and pass file changes to dependent tasks. Sign in to your own model provider. Download the desktop app for macOS or Windows, or the local browser build for Linux."
+          "Coding workbench by zhexusun10 with a bundled Pi runtime. Review diffs beside a chat or run Pi agents in parallel and pass file changes to dependent tasks. Sign in to your own model provider. Download the desktop app for macOS or Windows, or the local browser build for Linux."
         ],
         "zh": [
-          "内置 Pi 的编程工作台，可在对话旁审阅差异，也可让多个 Pi 并行工作，按任务依赖交接文件改动。需自行授权模型服务。下载 macOS、Windows 桌面版或 Linux 本地浏览器版。"
+          "zhexusun10 开发的编程工作台，内置 Pi。可在对话旁审阅差异，也可让多个 Pi 并行工作，按任务依赖交接文件改动。需自行授权模型服务。下载 macOS、Windows 桌面版或 Linux 本地浏览器版。"
         ]
       },
       "categories": [
         "clients-sdks"
       ],
-      "searchText": " pi-n Coding workbench with a bundled Pi runtime. Review diffs beside a chat or run Pi agents in parallel and pass file changes to dependent tasks. Sign in to your own model provider. Download the desktop app for macOS or Windows, or the local browser build for Linux. 内置 Pi 的编程工作台，可在对话旁审阅差异，也可让多个 Pi 并行工作，按任务依赖交接文件改动。需自行授权模型服务。下载 macOS、Windows 桌面版或 Linux 本地浏览器版。 Clients & SDKs clients  客户端与 SDK",
+      "searchText": " pi-n Coding workbench by zhexusun10 with a bundled Pi runtime. Review diffs beside a chat or run Pi agents in parallel and pass file changes to dependent tasks. Sign in to your own model provider. Download the desktop app for macOS or Windows, or the local browser build for Linux. zhexusun10 开发的编程工作台，内置 Pi。可在对话旁审阅差异，也可让多个 Pi 并行工作，按任务依赖交接文件改动。需自行授权模型服务。下载 macOS、Windows 桌面版或 Linux 本地浏览器版。 Clients & SDKs clients  客户端与 SDK",
       "projectUrl": "https://github.com/zhexusun10/pi-n",
       "repoUrl": "https://github.com/zhexusun10/pi-n",
       "npmPackage": null,
