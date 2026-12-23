@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 167,
+      "count": 168,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -96,7 +96,7 @@
       "name": "Security & Permission",
       "nameZh": "安全与权限",
       "kind": "packages",
-      "count": 18,
+      "count": 19,
       "piindexUrl": "https://piindex.dev/?category=security-permission",
       "guideUrl": null
     },
@@ -2523,6 +2523,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=hardenship",
       "directoryUrl": "https://piindex.dev/?q=hardenship",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-undohaven-f585cd9e",
+      "name": "pi-undohaven",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Saves encrypted snapshots of the Pi agent directory and trusted projects’ .pi directories for rollback or migration. Requires Node.js 22.19+ and a passphrase. Local backups are free. Cloud history requires UndoHaven Pro."
+        ],
+        "zh": [
+          "为 Pi 的 agent 目录和受信项目的 .pi 目录保存加密快照，可回滚或迁移。需要 Node.js 22.19+ 和口令。本地备份免费，云端历史需要 UndoHaven Pro。"
+        ]
+      },
+      "categories": [
+        "security-permission"
+      ],
+      "searchText": " pi-undohaven Saves encrypted snapshots of the Pi agent directory and trusted projects’ .pi directories for rollback or migration. Requires Node.js 22.19+ and a passphrase. Local backups are free. Cloud history requires UndoHaven Pro. 为 Pi 的 agent 目录和受信项目的 .pi 目录保存加密快照，可回滚或迁移。需要 Node.js 22.19+ 和口令。本地备份免费，云端历史需要 UndoHaven Pro。 Security & Permission packages pi install npm:pi-undohaven 安全与权限",
+      "projectUrl": "https://github.com/Antipas/undohaven",
+      "repoUrl": "https://github.com/Antipas/undohaven",
+      "npmPackage": "pi-undohaven",
+      "npmUrl": "https://www.npmjs.com/package/pi-undohaven",
+      "install": "pi install npm:pi-undohaven",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=pi-undohaven",
+      "directoryUrl": "https://piindex.dev/?q=pi-undohaven",
       "guideUrl": null,
       "guides": []
     },
