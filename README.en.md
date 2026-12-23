@@ -204,6 +204,7 @@ Persistent memory packages for retaining information across sessions.
 - [pi-mate-companion](https://github.com/m-rui001/pi-mate-companion) - Companion-style persistent memory where nothing is filed automatically: the model chooses what survives with `remember`/`ponder`, strength decays over real elapsed time per ACT-R, recall reinforces it, and sleep consolidates. MIT. `pi install npm:@m-rui/pi-mate-companion`
 - [pi-agent-journal](https://github.com/zirkelc/agent-journal) - A journal the agent writes on its own: one small markdown file with frontmatter per milestone, found again with `ls` and `grep`. Runs locally and makes no network requests. MIT. `pi install npm:pi-agent-journal`
 - [@cooocy/pi-catin-memory](https://github.com/cooocy/pi-extensions/tree/main/pi-catin-memory) - Store Markdown notes by launch directory. The model sees an index and can read notes on demand. Different paths can share notes, so keep secrets out. By [cooocy](https://github.com/cooocy). `pi install npm:@cooocy/pi-catin-memory`
+- [Memory Cloud](https://github.com/DomiAi2026/memory-cloud) - Sign in to share memories across devices and agents using a CLI skill and Pi extension. Sync uploads server-readable conversations without automatic secret redaction. You can exclude folders, revoke devices or delete memories on the web.
 
 ---
 

@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 165,
+      "count": 166,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -114,7 +114,7 @@
       "name": "Persistent Memory",
       "nameZh": "持久化记忆",
       "kind": "packages",
-      "count": 8,
+      "count": 9,
       "piindexUrl": "https://piindex.dev/?category=persistent-memory",
       "guideUrl": null
     },
@@ -3212,6 +3212,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=%40cooocy%2Fpi-catin-memory",
       "directoryUrl": "https://piindex.dev/?q=%40cooocy%2Fpi-catin-memory",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "memory-cloud-32fa439a",
+      "name": "Memory Cloud",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Sign in to share memories across devices and agents using a CLI skill and Pi extension. Sync uploads server-readable conversations without automatic secret redaction. You can exclude folders, revoke devices or delete memories on the web."
+        ],
+        "zh": [
+          "登录后用 CLI 技能和 Pi 扩展跨设备、跨助手检索记忆。开启同步会上传会话，云端可读且不自动脱敏。可排除目录、撤销设备授权或在网页端删除记忆。"
+        ]
+      },
+      "categories": [
+        "persistent-memory"
+      ],
+      "searchText": " Memory Cloud Sign in to share memories across devices and agents using a CLI skill and Pi extension. Sync uploads server-readable conversations without automatic secret redaction. You can exclude folders, revoke devices or delete memories on the web. 登录后用 CLI 技能和 Pi 扩展跨设备、跨助手检索记忆。开启同步会上传会话，云端可读且不自动脱敏。可排除目录、撤销设备授权或在网页端删除记忆。 Persistent Memory packages  持久化记忆",
+      "projectUrl": "https://github.com/DomiAi2026/memory-cloud",
+      "repoUrl": "https://github.com/DomiAi2026/memory-cloud",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Memory+Cloud",
+      "directoryUrl": "https://piindex.dev/?q=Memory+Cloud",
       "guideUrl": null,
       "guides": []
     },
