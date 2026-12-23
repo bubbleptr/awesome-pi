@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T05:30:44.708Z",
+  "generatedAt": "2026-12-23T05:30:59.681Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@accodev/hairline|https://github.com/accodev/hairline": "2026-12-17",
@@ -183,6 +183,7 @@
     "pi-mcp-adapter|https://github.com/nicobailon/pi-mcp-adapter": "2026-05-30",
     "pi-memory-honcho|https://github.com/acsezen/pi-memory-honcho": "2026-05-30",
     "pi-memory|https://github.com/jayzeng/pi-memory": "2026-08-19",
+    "pi-n|https://github.com/zhexusun10/pi-n": "2026-12-13",
     "pi-on-cf|https://github.com/harshil1712/pi-on-cf": "2026-10-07",
     "pi-peacock|https://pi.dev/packages/pi-peacock": "2026-05-30",
     "pi-permission-system|https://pi.dev/packages/pi-permission-system": "2026-05-30",

@@ -36,7 +36,7 @@
       "id": "clients",
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
-      "count": 7,
+      "count": 8,
       "piindexUrl": "https://piindex.dev/?category=clients"
     },
     {
@@ -276,7 +276,7 @@
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
       "kind": "clients",
-      "count": 7,
+      "count": 8,
       "piindexUrl": "https://piindex.dev/?category=clients-sdks",
       "guideUrl": null
     },
@@ -7721,6 +7721,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=Ordewell",
       "directoryUrl": "https://piindex.dev/?q=Ordewell",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-n-2907ad98",
+      "name": "pi-n",
+      "kind": "clients",
+      "kindName": "Clients & SDKs",
+      "kindNameZh": "客户端与 SDK",
+      "descriptions": {
+        "en": [
+          "Coding workbench with a bundled Pi runtime. Review diffs beside a chat or run Pi agents in parallel and pass file changes to dependent tasks. Sign in to your own model provider. Download the desktop app for macOS or Windows, or the local browser build for Linux."
+        ],
+        "zh": [
+          "内置 Pi 的编程工作台，可在对话旁审阅差异，也可让多个 Pi 并行工作，按任务依赖交接文件改动。需自行授权模型服务。下载 macOS、Windows 桌面版或 Linux 本地浏览器版。"
+        ]
+      },
+      "categories": [
+        "clients-sdks"
+      ],
+      "searchText": " pi-n Coding workbench with a bundled Pi runtime. Review diffs beside a chat or run Pi agents in parallel and pass file changes to dependent tasks. Sign in to your own model provider. Download the desktop app for macOS or Windows, or the local browser build for Linux. 内置 Pi 的编程工作台，可在对话旁审阅差异，也可让多个 Pi 并行工作，按任务依赖交接文件改动。需自行授权模型服务。下载 macOS、Windows 桌面版或 Linux 本地浏览器版。 Clients & SDKs clients  客户端与 SDK",
+      "projectUrl": "https://github.com/zhexusun10/pi-n",
+      "repoUrl": "https://github.com/zhexusun10/pi-n",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=pi-n",
+      "directoryUrl": "https://piindex.dev/?q=pi-n",
       "guideUrl": null,
       "guides": []
     },
