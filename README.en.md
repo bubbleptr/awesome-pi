@@ -167,6 +167,7 @@ Security and permission control packages.
 - [claude-bulkhead](https://github.com/dooly6276/claude-bulkhead) - Pi extension (`pi/extension.js`, the same guards also ship as a Claude Code and Codex plugin) that reads the bash command text before Pi runs it and blocks commands that cannot be undone, with the reason and the safe form, for example `rm -rf $D/` and `rsync --delete` when the variable can be empty, or `pkill -f node` hitting other sessions. No dependencies. It only sees command text, not deletes inside a script, and is not a sandbox. By [dooly6276](https://github.com/dooly6276). `pi install npm:claude-bulkhead`
 - [hardenship](https://github.com/TranHoaiPhu/hardenship) - Check source code and release artifacts for potential secret exposure and unintended files. Review the static analysis findings before publishing. By [TranHoaiPhu](https://github.com/TranHoaiPhu). `pi install npm:hardenship`
 - [pi-undohaven](https://github.com/Antipas/undohaven) - Saves encrypted snapshots of the Pi agent directory and trusted projects’ .pi directories for rollback or migration. Requires Node.js 22.19+ and a passphrase. Local backups are free. Cloud history requires UndoHaven Pro. `pi install npm:pi-undohaven`
+- [@pushary/pi](https://github.com/Pushary/pushary-pi) - Approve Pi and oh-my-pi tool calls on a phone or in the terminal. Phone delivery requires an API key and a paid plan. Pushary can receive commands, paths, file changes and reply excerpts. Automatic redaction may miss secrets. `pi install npm:@pushary/pi`
 
 ---
 

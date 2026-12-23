@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 168,
+      "count": 169,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -96,7 +96,7 @@
       "name": "Security & Permission",
       "nameZh": "安全与权限",
       "kind": "packages",
-      "count": 19,
+      "count": 20,
       "piindexUrl": "https://piindex.dev/?category=security-permission",
       "guideUrl": null
     },
@@ -2554,6 +2554,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=pi-undohaven",
       "directoryUrl": "https://piindex.dev/?q=pi-undohaven",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pushary-pi-82b9ab23",
+      "name": "@pushary/pi",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Approve Pi and oh-my-pi tool calls on a phone or in the terminal. Phone delivery requires an API key and a paid plan. Pushary can receive commands, paths, file changes and reply excerpts. Automatic redaction may miss secrets."
+        ],
+        "zh": [
+          "可在手机或终端批准 Pi 和 oh-my-pi 的工具调用。手机推送需要 API 密钥和付费方案。服务端可收到命令、路径、文件改动与回复片段，自动脱敏可能遗漏敏感信息。"
+        ]
+      },
+      "categories": [
+        "security-permission"
+      ],
+      "searchText": " @pushary/pi Approve Pi and oh-my-pi tool calls on a phone or in the terminal. Phone delivery requires an API key and a paid plan. Pushary can receive commands, paths, file changes and reply excerpts. Automatic redaction may miss secrets. 可在手机或终端批准 Pi 和 oh-my-pi 的工具调用。手机推送需要 API 密钥和付费方案。服务端可收到命令、路径、文件改动与回复片段，自动脱敏可能遗漏敏感信息。 Security & Permission packages pi install npm:@pushary/pi 安全与权限",
+      "projectUrl": "https://github.com/Pushary/pushary-pi",
+      "repoUrl": "https://github.com/Pushary/pushary-pi",
+      "npmPackage": "@pushary/pi",
+      "npmUrl": "https://www.npmjs.com/package/@pushary/pi",
+      "install": "pi install npm:@pushary/pi",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=%40pushary%2Fpi",
+      "directoryUrl": "https://piindex.dev/?q=%40pushary%2Fpi",
       "guideUrl": null,
       "guides": []
     },
