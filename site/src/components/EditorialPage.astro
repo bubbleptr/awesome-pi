@@ -2,7 +2,7 @@
 import { categoryForGuide } from '../lib/directory-guides';
 import { directoryPath } from '../lib/directory-paths';
 import Analytics from './Analytics.astro';
-import HeadFonts from './HeadFonts.astro';
+import HeadAssets from './HeadAssets.astro';
 import JsonLd from './JsonLd.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
@@ -11,10 +11,12 @@ import { slug as resourceSlug, type Locale } from '../lib/catalog';
 import { getEditorial, repoDestination, reviewedResource } from '../lib/editorial';
 import { createPublishedCatalog, getPublishedRoute, getPublishedSlugs, packagePath, resolvePublishedResource, routePath, type RouteKind } from '../lib/published-routes';
 import { categoryLabel, infoPath, repository, text } from '../lib/i18n';
+import { guideVisual } from '../lib/kubai-registry';
 import { editorialGraph, pageHeadline } from '../lib/structured-data';
 import englishReadme from '../../../README.en.md?raw';
 import chineseReadme from '../../../README.md?raw';
 import Icon from './Icon.astro';
+import KubaiIcon from './KubaiIcon.astro';
 import '../styles/global.css';
 import '../styles/editorial.css';
 
@@ -39,6 +41,7 @@ const alternatives = (page.alternatives ?? []).map(name => reviewedResource(name
 const image = new URL('/og-image-v4.png', Astro.site).href;
 const badge = `[![Pi Index](${new URL(`/badge/${slug}.svg`, Astro.site).href})](${canonical})`;
 const primary = reviews[0];
+const introVisual = guideVisual(slug);
 const publishedCategories = new Set(getPublishedSlugs('categories'));
 const directoryCategory = categoryForGuide(kind, slug);
 const hasListing = catalog.categories.some(({ id, kind }) => id === directoryCategory || kind === directoryCategory);
@@ -69,11 +72,9 @@ const schema = editorialGraph({
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <ThemeInit />
-    <HeadFonts />
+    <HeadAssets />
     <title>{title}</title>
     <meta name="description" content={page.description[locale]} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/logo-512.png" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={english} />
     <link rel="alternate" hreflang="zh-CN" href={chinese} />
@@ -99,10 +100,15 @@ const schema = editorialGraph({
     <a class="skip-link" href="#content">{t.skip}</a>
     <SiteHeader locale={locale} active="guides" languageHref={routePath(kind, slug, zh ? 'en' : 'zh')} />
     <main id="content" class="page-shell editorial" data-interactions data-locale={locale} data-surface={surface}>
-      <header class="editorial-intro">
+      <header class="editorial-intro" data-kubai-trigger>
         <nav class="breadcrumbs" aria-label={zh ? '面包屑导航' : 'Breadcrumb'}><a href={base}>Pi Index</a><span aria-hidden="true">/</span><a href={`${base}guides/`}>{guidesName}</a><span aria-hidden="true">/</span><span>{label}</span></nav>
-        <p class="eyebrow">{label}</p>
-        <h1>{headline}</h1>
+        <div class="editorial-intro-head">
+          <KubaiIcon style="layered" name={introVisual.icon} size={38} tone={introVisual.tone} />
+          <div class="editorial-intro-title">
+            <p class="eyebrow">{label}</p>
+            <h1>{headline}</h1>
+          </div>
+        </div>
         <p class="editorial-deck">{page.description[locale]}</p>
         {reviewedOn && <p class="byline">{zh ? '作者' : 'By'} <a href={infoPath('about', locale)}>Kieran</a> · {zh ? '核验于' : 'Reviewed'} <time datetime={reviewedOn}>{reviewedOn}</time></p>}
         {directoryCategory && hasListing && (
@@ -124,6 +130,7 @@ const schema = editorialGraph({
             )}
             <div class="quick-install-meta">
               <span class:list={['verification-pill', { 'verification-pill--tested': primary.review.verification.status === 'tested' }]}>
+                {primary.review.verification.status === 'tested' && <Icon name="shield-check" size={14} />}
                 {primary.review.verification.status === 'tested' ? (zh ? '已实测' : 'Tested') : (zh ? '已查阅源码 / 文档' : 'Source reviewed')} · <code>{primary.review.verification.revision}</code>
               </span>
               <a href={primary.resource.url} target="_blank" rel="noopener noreferrer" data-repo-link={repoDestination(primary.resource.url) ? true : undefined} data-package={primary.resource.name} data-destination={repoDestination(primary.resource.url)}>{zh ? '原项目' : 'Original project'} ↗</a>
@@ -179,7 +186,7 @@ const schema = editorialGraph({
                 {review.failure && <div><dt>{zh ? '失败行为' : 'Failure behavior'}</dt><dd>{review.failure[locale]}</dd></div>}
                 <div><dt>{zh ? '已知限制' : 'Known limitations'}</dt><dd>{review.limitations[locale]}</dd></div>
               </dl>
-              <div class="verification"><p><strong>{review.verification.status === 'tested' ? (zh ? '已实测' : 'Tested') : (zh ? '已查阅源码 / 文档' : 'Source / documentation reviewed')}</strong> · <time datetime={review.verification.date}>{review.verification.date}</time><br /><code>{review.verification.revision}</code></p><ul>{review.verification.sources.map(source => <li><a href={source.url}>{source.label} ↗</a></li>)}</ul></div>
+              <div class="verification"><p class="verification-status">{review.verification.status === 'tested' && <Icon name="shield-check" size={14} />}<strong>{review.verification.status === 'tested' ? (zh ? '已实测' : 'Tested') : (zh ? '已查阅源码 / 文档' : 'Source / documentation reviewed')}</strong> · <time datetime={review.verification.date}>{review.verification.date}</time><br /><code>{review.verification.revision}</code></p><ul>{review.verification.sources.map(source => <li><a href={source.url}>{source.label} ↗</a></li>)}</ul></div>
             </section>)}
           </section>
           {page.sections.map(section => <section id={section.id} class="prose-section"><h2>{section.title[locale]}</h2>{section.paragraphs[locale].map(paragraph => <p>{paragraph}</p>)}{section.code && <pre><code>{section.code}</code></pre>}</section>)}
@@ -190,7 +197,6 @@ const schema = editorialGraph({
         </article>
       </div>
       <SiteFooter locale={locale}>
-        <a class="footer-brand" href={base}><span>pi</span>index</a>
         <p>{t.notice}</p>
         <a slot="links" href={`${repository}/issues/new`}>{t.report} ↗</a>
         <a slot="links" href={`${base}directory/`}>{zh ? '返回目录' : 'Back to directory'} →</a>

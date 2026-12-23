@@ -3,6 +3,7 @@ import { addedDateFor } from '../src/lib/added';
 import { addedSnapshot, buildSearchIndex, catalog, homeSections, searchEntry } from '../src/lib/directory-data';
 import { filterResources, sortResources } from '../src/lib/filter';
 import { buildPublicCatalog } from '../src/lib/public-catalog';
+import { resourceCard } from '../src/lib/resource-card';
 import { searchable, type SearchIndex } from '../src/lib/search-index';
 import { GET } from '../src/pages/search-index.json';
 
@@ -44,6 +45,17 @@ describe('directory search index', () => {
       expect(filterResources(rows, filters).map(row => row.id)).toEqual(
         filterResources(published.packages, filters).map(pkg => pkg.id),
       );
+    }
+  });
+
+  test('popularity alone or unsafe evidence never produces a featured badge', () => {
+    const popular = { ...entries[0], downloads: 999999, stars: 999999 };
+    for (const featured of [
+      undefined,
+      { version: '1.0.0', url: 'javascript:alert(1)' },
+      { version: '', url: 'https://example.org/results' },
+    ]) {
+      expect(resourceCard({ ...popular, featured }, 'en', categories, '2026-12-01').featured).toBeNull();
     }
   });
 });

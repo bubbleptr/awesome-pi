@@ -1,6 +1,6 @@
 ---
 import Analytics from './Analytics.astro';
-import HeadFonts from './HeadFonts.astro';
+import HeadAssets from './HeadAssets.astro';
 import JsonLd from './JsonLd.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
@@ -46,11 +46,9 @@ const schema = infoGraph({ page, locale, url: canonical, homeUrl, name: copy.nam
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <ThemeInit />
-    <HeadFonts />
+    <HeadAssets />
     <title>{title}</title>
     <meta name="description" content={copy.description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/logo-512.png" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={english} />
     <link rel="alternate" hreflang="zh-CN" href={chinese} />
@@ -110,6 +108,7 @@ const schema = infoGraph({ page, locale, url: canonical, homeUrl, name: copy.nam
           <section>
             <h2>{zh ? '什么会被收录' : 'What gets listed'}</h2>
             <p>{zh ? '这是一份精选清单，不是 pi.dev/packages 的全量镜像。条目按用途分组。优先收有 GitHub 仓库或项目自己文档的资源。数据来自 pi.dev/packages、GitHub、npm，以及其他公开的社区资料。' : 'This is a curated list, not a mirror of pi.dev/packages. Entries are grouped by what they do. Projects with a GitHub repository or their own documentation are preferred. The list draws on pi.dev/packages, GitHub, npm, and other public community sources.'}</p>
+            <p>{zh ? '普通收录说明项目与 Pi 相关、有明确用途，并已核对入口和使用限制。带有「精选推荐」标记的项目还通过了更严格的核验。点击标记可查看对应版本的独立实测记录。Star 和下载量只反映关注度与使用线索，不能单独获得推荐。' : 'Listed projects have a Pi use case, a verified entry point and documented constraints. Featured projects also have independent test results for the version shown. Follow the badge to read the evidence. Stars and downloads provide context and do not qualify a project for a recommendation on their own.'}</p>
             <p>{zh ? '用 npm: 安装，不表示这个包属于 Pi 官方。只有发布者和源码仓库对得上时，才会写成 Pi 官方。各项目版权归作者；清单本身采用 CC0。' : 'An npm: install command does not make a package part of official Pi. Something is described as official Pi only when its publisher and source repository support that. Projects stay under their authors’ copyright. The list itself is CC0.'}</p>
           </section>
           <section>
@@ -134,7 +133,6 @@ const schema = infoGraph({ page, locale, url: canonical, homeUrl, name: copy.nam
         </>}
       </article>
       <SiteFooter locale={locale}>
-        <a class="footer-brand" href={base}><span>pi</span>index</a>
         <p>{t.notice}</p>
         <a slot="links" href={issues} target="_blank" rel="noopener noreferrer">{t.report} ↗</a>
         <a slot="links" href={`${base}directory/`}>{zh ? '返回目录' : 'Back to directory'} →</a>

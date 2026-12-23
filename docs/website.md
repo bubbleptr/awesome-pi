@@ -6,6 +6,8 @@
 
 ## 内容来源
 
+新增扩展的评分、证据要求、精选标记和自动合并开关见[目录投稿的自动审查](catalog-review.md)。
+
 - `README.en.md` 与 `README.md` 是资源基础信息的主要来源；已发布包缺失时使用注册表中的归档快照。添加或修改资源时，应同步更新两份文件。
 - 构建时使用 Markdown AST 提取名称、项目链接、介绍、分类与安装命令，不需要维护额外的资源清单，构建本身不访问 npm 或 GitHub API。
 - 资源卡片上的 GitHub Star 数与 npm 周下载量来自统计快照 `site/src/data/stats.json`（纳入版本控制）。快照由独立脚本 `bun run stats` 调用 GitHub 与 npm 公开 API 生成，`.github/workflows/stats.yml` 每周定时刷新并提交；构建只读取本地快照。
@@ -38,7 +40,7 @@ bun run --cwd site stats
 bun run --cwd site validate
 ```
 
-验证依次运行数据与交互测试、Astro 类型检查、静态构建和产物测试。产物测试限制每种语言的首页 HTML 小于 120 KiB，并逐页核对完整目录中的名称、链接、介绍、统计数据和安装命令。每个资源在同一语言的默认分页中只出现一次。
+验证依次运行数据与交互测试、Astro 类型检查、静态构建和产物测试。产物测试限制每种语言的首页 HTML 小于 140 KiB，并逐页核对完整目录中的名称、链接、介绍、统计数据和安装命令。每个资源在同一语言的默认分页中只出现一次。
 
 新增条目时先同步 `README.md` 和 `README.en.md`，在 `site/` 下运行 `bun run added`、`bun run export-catalog`。核对并提交 `site/src/data/added-dates.json` 与 `mcp/catalog.snapshot.json` 中的新记录和相关计数，避免混入无关统计变化。
 
@@ -103,7 +105,7 @@ bun run --cwd site preview
 ## 指南、专题与稳定地址
 
 - 首页的「热门扩展选型指南」由 `DirectoryGuides.astro` 展示，Pi Durable 为主卡。文案随语言切换，入口取自发布注册表。「全部指南」列出更多指南，「浏览全部资源」进入完整目录。
-- `GuideIllustration.astro` 提供决策分流、子任务派发与网页来源三种装饰 SVG。仅支持精细指针悬停且未请求减少动态效果时播放一次，使用 transform / opacity；触摸与键盘操作不触发插图动画。禁止加入循环播放或动画运行依赖。
+- 图标基于 `kubai-icons` 按需深层导入，分三档渲染：指南卡、指南页头、播客入口和空状态用 `layered` 裸图标，配色取等明度 OKLCH 语义色（`emerald`、`teal`、`sky`、`violet`、`rose`）；顶部主导航、首页区块标题、一级类型标签、指南分组与播客面板标题用 `duotone`；顶栏操作按钮用 `line`，高频重复控件（资源卡片、搜索框、复制按钮等）经 `IconSprite.astro` 和 `lineStill()` 共享静态 SVG Sprite。首帧在构建期输出，仅在精细指针悬停且未开启减少动态效果时由 `kubai-icons.ts` 绑定动效。
 - 专题数据的 `resources` 用于完整比较与安装说明，`alternatives` 用于“更多实现”。Jev 专题采用 5 个主推、3 个补充实现；同名项目以作者区分，并与双语 README 中的资源名称完全一致。
 - 发布注册表：`site/src/data/published-routes.json`；只有 active 包获得目录详情入口，Jev 候选不会自动生成详情页。
 - 编辑内容：`site/src/data/categories/`、`packages/`、`topics/` 的双语 JSON；资源基础信息继续复用 catalog。

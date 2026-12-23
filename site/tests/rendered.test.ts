@@ -4,8 +4,11 @@ import { Window, type HTMLAnchorElement, type HTMLInputElement } from 'happy-dom
 import { loadStats, statsFor } from '../src/lib/stats';
 import { addedDateFor, loadAddedSnapshot } from '../src/lib/added';
 import type { Locale } from '../src/lib/catalog';
+import { featuredFor } from '../src/lib/curation';
 import { directoryOrder, directoryPages, directoryPath, PAGE_SIZE } from '../src/lib/directory-paths';
 import { initializeDirectory } from '../src/scripts/directory';
+import { renderSearchCard } from '../src/scripts/search-card';
+import type { SearchEntry, SearchIndex } from '../src/lib/search-index';
 import { loadPublishedCatalog as loadCatalog, getPublishedSlugs, packagePath, publishedRoutes, resolvePublishedResource, routePath, type RouteKind } from '../src/lib/published-routes';
 import { getEditorial } from '../src/lib/editorial';
 
@@ -55,6 +58,10 @@ function checkResourceCards(document: Window['document'], locale: Locale) {
     expect(row.getAttribute('data-trend')).toBe(metrics.trend === null ? null : String(metrics.trend));
     expect(row.getAttribute('data-added')).toBe(addedDateFor(resource, addedSnapshot));
     expect(row.querySelector('.resource-stats') !== null).toBe(metrics.stars !== null || metrics.weekly !== null);
+    const featured = featuredFor(resource);
+    const evidence = row.querySelector('.resource-featured');
+    expect(evidence?.getAttribute('href') ?? null).toBe(featured?.url ?? null);
+    if (featured) expect(evidence?.textContent).toContain(featured.version);
   }
   return cards.map(card => card.id);
 }
@@ -369,6 +376,27 @@ describe('published editorial pages', () => {
     } finally { win.happyDOM.abort(); }
   });
 
+  test.each(['en', 'zh'] as const)('%s featured search cards link to test results and identify the tested version', locale => {
+    const base = locale === 'zh' ? '/zh/' : '/';
+    const win = createWindow();
+    try {
+      win.document.write(readFileSync(new URL(`../dist${base}index.html`, import.meta.url), 'utf8'));
+      const index: SearchIndex = JSON.parse(readFileSync(new URL('../dist/search-index.json', import.meta.url), 'utf8'));
+      const featured = { version: '1.2.3', url: 'https://example.org/results/123' };
+      const render = (entry: SearchEntry) =>
+        renderSearchCard(win.document as unknown as Document, locale, entry, index.categories, '2026-12-01');
+      const card = render({ ...index.entries[0], featured });
+      const link = card.querySelector('a.resource-featured')!;
+      expect(link.querySelector('strong')?.textContent).toBe(locale === 'zh' ? '精选推荐' : 'Featured');
+      expect(link.textContent).toContain(locale === 'zh' ? '实测 1.2.3' : 'Tested 1.2.3');
+      expect(link.getAttribute('href')).toBe(featured.url);
+      expect(link.getAttribute('target')).toBe('_blank');
+      expect(link.getAttribute('rel')).toContain('noopener');
+      expect(link.hasAttribute('data-repo-link')).toBe(false);
+      expect(render({ ...index.entries[0], featured: undefined }).querySelector('.resource-featured')).toBeNull();
+    } finally { win.happyDOM.abort(); }
+  });
+
   test.each(['en', 'zh'] as const)('%s shared home search renders cards from the built index', async locale => {
     const base = locale === 'zh' ? '/zh/' : '/';
     const win = createWindow(`https://example.com${base}?q=Brave`);
@@ -460,6 +488,7 @@ describe('conversation pages', () => {
       try {
         win.document.write(readFileSync(new URL(`../dist${base}index.html`, import.meta.url), 'utf8'));
         expect(win.document.querySelectorAll('.talk-card')).toHaveLength(5);
+        expect(win.document.querySelectorAll('.talks-intro .kubai-icon').length).toBeGreaterThan(0);
         for (const slug of slugs) expect(win.document.querySelector(`a[href="${base}${slug}/"]`)).not.toBeNull();
       } finally { win.happyDOM.abort(); }
     });
@@ -513,6 +542,8 @@ describe('conversation pages', () => {
         expect(vtt).toContain(caption);
         expect(vtt.match(/ --> /g)?.length).toBe(data.segments.length);
         expect(win.document.querySelector('.talk-watch-layout .transcript-panel')).not.toBeNull();
+        expect(win.document.querySelector('.talk-watch-layout .transcript-panel .kubai-icon')).not.toBeNull();
+        expect(win.document.querySelector('.summary-panel .kubai-icon')).not.toBeNull();
         expect(win.document.querySelector('.talk-watch-layout .summary-panel')).toBeNull();
         expect(win.document.querySelectorAll('[data-start]').length).toBeGreaterThan(10);
         expect(win.document.querySelectorAll('[data-seek]').length).toBeGreaterThanOrEqual(3);
@@ -598,6 +629,7 @@ describe('conversation pages', () => {
           expect(win.document.querySelector(`a[href="${routePath(kind, slug, locale)}"]`)).not.toBeNull();
         }
       }
+      expect(win.document.querySelectorAll('.guide-index-card .kubai-icon').length).toBeGreaterThan(0);
     } finally { win.happyDOM.abort(); }
   });
 
@@ -612,12 +644,18 @@ describe('conversation pages', () => {
   test('SEO metadata, sprite icons, single description markup, and home HTML budget', () => {
     const dist = new URL('../dist/', import.meta.url);
     const htmlFiles = readdirSync(dist, { recursive: true }).map(String).filter(file => file.endsWith('.html'));
+    const favicons = new Set<string>();
     for (const file of htmlFiles) {
       const win = createWindow();
       try {
         const html = readFileSync(new URL(file, dist), 'utf8');
         win.document.write(html.split('</head>', 1)[0] + '</head>');
         expect(win.document.querySelector('meta[property="og:site_name"]')?.getAttribute('content'), file).toBe('Pi Index');
+        const icons = win.document.querySelectorAll('link[rel="icon"]');
+        expect(icons, file).toHaveLength(1);
+        const favicon = new URL(icons[0]!.getAttribute('href') ?? '', `https://piindex.dev/${file}`);
+        expect(favicon.searchParams.get('v'), file).toBeTruthy();
+        favicons.add(favicon.href);
         expect(win.document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href'), file).toBe('/logo-512.png');
         if (file !== '404.html') {
           expect(win.document.querySelector('meta[property="og:locale"]')?.getAttribute('content'), file).toBeTruthy();
@@ -633,9 +671,11 @@ describe('conversation pages', () => {
       } finally { win.happyDOM.abort(); }
     }
 
+    expect(favicons.size).toBe(1);
+
     for (const locale of ['en', 'zh'] as const) {
       const homeHtml = readFileSync(new URL(locale === 'zh' ? 'zh/index.html' : 'index.html', dist), 'utf8');
-      expect(Buffer.byteLength(homeHtml, 'utf8')).toBeLessThan(120 * 1024);
+      expect(Buffer.byteLength(homeHtml, 'utf8')).toBeLessThan(140 * 1024);
       const win = createWindow();
       try {
         win.document.write(homeHtml);
@@ -643,6 +683,11 @@ describe('conversation pages', () => {
         expect(win.document.querySelectorAll('.description-full')).toHaveLength(0);
         const resources = win.document.querySelectorAll('[data-resource]');
         expect(win.document.querySelectorAll('.resource-description p')).toHaveLength(resources.length);
+        expect(win.document.querySelectorAll('.directory-guides .guide-card .kubai-icon').length).toBeGreaterThanOrEqual(6);
+        expect(win.document.querySelectorAll('.kind-tabs .kind-tab .kubai-icon').length).toBeGreaterThanOrEqual(8);
+        expect(win.document.querySelectorAll('.header-nav .kubai-icon')).toHaveLength(3);
+        expect(win.document.querySelectorAll('.home-section h2 .kubai-icon')).toHaveLength(4);
+        expect(win.document.querySelectorAll('.resource .kubai-icon')).toHaveLength(0);
         const icons = win.document.querySelectorAll('svg use[href^="#icon-"]');
         expect(icons.length).toBeGreaterThan(resources.length);
         for (const icon of icons) expect(win.document.getElementById(icon.getAttribute('href')!.slice(1))).not.toBeNull();

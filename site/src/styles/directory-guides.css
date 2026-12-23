@@ -21,7 +21,8 @@
 }
 .guide-card--featured { background: var(--bg-featured); }
 .guide-card-copy { min-width: 0; }
-.guide-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.guide-card-top { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.guide-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; min-width: 0; flex: 1; }
 .guide-kicker {
   display: inline-flex;
   align-items: center;
@@ -35,9 +36,9 @@
   line-height: 1.4;
   white-space: nowrap;
 }
-.guide-card h3 { margin: 0; font-size: var(--text-lg); line-height: 1.35; letter-spacing: -.02em; font-weight: 600; color: var(--ink-primary); text-wrap: balance; }
+.guide-card h3 { margin: 0; font-size: var(--text-lg); line-height: 1.35; letter-spacing: -.02em; font-weight: 600; color: var(--ink-primary); text-wrap: balance; min-width: 0; }
 .guide-card p {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   color: var(--ink-muted);
   font-size: var(--text-sm);
   line-height: 1.55;
@@ -49,7 +50,7 @@
 .guide-card-link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   min-height: 36px;
   align-self: flex-start;
   color: var(--accent);
@@ -58,11 +59,12 @@
   border-radius: 4px;
 }
 .guide-card-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
-.guide-card-link > span { display: inline-block; font-size: var(--text-lg); }
+.guide-card-link .cta-icon { display: inline-flex; align-items: center; }
+.guides-all-link > span:last-child { display: inline-flex; align-items: center; }
 .guide-card-link:active { opacity: .7; }
 .guide-card:focus-within { box-shadow: var(--card-shadow-hover); }
 .package-guides { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 10px; font-size: var(--text-base); font-weight: 550; color: var(--ink-secondary); }
-.package-guides a { display: inline-flex; align-items: center; min-height: 36px; font-family: var(--mono); font-size: var(--text-sm); color: var(--accent); overflow-wrap: anywhere; }
+.package-guides a { display: inline-flex; align-items: center; min-height: 36px; font-size: var(--text-sm); color: var(--accent); overflow-wrap: anywhere; }
 .resource-guide-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--ink-muted); font-size: var(--text-sm); }
 .resource-guide-links a { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; }
 .resource-guide-links .package-link { color: var(--accent); font-weight: 550; }
@@ -71,8 +73,8 @@
   .guide-card:hover .guide-card-link, .guide-card-link:hover, .guides-all-link:hover, .package-guides a:hover, .resource-guide-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .guide-card-link > span { transition: transform 150ms ease; }
-  .guide-card:hover .guide-card-link > span { transform: translate(2px, -2px); }
+  .guide-card-link .cta-icon { transition: transform 150ms ease; }
+  .guide-card:hover .guide-card-link .cta-icon { transform: translate(2px, -2px); }
 }
 @media (max-width: 1080px) {
   .guides-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

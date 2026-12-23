@@ -16,7 +16,7 @@ export const text = {
     all: 'All resources', categories: 'Categories', subcategories: 'Subcategories', resources: 'resources',
     search: 'Search resources', placeholder: 'Search packages, features, or tools…', clear: 'Clear search',
     sortLabel: 'Sort by',
-    sort: { default: 'Featured', newest: 'Recently added', stars: 'Most stars', downloads: 'Weekly downloads', trend: 'Fastest growing' },
+    sort: { default: 'Default order', newest: 'Recently added', stars: 'Most stars', downloads: 'Weekly downloads', trend: 'Fastest growing' },
     newBadge: 'New',
     addedOn: 'Added {date}',
     guideBadge: 'Guide',

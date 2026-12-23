@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 155,
+      "count": 158,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -60,7 +60,7 @@
       "name": "Web Access & Search",
       "nameZh": "网页与搜索",
       "kind": "packages",
-      "count": 12,
+      "count": 13,
       "piindexUrl": "https://piindex.dev/?category=web-access-search",
       "guideUrl": "https://piindex.dev/categories/web-access-search/"
     },
@@ -96,7 +96,7 @@
       "name": "Security & Permission",
       "nameZh": "安全与权限",
       "kind": "packages",
-      "count": 17,
+      "count": 18,
       "piindexUrl": "https://piindex.dev/?category=security-permission",
       "guideUrl": null
     },
@@ -195,7 +195,7 @@
       "name": "Utilities",
       "nameZh": "实用工具",
       "kind": "packages",
-      "count": 19,
+      "count": 20,
       "piindexUrl": "https://piindex.dev/?category=utilities",
       "guideUrl": null
     },
@@ -835,6 +835,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=youtube-transcript-skills",
       "directoryUrl": "https://piindex.dev/?q=youtube-transcript-skills",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "gagansd-pi-web-search-6099938b",
+      "name": "@gagansd/pi-web-search",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Use search to find web pages and code or read URLs. Results include citations and can be ranked by a model. Queries go to external search providers. No API key is required by default. Requires Pi 1.0+ and Node 22.19+. By GaganSD. MIT."
+        ],
+        "zh": [
+          "用 search 搜索网页和代码、读取链接，返回带出处的结果，可选用模型重排。默认无需 API 密钥，查询会发送给外部搜索服务。需 Pi 1.0+ 和 Node 22.19+。作者：GaganSD。MIT。"
+        ]
+      },
+      "categories": [
+        "web-access-search"
+      ],
+      "searchText": " @gagansd/pi-web-search Use search to find web pages and code or read URLs. Results include citations and can be ranked by a model. Queries go to external search providers. No API key is required by default. Requires Pi 1.0+ and Node 22.19+. By GaganSD. MIT. 用 search 搜索网页和代码、读取链接，返回带出处的结果，可选用模型重排。默认无需 API 密钥，查询会发送给外部搜索服务。需 Pi 1.0+ 和 Node 22.19+。作者：GaganSD。MIT。 Web Access & Search packages pi install npm:@gagansd/pi-web-search 网页与搜索",
+      "projectUrl": "https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-web-search",
+      "repoUrl": "https://github.com/GaganSD/coding-agent-toolkit",
+      "npmPackage": "@gagansd/pi-web-search",
+      "npmUrl": "https://www.npmjs.com/package/@gagansd/pi-web-search",
+      "install": "pi install npm:@gagansd/pi-web-search",
+      "stars": 104,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-web-search",
+      "directoryUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-web-search",
       "guideUrl": null,
       "guides": []
     },
@@ -2306,6 +2337,37 @@
       "weeklyTrendPercent": 182,
       "piindexUrl": "https://piindex.dev/?q=pi-verdict",
       "directoryUrl": "https://piindex.dev/?q=pi-verdict",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "gagansd-pi-automode-0b7e1205",
+      "name": "@gagansd/pi-automode",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Checks tool calls against command and path rules with local approvals. This beta is off by default. Enabling it with /automode on blocks MCP and custom tools. Optional model review may send full commands and path metadata to the model. Approved commands run with your full user permissions. Requires macOS or Linux, Pi 1.0+, and Node 22.19+. By GaganSD. MIT."
+        ],
+        "zh": [
+          "按命令和路径规则检查工具调用，支持本地审批。测试版默认关闭，用 /automode on 启用后会拦截 MCP 和自定义工具。可选的模型审核可能发送命令原文和路径信息。获准命令以当前用户的完整权限运行。仅支持 macOS 和 Linux，需 Pi 1.0+ 和 Node 22.19+。作者：GaganSD。MIT。"
+        ]
+      },
+      "categories": [
+        "security-permission"
+      ],
+      "searchText": " @gagansd/pi-automode Checks tool calls against command and path rules with local approvals. This beta is off by default. Enabling it with /automode on blocks MCP and custom tools. Optional model review may send full commands and path metadata to the model. Approved commands run with your full user permissions. Requires macOS or Linux, Pi 1.0+, and Node 22.19+. By GaganSD. MIT. 按命令和路径规则检查工具调用，支持本地审批。测试版默认关闭，用 /automode on 启用后会拦截 MCP 和自定义工具。可选的模型审核可能发送命令原文和路径信息。获准命令以当前用户的完整权限运行。仅支持 macOS 和 Linux，需 Pi 1.0+ 和 Node 22.19+。作者：GaganSD。MIT。 Security & Permission packages pi install npm:@gagansd/pi-automode 安全与权限",
+      "projectUrl": "https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-automode",
+      "repoUrl": "https://github.com/GaganSD/coding-agent-toolkit",
+      "npmPackage": "@gagansd/pi-automode",
+      "npmUrl": "https://www.npmjs.com/package/@gagansd/pi-automode",
+      "install": "pi install npm:@gagansd/pi-automode",
+      "stars": 104,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-automode",
+      "directoryUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-automode",
       "guideUrl": null,
       "guides": []
     },
@@ -4745,6 +4807,37 @@
       "weeklyTrendPercent": -6,
       "piindexUrl": "https://piindex.dev/?q=pi-ask-user",
       "directoryUrl": "https://piindex.dev/?q=pi-ask-user",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "gagansd-pi-ask-fe243dfb",
+      "name": "@gagansd/pi-ask",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Interactive ask_user forms with single-select, multi-select, and free-text answers. In Pi’s terminal UI, background questions let the agent keep working while it waits. Answers, notes, and unfinished drafts are saved in the Pi session file. Requires Pi 1.0+. By GaganSD. MIT."
+        ],
+        "zh": [
+          "通过 ask_user 在终端提问，支持单选、多选和自由输入。在 Pi 交互式终端中，代理可在后台等待回答时继续工作。回答、备注和未提交的草稿会写入 Pi 会话文件。需 Pi 1.0+。作者：GaganSD。MIT。"
+        ]
+      },
+      "categories": [
+        "utilities"
+      ],
+      "searchText": " @gagansd/pi-ask Interactive ask_user forms with single-select, multi-select, and free-text answers. In Pi’s terminal UI, background questions let the agent keep working while it waits. Answers, notes, and unfinished drafts are saved in the Pi session file. Requires Pi 1.0+. By GaganSD. MIT. 通过 ask_user 在终端提问，支持单选、多选和自由输入。在 Pi 交互式终端中，代理可在后台等待回答时继续工作。回答、备注和未提交的草稿会写入 Pi 会话文件。需 Pi 1.0+。作者：GaganSD。MIT。 Utilities packages pi install npm:@gagansd/pi-ask 实用工具",
+      "projectUrl": "https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-ask",
+      "repoUrl": "https://github.com/GaganSD/coding-agent-toolkit",
+      "npmPackage": "@gagansd/pi-ask",
+      "npmUrl": "https://www.npmjs.com/package/@gagansd/pi-ask",
+      "install": "pi install npm:@gagansd/pi-ask",
+      "stars": 104,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-ask",
+      "directoryUrl": "https://piindex.dev/?q=%40gagansd%2Fpi-ask",
       "guideUrl": null,
       "guides": []
     },
@@ -7322,8 +7415,8 @@
       "guides": []
     },
     {
-      "id": "pi-n-26faa894",
-      "name": "Pi^n",
+      "id": "pi-n-2907ad98",
+      "name": "pi-n",
       "kind": "clients",
       "kindName": "Clients & SDKs",
       "kindNameZh": "客户端与 SDK",
@@ -7338,17 +7431,17 @@
       "categories": [
         "clients-sdks"
       ],
-      "searchText": " Pi^n Local-first workbench by zhexusun10. Review diffs beside one Pi or run several in parallel and pass changed files to the next task. Download for macOS, Windows or Linux (local browser). zhexusun10 开发的本地优先编程工作台。可在 Pi 对话旁查看 diff，也可让多个 Pi 并行开发，把改动交给下游任务验证。下载 macOS、Windows 桌面版或 Linux 本地浏览器版。 Clients & SDKs clients  客户端与 SDK",
-      "projectUrl": "https://github.com/zhexusun10/Pi-n",
-      "repoUrl": "https://github.com/zhexusun10/Pi-n",
+      "searchText": " pi-n Local-first workbench by zhexusun10. Review diffs beside one Pi or run several in parallel and pass changed files to the next task. Download for macOS, Windows or Linux (local browser). zhexusun10 开发的本地优先编程工作台。可在 Pi 对话旁查看 diff，也可让多个 Pi 并行开发，把改动交给下游任务验证。下载 macOS、Windows 桌面版或 Linux 本地浏览器版。 Clients & SDKs clients  客户端与 SDK",
+      "projectUrl": "https://github.com/zhexusun10/pi-n",
+      "repoUrl": "https://github.com/zhexusun10/pi-n",
       "npmPackage": null,
       "npmUrl": null,
       "install": null,
       "stars": null,
       "weeklyDownloads": null,
       "weeklyTrendPercent": null,
-      "piindexUrl": "https://piindex.dev/?q=Pi%5En",
-      "directoryUrl": "https://piindex.dev/?q=Pi%5En",
+      "piindexUrl": "https://piindex.dev/?q=pi-n",
+      "directoryUrl": "https://piindex.dev/?q=pi-n",
       "guideUrl": null,
       "guides": []
     },
