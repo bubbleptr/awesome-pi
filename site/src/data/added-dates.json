@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T09:03:34.250Z",
+  "generatedAt": "2026-12-23T05:30:34.732Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@accodev/hairline|https://github.com/accodev/hairline": "2026-12-17",
@@ -90,6 +90,7 @@
     "@victor-software-house/pi-curated-themes|https://github.com/victor-software-house/pi-curated-themes": "2026-05-30",
     "@vigolium/piolium|https://pi.dev/packages/@vigolium/piolium": "2026-05-30",
     "agent-comms|https://pi.dev/packages/agent-comms": "2026-05-30",
+    "agentswarm-pi|https://github.com/andrewsiah/agentswarm-pi": "2026-12-23",
     "antiburn|https://github.com/antiburn/antiburn": "2026-10-11",
     "antiproton|https://github.com/botiverse/antiproton": "2026-10-07",
     "betterwright|https://github.com/BetterWright/betterwright": "2026-08-19",

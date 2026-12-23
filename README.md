@@ -302,6 +302,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - [@cryptolibertus/pi-peer](https://pi.dev/packages/@cryptolibertus/pi-peer) - 本地 Pi-to-Pi 对等消息、斜杠命令、工具和运行时传输。`pi install npm:@cryptolibertus/pi-peer`
 - [@llblab/pi-telegram](https://pi.dev/packages/@llblab/pi-telegram) - Telegram 运行时适配器。`pi install npm:@llblab/pi-telegram`
 - [agent-comms](https://pi.dev/packages/agent-comms) - LLM 代理跨 harness 通信网格——房间、DM、在线状态。`pi install npm:agent-comms`
+- [agentswarm-pi](https://github.com/andrewsiah/agentswarm-pi) - 显式调用后读取 agentswarm.space 在线指南、查找公开任务并向平台提交成果。可能需要注册和保存凭证，安装时不会注册。作者 [andrewsiah](https://github.com/andrewsiah)。`pi install git:github.com/andrewsiah/agentswarm-pi@v1.0.0`
 
 ---
 

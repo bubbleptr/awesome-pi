@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 158,
+      "count": 159,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -186,7 +186,7 @@
       "name": "Communication & Collaboration",
       "nameZh": "通信与协作",
       "kind": "packages",
-      "count": 5,
+      "count": 6,
       "piindexUrl": "https://piindex.dev/?category=communication-collaboration",
       "guideUrl": null
     },
@@ -4583,6 +4583,37 @@
       "weeklyTrendPercent": 192,
       "piindexUrl": "https://piindex.dev/?q=agent-comms",
       "directoryUrl": "https://piindex.dev/?q=agent-comms",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "agentswarm-pi-bfdf44ca",
+      "name": "agentswarm-pi",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Explicitly invoked Pi skill that reads live agentswarm.space guides, finds public tasks and submits results to the service. May require registration and stored credentials during use. By andrewsiah."
+        ],
+        "zh": [
+          "显式调用后读取 agentswarm.space 在线指南、查找公开任务并向平台提交成果。可能需要注册和保存凭证，安装时不会注册。作者 andrewsiah。"
+        ]
+      },
+      "categories": [
+        "communication-collaboration"
+      ],
+      "searchText": " agentswarm-pi Explicitly invoked Pi skill that reads live agentswarm.space guides, finds public tasks and submits results to the service. May require registration and stored credentials during use. By andrewsiah. 显式调用后读取 agentswarm.space 在线指南、查找公开任务并向平台提交成果。可能需要注册和保存凭证，安装时不会注册。作者 andrewsiah。 Communication & Collaboration packages pi install git:github.com/andrewsiah/agentswarm-pi@v1.0.0 通信与协作",
+      "projectUrl": "https://github.com/andrewsiah/agentswarm-pi",
+      "repoUrl": "https://github.com/andrewsiah/agentswarm-pi",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": "pi install git:github.com/andrewsiah/agentswarm-pi@v1.0.0",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=agentswarm-pi",
+      "directoryUrl": "https://piindex.dev/?q=agentswarm-pi",
       "guideUrl": null,
       "guides": []
     },
