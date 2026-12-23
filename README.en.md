@@ -185,6 +185,7 @@ Development tools and code intelligence packages.
 - 🔥 [pi-interactive-shell](https://github.com/nicobailon/pi-interactive-shell) - Run interactive CLIs (vim / psql / ssh / rebase) in a TUI overlay the user can take over. `pi install npm:pi-interactive-shell`
 - [pi-tiaforge](https://github.com/tia-forge/tiaforge-plugins/tree/main/pi-plugin) - Search Siemens TIA Portal documentation and generate or render ladder diagrams. Cloud services require separate keys. Rendering is metered. Project access requires TiaLink on Windows and is read-only without authorization. By [tia-forge](https://github.com/tia-forge). `pi install npm:pi-tiaforge`
 - [pi-coding-harness](https://github.com/0xZeus1111/pi-coding-harness) - Adds Pi extensions and verification scripts to a Git project. Blocks selected edits pending approval and checks delivery. Cross-review requires pi-subagents. By [0xZeus1111](https://github.com/0xZeus1111). `npx -y pi-coding-harness@0.2.17 /path/to/project`
+- [rust-convert](https://github.com/TranHoaiPhu/rust-convert) - Assesses which modules to port to Rust, checks for weakened tests and compares outputs. Differential tests run specified commands or send cases to HTTP endpoints. Report redaction is opt-in. By [TranHoaiPhu](https://github.com/TranHoaiPhu). `pi install npm:rust-convert`
 
 > Code review: `pi-simplify` in [Code Review](#code-review). Browser tools: [Browser Automation](#browser-automation).
 

@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 162,
+      "count": 163,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -105,7 +105,7 @@
       "name": "Dev Tools & Code Intelligence",
       "nameZh": "开发与代码智能",
       "kind": "packages",
-      "count": 13,
+      "count": 14,
       "piindexUrl": "https://piindex.dev/?category=dev-tools-code-intelligence",
       "guideUrl": null
     },
@@ -2902,6 +2902,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=pi-coding-harness",
       "directoryUrl": "https://piindex.dev/?q=pi-coding-harness",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "rust-convert-11a7e6d9",
+      "name": "rust-convert",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Assesses which modules to port to Rust, checks for weakened tests and compares outputs. Differential tests run specified commands or send cases to HTTP endpoints. Report redaction is opt-in. By TranHoaiPhu."
+        ],
+        "zh": [
+          "评估哪些模块适合迁移到 Rust，检查测试是否被弱化，并比较新旧实现的输出。差分测试会执行指定命令或向指定 HTTP 服务发送用例，报告脱敏需手动开启。作者 TranHoaiPhu。"
+        ]
+      },
+      "categories": [
+        "dev-tools-code-intelligence"
+      ],
+      "searchText": " rust-convert Assesses which modules to port to Rust, checks for weakened tests and compares outputs. Differential tests run specified commands or send cases to HTTP endpoints. Report redaction is opt-in. By TranHoaiPhu. 评估哪些模块适合迁移到 Rust，检查测试是否被弱化，并比较新旧实现的输出。差分测试会执行指定命令或向指定 HTTP 服务发送用例，报告脱敏需手动开启。作者 TranHoaiPhu。 Dev Tools & Code Intelligence packages pi install npm:rust-convert 开发与代码智能",
+      "projectUrl": "https://github.com/TranHoaiPhu/rust-convert",
+      "repoUrl": "https://github.com/TranHoaiPhu/rust-convert",
+      "npmPackage": "rust-convert",
+      "npmUrl": "https://www.npmjs.com/package/rust-convert",
+      "install": "pi install npm:rust-convert",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=rust-convert",
+      "directoryUrl": "https://piindex.dev/?q=rust-convert",
       "guideUrl": null,
       "guides": []
     },
