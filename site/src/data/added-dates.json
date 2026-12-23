@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T05:30:37.805Z",
+  "generatedAt": "2026-12-23T05:30:39.110Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@accodev/hairline|https://github.com/accodev/hairline": "2026-12-17",
@@ -17,6 +17,7 @@
     "@codella/pi-theme-christmas|https://pi.dev/packages/@codella/pi-theme-christmas": "2026-05-30",
     "@codella/pi-theme-cyberpunk|https://github.com/codella/pi-packages": "2026-05-30",
     "@codella/pi-theme-grayscale|https://pi.dev/packages/@codella/pi-theme-grayscale": "2026-05-30",
+    "@cooocy/pi-catin-memory|https://github.com/cooocy/pi-extensions/tree/main/pi-catin-memory": "2026-12-23",
     "@cryptolibertus/pi-peer|https://pi.dev/packages/@cryptolibertus/pi-peer": "2026-05-30",
     "@dinglz/pi-worktree|https://github.com/dingdinglz/pi-worktree": "2026-09-08",
     "@eliemessiecode/pi-code-theme|https://github.com/ElieMessieCode/pi-code-theme": "2026-05-31",

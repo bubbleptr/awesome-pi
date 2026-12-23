@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 160,
+      "count": 161,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -114,7 +114,7 @@
       "name": "Persistent Memory",
       "nameZh": "持久化记忆",
       "kind": "packages",
-      "count": 7,
+      "count": 8,
       "piindexUrl": "https://piindex.dev/?category=persistent-memory",
       "guideUrl": null
     },
@@ -3088,6 +3088,37 @@
       "weeklyTrendPercent": -6,
       "piindexUrl": "https://piindex.dev/?q=pi-agent-journal",
       "directoryUrl": "https://piindex.dev/?q=pi-agent-journal",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "cooocy-pi-catin-memory-8f34cd7b",
+      "name": "@cooocy/pi-catin-memory",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Store Markdown notes by launch directory. The model sees an index and can read notes on demand. Different paths can share notes, so keep secrets out. By cooocy."
+        ],
+        "zh": [
+          "按启动目录保存本地 Markdown 记忆，向模型提供索引，按需读取正文。不同路径可能共用记忆，勿存密钥。作者 cooocy。"
+        ]
+      },
+      "categories": [
+        "persistent-memory"
+      ],
+      "searchText": " @cooocy/pi-catin-memory Store Markdown notes by launch directory. The model sees an index and can read notes on demand. Different paths can share notes, so keep secrets out. By cooocy. 按启动目录保存本地 Markdown 记忆，向模型提供索引，按需读取正文。不同路径可能共用记忆，勿存密钥。作者 cooocy。 Persistent Memory packages pi install npm:@cooocy/pi-catin-memory 持久化记忆",
+      "projectUrl": "https://github.com/cooocy/pi-extensions/tree/main/pi-catin-memory",
+      "repoUrl": "https://github.com/cooocy/pi-extensions",
+      "npmPackage": "@cooocy/pi-catin-memory",
+      "npmUrl": "https://www.npmjs.com/package/@cooocy/pi-catin-memory",
+      "install": "pi install npm:@cooocy/pi-catin-memory",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=%40cooocy%2Fpi-catin-memory",
+      "directoryUrl": "https://piindex.dev/?q=%40cooocy%2Fpi-catin-memory",
       "guideUrl": null,
       "guides": []
     },
