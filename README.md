@@ -140,6 +140,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [@spinejit/pi-btw-cached](https://github.com/GhabiX/pi-btw-cached) - 复用提示词缓存前缀的 `/btw` 旁路提问命令：在主会话运行期间基于同一缓存前缀提问，不调用工具、不写入会话历史。作者：[GhabiX](https://github.com/GhabiX)。Apache-2.0。`pi install npm:@spinejit/pi-btw-cached`
 - [pi-slate](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-slate) - 可自定义的 Pi 终端工作台，提供会话侧栏、内联语法高亮差异，并支持在兼容终端中预览图片。作者：[GaganSD](https://github.com/GaganSD)。MIT。`pi install npm:pi-slate`
 - [@accodev/hairline](https://github.com/accodev/hairline) - 在页脚显示上下文用量，全屏模式下可点击切换模型和思考级别。5 小时和 7 天的额度显示仅适用于 Anthropic 订阅。 作者：[accodev](https://github.com/accodev)。 `pi install npm:@accodev/hairline`
+- [pi-claude-code-ui](https://github.com/FammasMaz/pi-claude-code-ui) - 在 Pi 终端中折叠连续工具调用，高亮显示文件改动。扩展会在运行时修改界面，默认让模型为 Bash 命令补写简短标签，可用 `/cc-tools intent off` 关闭。作者 [FammasMaz](https://github.com/FammasMaz)。 `pi install npm:pi-claude-code-ui`
 
 ---
 
@@ -165,6 +166,8 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [pi-github-app-auth](https://github.com/tonyputi/pi-github-app-auth) - 为 Pi Agent 的 `bash` 工具中的 `git` 和 `gh` 命令提供独立的 GitHub App 身份与短期安装令牌，不更改个人终端凭据。作者：[tonyputi](https://github.com/tonyputi)。`pi install npm:pi-github-app-auth`
 - [claude-bulkhead](https://github.com/dooly6276/claude-bulkhead) - Pi 扩展（`pi/extension.js`，同一套检查也作为 Claude Code、Codex 插件提供），在 Pi 执行 bash 命令前读取命令文本，拦截无法撤销的命令并给出原因和安全写法，例如变量可能为空的 `rm -rf $D/`、`rsync --delete`，以及 `pkill -f node` 误伤其他会话。无依赖，只检查命令文本，不检查脚本内部的删除，也不是沙箱。作者：[dooly6276](https://github.com/dooly6276)。`pi install npm:claude-bulkhead`
 - [hardenship](https://github.com/TranHoaiPhu/hardenship) - 在 Pi 中静态检查源码和发布目录，提示可能泄露的密钥和误打包的文件。检查结果需人工复核。 作者：[TranHoaiPhu](https://github.com/TranHoaiPhu)。 `pi install npm:hardenship`
+- [pi-undohaven](https://github.com/Antipas/undohaven) - 为 Pi 的 agent 目录和受信项目的 `.pi` 目录保存加密快照，可回滚或迁移。需要 Node.js 22.19+ 和口令。本地备份免费，云端历史需要 UndoHaven Pro。 `pi install npm:pi-undohaven`
+- [@pushary/pi](https://github.com/Pushary/pushary-pi) - 可在手机或终端批准 Pi 和 oh-my-pi 的工具调用。手机推送需要 API 密钥和付费方案。服务端可收到命令、路径、文件改动与回复片段，自动脱敏可能遗漏敏感信息。 `pi install npm:@pushary/pi`
 
 ---
 
@@ -184,6 +187,8 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [@code-yeongyu/pi-ast-grep](https://github.com/code-yeongyu/pi-ast-grep) - AST 感知代码搜索/替换，支持 25 种语言。`pi install git:github.com/code-yeongyu/pi-ast-grep`
 - 🔥 [pi-interactive-shell](https://github.com/nicobailon/pi-interactive-shell) - TUI overlay 里跑交互式 CLI（vim / psql / ssh / rebase），用户可随时接管。`pi install npm:pi-interactive-shell`
 - [pi-tiaforge](https://github.com/tia-forge/tiaforge-plugins/tree/main/pi-plugin) - 检索 Siemens TIA Portal 文档、生成和渲染梯形图。云服务各需密钥，渲染计费。访问工程需 Windows 上的 TiaLink 网关，未授权时只读。 作者：[tia-forge](https://github.com/tia-forge)。 `pi install npm:pi-tiaforge`
+- [pi-coding-harness](https://github.com/0xZeus1111/pi-coding-harness) - 在 Git 项目中写入 Pi 扩展和验证脚本，按审批记录拦截部分编辑并检查交付结果。交叉评审另需 `pi-subagents`。作者 [0xZeus1111](https://github.com/0xZeus1111)。`npx -y pi-coding-harness@0.2.17 /path/to/project`
+- [rust-convert](https://github.com/TranHoaiPhu/rust-convert) - 评估哪些模块适合迁移到 Rust，检查测试是否被弱化，并比较新旧实现的输出。差分测试会执行指定命令或向指定 HTTP 服务发送用例，报告脱敏需手动开启。作者 [TranHoaiPhu](https://github.com/TranHoaiPhu)。 `pi install npm:rust-convert`
 
 > 代码审查见 [Code Review](#code-review) 的 `pi-simplify`。浏览器工具见 [Browser Automation](#browser-automation)。
 
@@ -200,6 +205,8 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [pi-memory-honcho](https://github.com/acsezen/pi-memory-honcho) - Honcho 支持的持久记忆，跨工作空间记忆共享。`pi install npm:pi-memory-honcho`
 - [pi-mate-companion](https://github.com/m-rui001/pi-mate-companion) - 伴侣向持久记忆：记什么由模型自己调 `remember`/`ponder` 决定，不自动入库；强度按 ACT-R 随真实经过时间衰减、被召回加固、睡眠时选择性降尺度。MIT。`pi install npm:@m-rui/pi-mate-companion`
 - [pi-agent-journal](https://github.com/zirkelc/agent-journal) - 由 agent 自主写的工作日志：每个里程碑一个带 frontmatter 的小 markdown 文件，用 `ls` 和 `grep` 即可检索。完全本地运行，不发网络请求。MIT。`pi install npm:pi-agent-journal`
+- [@cooocy/pi-catin-memory](https://github.com/cooocy/pi-extensions/tree/main/pi-catin-memory) - 按启动目录保存本地 Markdown 记忆，向模型提供索引，按需读取正文。不同路径可能共用记忆，勿存密钥。作者 [cooocy](https://github.com/cooocy)。`pi install npm:@cooocy/pi-catin-memory`
+- [Memory Cloud](https://github.com/DomiAi2026/memory-cloud) - 登录后用 CLI 技能和 Pi 扩展跨设备、跨助手检索记忆。开启同步会上传会话，云端可读且不自动脱敏。可排除目录、撤销设备授权或在网页端删除记忆。
 
 ---
 
@@ -260,6 +267,8 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [@narumitw/pi-worktree](https://github.com/narumiruna/pi-extensions) - 交互式 Git worktree：创建 / 切换 / 删除，并把 Pi 会话切到新工作区。`pi install npm:@narumitw/pi-worktree`
 - [@dinglz/pi-worktree](https://github.com/dingdinglz/pi-worktree) - 面向 Pi 的 Git worktree 工作流：隔离开发、校验 PR 发布结果，并支持恢复中断流程、合并回原工作目录。`pi install npm:@dinglz/pi-worktree`
 - [YYLO](https://github.com/yylo-dev/yylo) - 编码代理命令行编排器，将 Pi 作为子代理调度（`yy pi` / `--subagent pi`，支持 `.pi/skills`）：类型化任务生命周期、每任务独立分支/worktree、合并前独立校验、哈希回执。独立 CLI，非 Pi Package。`npm install --global @yylo/cli`
+- [@aholbreich/pi-tl](https://github.com/aholbreich/pi-tl) - 在 Pi 中用 `.tl/` 共享 Git 任务看板，让代理认领和更新任务。Bun 下请避免与 tl 命令行同时写入。作者 [aholbreich](https://github.com/aholbreich)。`pi install npm:@aholbreich/pi-tl`
+- [pi-binder](https://github.com/andykog/pi-binder) - 按会话在本地记录计划、评审意见、验证结果和决策，可用 `/binder` 查看。附件默认移入本地存储，可改为复制。需要 Node.js 22.19 或更高版本。作者 [andykog](https://github.com/andykog)。 `pi install npm:pi-binder`
 
 ---
 
@@ -302,6 +311,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - [@cryptolibertus/pi-peer](https://pi.dev/packages/@cryptolibertus/pi-peer) - 本地 Pi-to-Pi 对等消息、斜杠命令、工具和运行时传输。`pi install npm:@cryptolibertus/pi-peer`
 - [@llblab/pi-telegram](https://pi.dev/packages/@llblab/pi-telegram) - Telegram 运行时适配器。`pi install npm:@llblab/pi-telegram`
 - [agent-comms](https://pi.dev/packages/agent-comms) - LLM 代理跨 harness 通信网格——房间、DM、在线状态。`pi install npm:agent-comms`
+- [agentswarm-pi](https://github.com/andrewsiah/agentswarm-pi) - 显式调用后读取 agentswarm.space 在线指南、查找公开任务并向平台提交成果。可能需要注册和保存凭证，安装时不会注册。作者 [andrewsiah](https://github.com/andrewsiah)。`pi install git:github.com/andrewsiah/agentswarm-pi@v1.0.0`
 
 ---
 
@@ -344,6 +354,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - [jayshah5696/pi-agent-extensions](https://github.com/jayshah5696/pi-agent-extensions) - 15+ 扩展集合（sessions, ask_user, handoff, powerline-footer 等）。`pi install git:github.com/jayshah5696/pi-agent-extensions`
 - [pi-toolbox](https://www.npmjs.com/package/pi-toolbox) - 17 个扩展 + 11 个主题 + 技能和智能体编排模板的综合工具包。`pi install npm:pi-toolbox`
 - [pi-workstation](https://github.com/marv1nnnnn/pi-workstation) - 9 个手工制作主题（前卫剧场、赛博朋克、葛饰北斋风格等）+ 扩展。`pi install npm:pi-workstation`
+- [@craftos/agent-app-pi](https://github.com/CraftOS-dev/Agent-App/tree/main/harness-plugins/pi) - 用 `/agent-app` 和六个技能构建、修改和操作全栈应用。需先运行 `npm i -g agent-app-framework`。扩展加载时会写入本机桥接配置，应用可通过桥接让 Pi 无人值守执行命令，仅应为可信应用启用。`pi install npm:@craftos/agent-app-pi`
 
 ---
 
@@ -474,6 +485,8 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - [pi-agent-python-sdk](https://github.com/cheenulabs/pi-agent-python-sdk) - 非官方社区 Python SDK：以 RPC 模式启动 Pi CLI，提供类型化的同步/异步 API，支持提示、流式事件、会话与 RPC 控制。`python -m pip install pi-agent-python-sdk` · [PyPI](https://pypi.org/project/pi-agent-python-sdk/)
 - [PiRC](https://github.com/pirc-dev/pirc) - 通过手机或浏览器查看和控制多台 macOS、Linux 主机上的 Pi 会话。上游说明托管中继支持端到端加密，自托管中继不提供此功能。 作者：[soarez](https://github.com/soarez)。 `pi install npm:pirc-extension`
 - [Ordewell](https://github.com/ordewell/ordewell) - 开源工具（维护者 [ac-ciano](https://github.com/ac-ciano)）：把一个目标拆成可编辑的任务计划并行执行（Git 仓库中每个任务使用独立分支和 worktree），由你审查后合并。通过 RPC 模式运行你已安装的 Pi（1.5.2 或更高版本），Pi 既可做规划器，也可执行任务。独立应用（终端、桌面、VS Code），非 Pi Package。`npm install -g ordewell`
+- [pi-n](https://github.com/zhexusun10/pi-n) - [zhexusun10](https://github.com/zhexusun10) 开发的编程工作台，内置 Pi。可在对话旁审阅差异，也可让多个 Pi 并行工作，按任务依赖交接文件改动。需自行授权模型服务。[下载](https://github.com/zhexusun10/pi-n/releases/latest) macOS、Windows 桌面版或 Linux 本地浏览器版。
+- [Amble](https://github.com/AmbleCode/Amble) - 通过 `pi --mode rpc` 运行本机已安装的 Pi，可用手机预览正在开发的网页应用。主机需保持在线。局域网免费，外网可用付费中继或自配 Tailscale。
 
 
 ## Alternative Distributions
@@ -489,6 +502,8 @@ Pi 的 fork/替代发行版，提供开箱即用的增强体验。
 不是 Pi fork 的网站、目录和其他社区资源。
 
 - [omp packages](https://omppackages.com) - oh-my-pi 的 npm 插件目录，附带用户报告：每个 Pi Package 在 omp 上能否运行；并提供可放入 package README 的状态徽章。网站，非 Pi Package。作者 [paymog](https://github.com/paymog/omp-packages)。
+- [Piagent](https://piagent.fyi/) - 按用途整理 Pi 扩展、主题、技能和工具，提供入门指南、版本说明及社区新闻。
+- [Best Pi extensions for unattended runs](https://orbi.build/blog/best-pi-extensions/) - Orbi 团队在无终端和桌面会话的环境中测试了 20 个 Pi 扩展，记录哪些需要交互界面、哪些会改写后续会话的配置。
 
 
 ## Contributing

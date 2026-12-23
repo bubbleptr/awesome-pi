@@ -103,7 +103,15 @@ describe('README catalog', () => {
     expect(omp).toMatchObject({ kind: 'community', categories: ['community-resources'], install: null, url: 'https://omppackages.com' });
     expect(omp?.descriptions.en.join(' ')).toContain('Catalog of oh-my-pi plugins');
     expect(omp?.descriptions.zh.join(' ')).toContain('oh-my-pi 的 npm 插件目录');
-    expect(catalog.categories.find(category => category.id === 'community-resources')).toMatchObject({ name: 'Community Resources', kind: 'community', count: 1 });
+    const community = catalog.resources.filter(resource => resource.kind === 'community');
+    expect(catalog.categories.find(category => category.id === 'community-resources')).toMatchObject({
+      name: 'Community Resources', kind: 'community', count: community.length,
+    });
+    for (const resource of community) {
+      expect(resource.categories).toEqual(['community-resources']);
+      expect(resource.descriptions.en.length).toBeGreaterThan(0);
+      expect(resource.descriptions.zh.length).toBeGreaterThan(0);
+    }
     for (const name of ['@jmfederico/pi-web', 'pitago', 'Pace']) {
       expect(catalog.resources.find(resource => resource.name === name)?.kind).toBe('clients');
     }
