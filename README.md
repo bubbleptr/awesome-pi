@@ -227,6 +227,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [@spinejit/pi-spinejit](https://github.com/GhabiX/spine-plugin) - 面向长会话的子任务树上下文管理扩展：通过 `spine_open`、`spine_close`、`spine_next` 与 `spine_spawn` 维护持久化 SpineTree，在保持活跃工作与前缀缓存不变的同时将已闭合子任务折叠为提交结论，并提供交互式 `/spine-tree` 浏览器。作者：[GhabiX](https://github.com/GhabiX)。Apache-2.0。`pi install npm:@spinejit/pi-spinejit`
 - [pi-compaction-recall](https://github.com/shttty/compaction-recall) - 不替换宿主压缩逻辑，让模型在压缩后按当前分支原话检索（`history_recall`、`history_grep`、`history_expand`）并补全细节。基于 Node worker 内的内存 SQLite FTS5，支持英文词干、中日文双字索引、点号串精确匹配及 jieba 中文边界自动提示，每条用户消息只查一次、原地回放不破坏提示词缓存，支持 Pi 与 OMP。作者：[shttty](https://github.com/shttty)。MIT。`pi install npm:pi-compaction-recall`
 - [cachescope](https://github.com/TranHoaiPhu/cachescope) - 离线分析 Pi 会话日志，推测提示词缓存未命中的原因并估算成本。对支持分档计费的 Anthropic 模型，可模拟比较 5 分钟和 1 小时的缓存成本。 作者：[TranHoaiPhu](https://github.com/TranHoaiPhu)。 `pi install npm:cachescope`
+- [context-loom](https://github.com/yanhuojiyusheng/context-loom) - 绑定 127.0.0.1 的本地 HTTP 代理，在浏览器中查看 Pi 请求、Token 树状图、提示词缓存命中率与费用明细，并支持在代理层编辑后续上下文与预览缓存回本轮次。只读同步本地 JSONL 会话，不落盘 API 密钥。需 Node 24+，采用 MITNC-1.0 源码可用许可。作者：[yanhuojiyusheng](https://github.com/yanhuojiyusheng)。 `pi install npm:context-loom`
 
 ### Loop Engineering
 
