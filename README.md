@@ -490,6 +490,7 @@ Pi 的 fork/替代发行版，提供开箱即用的增强体验。
 不是 Pi fork 的网站、目录和其他社区资源。
 
 - [omp packages](https://omppackages.com) - oh-my-pi 的 npm 插件目录，附带用户报告：每个 Pi Package 在 omp 上能否运行；并提供可放入 package README 的状态徽章。网站，非 Pi Package。作者 [paymog](https://github.com/paymog/omp-packages)。
+- [Piagent](https://piagent.fyi/) - 按用途整理 Pi 扩展、主题、技能和工具，提供入门指南、版本说明及社区新闻。
 
 
 ## Contributing
