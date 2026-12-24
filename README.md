@@ -402,6 +402,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - [@smoose/pi-themes](https://github.com/smoosex/pi-themes) - 支持亮暗配对切换：Everforest、Tundra、Rosé Pine、OneDark、Gruvbox 等。`pi install npm:@smoose/pi-themes`
 - [my-pi-themes](https://pi.dev/packages/my-pi-themes) - 14 个主题：monokai-pro、onedark-pro、tokyo-dark、e-ink/e-ink-dark、gruvbox-light 等。`pi install npm:my-pi-themes`
 - [@matyah00/openpi](https://github.com/heyhuynhgiabuu/openpi) - 11 个捆绑主题 + 多智能体编排。`pi install npm:@matyah00/openpi`
+- [knurl-theme/pi](https://github.com/knurl-theme/pi) - Knurl：4 个中世纪现代主义风格主题（Poster、Brass、Enamel、Patina），均含亮色和暗色版本，灰色面板搭配各主题的一种主色。`pi install git:github.com/knurl-theme/pi`
 
 > 亦见 [Package Collections](#package-collections) 中的 [pi-toolbox](https://www.npmjs.com/package/pi-toolbox)。
 
