@@ -94,6 +94,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 
 - 🔥 [pi-mcp-adapter](https://github.com/nicobailon/pi-mcp-adapter) - 按需发现与调用 MCP 工具，支持惰性启动、元数据缓存和可选直接工具。作者估计代理定义约 200 Token，不含发现结果及调用内容。`pi install npm:pi-mcp-adapter`
 - [pi-durabletask-mcp](https://github.com/Nyarlathoteppppp/pi-durabletask-mcp) - Nyarlathoteppppp 维护的外部 MCP 桥接，让 Claude/Codex 委派 Pi，支持 steer、同会话 follow_up 和可选 SQLite 重启恢复；需已配置的全局 Pi，非 Pi 扩展。`npm install -g pi-durabletask-mcp`
+- [toolcue](https://github.com/AbderrhmanAbdellatif/toolcue) - 替换 Pi 内置 `tool_search` 的排序：按词匹配工具的名称、描述、参数和服务器，无需模型、密钥或联网。每次默认加载 5 个工具，内置为 8 个。对 `exposure` 为 `deferred` 的 MCP 服务器生效，需要 Pi 1.2 或更高版本。作者：[AbderrhmanAbdellatif](https://github.com/AbderrhmanAbdellatif)。`pi install npm:toolcue`
 
 > MCP 生态对接：[Bright Data Web MCP](https://github.com/earendil-works/pi/discussions/76), [Scrapeless MCP](https://github.com/earendil-works/pi/discussions/74)，以及任何兼容 MCP 的服务器。
 

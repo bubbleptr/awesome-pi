@@ -94,6 +94,7 @@ MCP (Model Context Protocol) adapter packages for connecting to external tool ec
 
 - 🔥 [pi-mcp-adapter](https://github.com/nicobailon/pi-mcp-adapter) - On-demand MCP discovery and calls, lazy startup, metadata caching and optional direct tools. The author estimates ~200 tokens for the proxy definition, excluding discovery and call content. `pi install npm:pi-mcp-adapter`
 - [pi-durabletask-mcp](https://github.com/Nyarlathoteppppp/pi-durabletask-mcp) - External MCP bridge maintained by Nyarlathoteppppp for Claude/Codex delegation to Pi, with steering, same-session follow-ups and optional SQLite restart recovery. Requires configured global Pi; not a Pi extension. `npm install -g pi-durabletask-mcp`
+- [toolcue](https://github.com/AbderrhmanAbdellatif/toolcue) - Replaces the ranking of Pi's own `tool_search`. Matches words in the names, descriptions, parameters and servers of the tools, without a model, a key or the network. Loads 5 tools by default, where Pi loads 8. Works for MCP servers with `deferred` exposure and needs Pi 1.2. By [AbderrhmanAbdellatif](https://github.com/AbderrhmanAbdellatif). `pi install npm:toolcue`
 
 > MCP ecosystem integration: [Bright Data Web MCP](https://github.com/earendil-works/pi/discussions/76), [Scrapeless MCP](https://github.com/earendil-works/pi/discussions/74), and any MCP-compatible server.
 

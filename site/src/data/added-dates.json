@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T05:32:03.176Z",
+  "generatedAt": "2026-12-24T15:24:59.929Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@accodev/hairline|https://github.com/accodev/hairline": "2026-12-17",
@@ -235,6 +235,7 @@
     "sift|https://github.com/timReynolds/sift": "2026-10-07",
     "tibo-rush|https://github.com/happyfeetw/tibo-rush": "2026-10-25",
     "tomsej/pi-ext|https://github.com/tomsej/pi-ext": "2026-05-30",
+    "toolcue|https://github.com/AbderrhmanAbdellatif/toolcue": "2026-12-24",
     "VS Code Pi Chat Provider|https://marketplace.visualstudio.com/items?itemName=tintinweb.vscode-pi-model-chat-provider": "2026-05-30",
     "webfox|https://github.com/mavam/webfox": "2026-10-07",
     "whimsical|https://github.com/mitsuhiko/agent-stuff": "2026-05-30",
