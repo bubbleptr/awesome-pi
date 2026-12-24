@@ -78,11 +78,12 @@ describe('public catalog document', () => {
     expect(doc.kinds.find(kind => kind.id === 'distributions')).toMatchObject({
       name: 'Distributions', nameZh: '替代发行版', piindexUrl: 'https://piindex.dev/?category=distributions',
     });
+    const communityCount = doc.packages.filter(pkg => pkg.kind === 'community').length;
     expect(doc.kinds.find(kind => kind.id === 'community')).toMatchObject({
-      name: 'Community Resources', nameZh: '社区资源', count: 1, piindexUrl: 'https://piindex.dev/?category=community',
+      name: 'Community Resources', nameZh: '社区资源', count: communityCount, piindexUrl: 'https://piindex.dev/?category=community',
     });
     expect(doc.categories.find(category => category.id === 'community-resources')).toMatchObject({
-      name: 'Community Resources', nameZh: '社区资源', kind: 'community', count: 1,
+      name: 'Community Resources', nameZh: '社区资源', kind: 'community', count: communityCount,
       piindexUrl: 'https://piindex.dev/?category=community-resources', guideUrl: null,
     });
     expect(doc.packages.find(pkg => pkg.name === 'omp packages')).toMatchObject({

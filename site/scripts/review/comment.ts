@@ -8,6 +8,9 @@ const positive = (n: unknown): n is number => typeof n === 'number' && Number.is
 const newer = (a: Version, b: Version) => a.runId > b.runId || (a.runId === b.runId && a.attempt > b.attempt);
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 
+// Only these errors may reach the public Actions log. Never include raw exceptions or API bodies.
+export class CommentError extends Error {}
+
 function ownedComment(row: unknown, issue: string) {
   // Check the immutable GitHub.com Actions account ID as well as its login and type.
   if (!object(row) || !object(row.user) || row.user.id !== 41898282 || row.user.type !== 'Bot'
@@ -18,7 +21,7 @@ function ownedComment(row: unknown, issue: string) {
   const match = version?.match(/^<!-- run-id:([1-9]\d*) attempt:([1-9]\d*) -->$/);
   if (!match) return null;
   const runId = Number(match[1]), attempt = Number(match[2]);
-  if (!positive(row.id) || !positive(runId) || !positive(attempt)) throw Error('Invalid catalog comment metadata.');
+  if (!positive(row.id) || !positive(runId) || !positive(attempt)) throw new CommentError('Invalid catalog comment metadata.');
   return { id: row.id, runId, attempt, body: row.body.replaceAll('\r\n', '\n') };
 }
 
@@ -29,16 +32,18 @@ export async function upsertComment(input: Input, request: Fetch = fetch): Promi
     || /^[^/]*--|-\/|\.git$|\.$/i.test(repo) || typeof head !== 'string' || !/^[a-f0-9]{40}$/.test(head)
     || !positive(pr) || !positive(runId) || !positive(attempt) || typeof token !== 'string' || !/^[\w.+~/-]+=*$/.test(token)
     || typeof body !== 'string' || !body.trim() || body.includes(token)
-    || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(body)) throw Error('Invalid catalog comment input.');
+    || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(body)) throw new CommentError('Invalid catalog comment input.');
   const text = marker + '\n<!-- run-id:' + runId + ' attempt:' + attempt + ' -->\n\n' + body.replaceAll('\r\n', '\n');
-  if (text.length > 65536) throw Error('Catalog comment exceeds the GitHub length limit.');
+  if (text.length > 65536) throw new CommentError('Catalog comment exceeds the GitHub length limit.');
 
   const root = 'https://api.github.com/repos/' + repo;
   const issue = '/issues/' + pr;
   const signal = AbortSignal.timeout(30000);
   async function api(path: string, method = 'GET') {
+    const failure = (reason: string) => new CommentError(`GitHub ${method} ${path} failed (${reason}).`);
+    let response: Response;
     try {
-      const response = await request(root + path, {
+      response = await request(root + path, {
         method, redirect: 'error', credentials: 'omit', signal,
         headers: {
           Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json',
@@ -46,17 +51,25 @@ export async function upsertComment(input: Input, request: Fetch = fetch): Promi
         },
         body: method === 'GET' ? undefined : JSON.stringify({ body: text }),
       });
-      if (!response.ok || response.redirected) throw Error();
-      const data: unknown = method === 'GET' ? await response.json() : null;
-      return { data, link: response.headers.get('link') };
-    } catch { throw Error('GitHub catalog comment ' + method + ' failed.'); }
+    } catch {
+      throw failure(signal.aborted ? 'timeout' : 'request failed');
+    }
+    if (!response.ok || response.redirected) {
+      const id = response.headers.get('x-github-request-id');
+      const trace = id && /^[a-f0-9:]{1,80}$/i.test(id) && !id.includes(token) ? ', request ID ' + id : '';
+      throw failure('HTTP ' + response.status + trace);
+    }
+    const data: unknown = method === 'GET' ? await response.json().catch(() => {
+      throw failure(signal.aborted ? 'timeout' : 'invalid JSON');
+    }) : null;
+    return { data, link: response.headers.get('link') };
   }
 
   let current: ReturnType<typeof ownedComment> = null;
   for (let page = 1; ; page++) {
-    if (page > 100) throw Error('Catalog comment pagination limit exceeded.');
+    if (page > 100) throw new CommentError('Catalog comment pagination limit exceeded.');
     const { data, link } = await api(issue + '/comments?per_page=100&page=' + page);
-    if (!Array.isArray(data) || data.length > 100 || !data.every(object)) throw Error('Invalid GitHub comment list.');
+    if (!Array.isArray(data) || data.length > 100 || !data.every(object)) throw new CommentError('Invalid GitHub comment list.');
     for (const row of data) {
       const candidate = ownedComment(row, root + issue);
       if (candidate && (!current || newer(candidate, current))) current = candidate;
