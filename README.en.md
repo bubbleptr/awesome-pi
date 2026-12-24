@@ -402,6 +402,7 @@ Theme collection packs — install multiple color schemes at once.
 - [@smoose/pi-themes](https://github.com/smoosex/pi-themes) - Light/dark pairing toggle: Everforest, Tundra, Rosé Pine, OneDark, Gruvbox, and more. `pi install npm:@smoose/pi-themes`
 - [my-pi-themes](https://pi.dev/packages/my-pi-themes) - 14 themes: monokai-pro, onedark-pro, tokyo-dark, e-ink/e-ink-dark, gruvbox-light, and more. `pi install npm:my-pi-themes`
 - [@matyah00/openpi](https://github.com/heyhuynhgiabuu/openpi) - 11 bundled themes + multi-agent orchestration. `pi install npm:@matyah00/openpi`
+- [knurl-theme/pi](https://github.com/knurl-theme/pi) - Knurl: 4 mid-century modern themes, Poster, Brass, Enamel and Patina, each in light and dark, with gray panels and one main color per theme. `pi install git:github.com/knurl-theme/pi`
 
 > Also listed under [Package Collections](#package-collections): [pi-toolbox](https://www.npmjs.com/package/pi-toolbox).
 
