@@ -946,16 +946,16 @@
       "kindNameZh": "扩展包",
       "descriptions": {
         "en": [
-          "Replaces the ranking of Pi's own tool search. Matches words in the names, descriptions, parameters and servers of the tools, without a model, a key or the network. Loads 5 tools by default, where Pi loads 8. Works for MCP servers with deferred exposure and needs Pi 1.2. By AbderrhmanAbdellatif."
+          "Replaces the ranking of Pi's own tool search. Matches words in the names, descriptions, parameters and servers of the tools, without a model, a key or the network. Loads 5 tools by default, and up to 3 more that give the ids these need. Pi loads 8. Works for MCP servers with deferred exposure and needs Pi 1.2. By AbderrhmanAbdellatif."
         ],
         "zh": [
-          "替换 Pi 内置工具搜索的排序：按词匹配工具的名称、描述、参数和服务器，无需模型、密钥或联网。每次默认加载 5 个工具，内置为 8 个。对 exposure 为 deferred 的 MCP 服务器生效，需要 Pi 1.2 或更高版本。作者：AbderrhmanAbdellatif。"
+          "替换 Pi 内置工具搜索的排序：按词匹配工具的名称、描述、参数和服务器，无需模型、密钥或联网。每次默认加载 5 个工具，并最多再加载 3 个能提供所需 ID 的工具；内置为 8 个。对 exposure 为 deferred 的 MCP 服务器生效，需要 Pi 1.2 或更高版本。作者：AbderrhmanAbdellatif。"
         ]
       },
       "categories": [
         "mcp-adapter"
       ],
-      "searchText": " toolcue Replaces the ranking of Pi's own tool search. Matches words in the names, descriptions, parameters and servers of the tools, without a model, a key or the network. Loads 5 tools by default, where Pi loads 8. Works for MCP servers with deferred exposure and needs Pi 1.2. By AbderrhmanAbdellatif. 替换 Pi 内置工具搜索的排序：按词匹配工具的名称、描述、参数和服务器，无需模型、密钥或联网。每次默认加载 5 个工具，内置为 8 个。对 exposure 为 deferred 的 MCP 服务器生效，需要 Pi 1.2 或更高版本。作者：AbderrhmanAbdellatif。 MCP Adapter packages pi install npm:toolcue MCP 适配",
+      "searchText": " toolcue Replaces the ranking of Pi's own tool search. Matches words in the names, descriptions, parameters and servers of the tools, without a model, a key or the network. Loads 5 tools by default, and up to 3 more that give the ids these need. Pi loads 8. Works for MCP servers with deferred exposure and needs Pi 1.2. By AbderrhmanAbdellatif. 替换 Pi 内置工具搜索的排序：按词匹配工具的名称、描述、参数和服务器，无需模型、密钥或联网。每次默认加载 5 个工具，并最多再加载 3 个能提供所需 ID 的工具；内置为 8 个。对 exposure 为 deferred 的 MCP 服务器生效，需要 Pi 1.2 或更高版本。作者：AbderrhmanAbdellatif。 MCP Adapter packages pi install npm:toolcue MCP 适配",
       "projectUrl": "https://github.com/AbderrhmanAbdellatif/toolcue",
       "repoUrl": "https://github.com/AbderrhmanAbdellatif/toolcue",
       "npmPackage": "toolcue",
