@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 169,
+      "count": 170,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -195,7 +195,7 @@
       "name": "Utilities",
       "nameZh": "实用工具",
       "kind": "packages",
-      "count": 20,
+      "count": 21,
       "piindexUrl": "https://piindex.dev/?category=utilities",
       "guideUrl": null
     },
@@ -5520,6 +5520,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=pi-plan-limits",
       "directoryUrl": "https://piindex.dev/?q=pi-plan-limits",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-droprouter-274f5694",
+      "name": "pi-droprouter",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Provider for DropRouter, a paid API with a prepaid balance. /model shows its live list of tool-capable models with context limits, thinking levels and prices. Needs a DropRouter key. By JaredStivala."
+        ],
+        "zh": [
+          "DropRouter（预付费付费 API）的模型提供商扩展：在 /model 中实时列出支持工具调用的模型，并带上下文上限、思考级别和价格。需要 DropRouter 密钥。作者：JaredStivala。"
+        ]
+      },
+      "categories": [
+        "utilities"
+      ],
+      "searchText": " pi-droprouter Provider for DropRouter, a paid API with a prepaid balance. /model shows its live list of tool-capable models with context limits, thinking levels and prices. Needs a DropRouter key. By JaredStivala. DropRouter（预付费付费 API）的模型提供商扩展：在 /model 中实时列出支持工具调用的模型，并带上下文上限、思考级别和价格。需要 DropRouter 密钥。作者：JaredStivala。 Utilities packages pi install git:github.com/JaredStivala/pi-droprouter 实用工具",
+      "projectUrl": "https://github.com/JaredStivala/pi-droprouter",
+      "repoUrl": "https://github.com/JaredStivala/pi-droprouter",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": "pi install git:github.com/JaredStivala/pi-droprouter",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=pi-droprouter",
+      "directoryUrl": "https://piindex.dev/?q=pi-droprouter",
       "guideUrl": null,
       "guides": []
     },
