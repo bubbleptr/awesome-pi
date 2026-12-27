@@ -487,6 +487,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - [Ordewell](https://github.com/ordewell/ordewell) - 开源工具（维护者 [ac-ciano](https://github.com/ac-ciano)）：把一个目标拆成可编辑的任务计划并行执行（Git 仓库中每个任务使用独立分支和 worktree），由你审查后合并。通过 RPC 模式运行你已安装的 Pi（1.5.2 或更高版本），Pi 既可做规划器，也可执行任务。独立应用（终端、桌面、VS Code），非 Pi Package。`npm install -g ordewell`
 - [pi-n](https://github.com/zhexusun10/pi-n) - [zhexusun10](https://github.com/zhexusun10) 开发的编程工作台，内置 Pi。可在对话旁审阅差异，也可让多个 Pi 并行工作，按任务依赖交接文件改动。需自行授权模型服务。[下载](https://github.com/zhexusun10/pi-n/releases/latest) macOS、Windows 桌面版或 Linux 本地浏览器版。
 - [Amble](https://github.com/AmbleCode/Amble) - 通过 `pi --mode rpc` 运行本机已安装的 Pi，可用手机预览正在开发的网页应用。主机需保持在线。局域网免费，外网可用付费中继或自配 Tailscale。
+- [Uncrooked](https://github.com/uncrooked/homebrew-tap) - Meridian 15 Ltd. 开发的原生 macOS（Apple Silicon，macOS 15+）网页视觉反馈应用：在 Chrome、Safari、Edge、Brave 或 Vivaldi 中边指边说，本地离线转写语音，将文字、带序号标记的屏幕画面与源码行号直接送入运行中、等待中或已关闭的 Pi 会话（加入时仅在 `~/.pi/agent/extensions/` 放入一个扩展文件，不改 `settings.json`）。独立商业应用（前 10 次录制免费，之后 US$15/月或 US$99/年），非 Pi Package。`brew install --cask uncrooked/tap/uncrooked`
 
 
 ## Alternative Distributions
