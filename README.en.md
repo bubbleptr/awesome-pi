@@ -246,6 +246,7 @@ Code review packages for improving code quality.
 - [@juicesharp/rpiv-advisor](https://github.com/juicesharp/rpiv-mono) - Model can request a second opinion from a stronger review model before taking action. `pi install npm:@juicesharp/rpiv-advisor`
 - [pi-ext/review](https://github.com/tomsej/pi-ext) - Multi-mode code review (GitHub PR, branch diff, uncommitted changes). `pi install git:github.com/tomsej/pi-ext`
 - [@accodev/pullywog](https://github.com/accodev/pullywog) - Track GitHub PRs and issues in Pi, approve PRs manually or rerun failed checks. Requires an authenticated GitHub CLI. Hover cards need full-screen mode. By [accodev](https://github.com/accodev). `pi install npm:@accodev/pullywog`
+- [claudexor](https://github.com/razzant/claudexor) - Ask a second coding agent for a read-only review of a diff in Pi. Requires built-in MCP, a configured Claudexor CLI and an agent account. Uses provider quota and may incur charges. Pi integration by Ouroboros. `pi install npm:claudexor`
 
 ---
 

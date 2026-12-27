@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T05:32:03.176Z",
+  "generatedAt": "2026-12-27T14:32:58.215Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@accodev/hairline|https://github.com/accodev/hairline": "2026-12-17",
@@ -104,6 +104,7 @@
     "cc-safety-net|https://github.com/kenryu42/cc-safety-net": "2026-10-21",
     "chord-postgres|https://github.com/Tctcl/chord-postgres": "2026-12-17",
     "claude-bulkhead|https://github.com/dooly6276/claude-bulkhead": "2026-11-29",
+    "claudexor|https://github.com/razzant/claudexor": "2026-12-27",
     "Cloudflare Agents SDK|https://github.com/cloudflare/agents": "2026-10-07",
     "code-yeongyu/senpi|https://github.com/code-yeongyu/senpi": "2026-05-30",
     "context-mode|https://pi.dev/packages/context-mode": "2026-05-30",

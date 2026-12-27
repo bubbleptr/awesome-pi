@@ -246,6 +246,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [@juicesharp/rpiv-advisor](https://github.com/juicesharp/rpiv-mono) - 模型可在行动前向更强的审查模型请求第二意见。`pi install npm:@juicesharp/rpiv-advisor`
 - [pi-ext/review](https://github.com/tomsej/pi-ext) - 多模式代码审查（GitHub PR、分支 diff、未提交更改）。`pi install git:github.com/tomsej/pi-ext`
 - [@accodev/pullywog](https://github.com/accodev/pullywog) - 在 Pi 中跟踪 GitHub PR 和 Issue，手动批准 PR 或重跑失败的检查。需登录 GitHub CLI，悬浮卡片需全屏模式。 作者：[accodev](https://github.com/accodev)。 `pi install npm:@accodev/pullywog`
+- [claudexor](https://github.com/razzant/claudexor) - 在 Pi 中请另一位编程智能体以只读方式复审代码改动。需要 Pi 内置的 MCP、已配置的 Claudexor CLI 和智能体账号。会消耗服务商配额，可能产生费用。Pi 集成由 Ouroboros 提供。 `pi install npm:claudexor`
 
 ---
 

@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 169,
+      "count": 170,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -141,7 +141,7 @@
       "name": "Code Review",
       "nameZh": "代码审查",
       "kind": "packages",
-      "count": 6,
+      "count": 7,
       "piindexUrl": "https://piindex.dev/?category=code-review",
       "guideUrl": null
     },
@@ -3932,6 +3932,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=%40accodev%2Fpullywog",
       "directoryUrl": "https://piindex.dev/?q=%40accodev%2Fpullywog",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "claudexor-e49b4935",
+      "name": "claudexor",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Ask a second coding agent for a read-only review of a diff in Pi. Requires built-in MCP, a configured Claudexor CLI and an agent account. Uses provider quota and may incur charges. Pi integration by Ouroboros."
+        ],
+        "zh": [
+          "在 Pi 中请另一位编程智能体以只读方式复审代码改动。需要 Pi 内置的 MCP、已配置的 Claudexor CLI 和智能体账号。会消耗服务商配额，可能产生费用。Pi 集成由 Ouroboros 提供。"
+        ]
+      },
+      "categories": [
+        "code-review"
+      ],
+      "searchText": " claudexor Ask a second coding agent for a read-only review of a diff in Pi. Requires built-in MCP, a configured Claudexor CLI and an agent account. Uses provider quota and may incur charges. Pi integration by Ouroboros. 在 Pi 中请另一位编程智能体以只读方式复审代码改动。需要 Pi 内置的 MCP、已配置的 Claudexor CLI 和智能体账号。会消耗服务商配额，可能产生费用。Pi 集成由 Ouroboros 提供。 Code Review packages pi install npm:claudexor 代码审查",
+      "projectUrl": "https://github.com/razzant/claudexor",
+      "repoUrl": "https://github.com/razzant/claudexor",
+      "npmPackage": "claudexor",
+      "npmUrl": "https://www.npmjs.com/package/claudexor",
+      "install": "pi install npm:claudexor",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=claudexor",
+      "directoryUrl": "https://piindex.dev/?q=claudexor",
       "guideUrl": null,
       "guides": []
     },
