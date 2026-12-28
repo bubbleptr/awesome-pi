@@ -226,6 +226,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [@hypabolic/pi-hypa](https://github.com/Hypabolic/Hypa) - 本地确定性压缩嘈杂命令输出（git / docker / kubectl 等），再进上下文。`pi install npm:@hypabolic/pi-hypa`
 - [@spinejit/pi-spinejit](https://github.com/GhabiX/spine-plugin) - 面向长会话的子任务树上下文管理扩展：通过 `spine_open`、`spine_close`、`spine_next` 与 `spine_spawn` 维护持久化 SpineTree，在保持活跃工作与前缀缓存不变的同时将已闭合子任务折叠为提交结论，并提供交互式 `/spine-tree` 浏览器。作者：[GhabiX](https://github.com/GhabiX)。Apache-2.0。`pi install npm:@spinejit/pi-spinejit`
 - [pi-compaction-recall](https://github.com/shttty/compaction-recall) - 不替换宿主压缩逻辑，让模型在压缩后按当前分支原话检索（`history_recall`、`history_grep`、`history_expand`）并补全细节。基于 Node worker 内的内存 SQLite FTS5，支持英文词干、中日文双字索引、点号串精确匹配及 jieba 中文边界自动提示，每条用户消息只查一次、原地回放不破坏提示词缓存，支持 Pi 与 OMP。作者：[shttty](https://github.com/shttty)。MIT。`pi install npm:pi-compaction-recall`
+- [pi-session-awareness](https://github.com/wxofli/pi-session-awareness) - 仅将当前会话 ID 和 JSONL 路径加入系统提示，方便压缩后用已有工具回查。不读取历史或新增工具；模型供应商可见路径。作者：[wxofli](https://github.com/wxofli)。`pi install git:github.com/wxofli/pi-session-awareness@v0.1.0`
 - [cachescope](https://github.com/TranHoaiPhu/cachescope) - 离线分析 Pi 会话日志，推测提示词缓存未命中的原因并估算成本。对支持分档计费的 Anthropic 模型，可模拟比较 5 分钟和 1 小时的缓存成本。 作者：[TranHoaiPhu](https://github.com/TranHoaiPhu)。 `pi install npm:cachescope`
 
 ### Loop Engineering
