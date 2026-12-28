@@ -29,7 +29,7 @@
       "id": "durable",
       "name": "Built on Pi Durable",
       "nameZh": "基于 Pi Durable",
-      "count": 17,
+      "count": 18,
       "piindexUrl": "https://piindex.dev/?category=durable"
     },
     {
@@ -267,7 +267,7 @@
       "name": "Built on Pi Durable",
       "nameZh": "基于 Pi Durable",
       "kind": "durable",
-      "count": 17,
+      "count": 18,
       "piindexUrl": "https://piindex.dev/?category=built-on-pi-durable",
       "guideUrl": null
     },
@@ -7628,6 +7628,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=%40usecontextlayer%2Fpi-durable-assistant-ui",
       "directoryUrl": "https://piindex.dev/?q=%40usecontextlayer%2Fpi-durable-assistant-ui",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "gooko-18496cbb",
+      "name": "Gooko",
+      "kind": "durable",
+      "kindName": "Built on Pi Durable",
+      "kindNameZh": "基于 Pi Durable",
+      "descriptions": {
+        "en": [
+          "AI assistant that lives on your own computer, for code and everyday life. Just tell it: coding goes to a task that comes back with a pull request, scheduled work runs on time, and it comes to you when a decision is yours. It remembers what you tell it, in one conversation that keeps going. Run it on a Mac or Linux computer that stays on and pick up the same conversation from your other devices (local network, or a private one such as Tailscale); an iPhone app is on the way to the App Store. Conversations run on Pi Durable and are stored on your machine. Download the Mac app from GitHub Releases, or install only the server. By yikZero."
+        ],
+        "zh": [
+          "住在你自己电脑上的 AI 助手，写代码，也管日常琐事。跟它说一声就行：要写代码，它派任务去改好、提 PR；定时的事，到点就办；要你拿主意时才来找你。它记得你说过的事，一段对话可以一直聊下去。装在一台常开的 Mac 或 Linux 上，几台设备都能连上接着聊（局域网或 Tailscale 等私有网络），iPhone 版准备上架。对话由 Pi Durable 运行，保存在本机。从 GitHub Releases 下载 Mac 版，或只装服务端。 作者：yikZero。"
+        ]
+      },
+      "categories": [
+        "built-on-pi-durable"
+      ],
+      "searchText": " Gooko AI assistant that lives on your own computer, for code and everyday life. Just tell it: coding goes to a task that comes back with a pull request, scheduled work runs on time, and it comes to you when a decision is yours. It remembers what you tell it, in one conversation that keeps going. Run it on a Mac or Linux computer that stays on and pick up the same conversation from your other devices (local network, or a private one such as Tailscale); an iPhone app is on the way to the App Store. Conversations run on Pi Durable and are stored on your machine. Download the Mac app from GitHub Releases, or install only the server. By yikZero. 住在你自己电脑上的 AI 助手，写代码，也管日常琐事。跟它说一声就行：要写代码，它派任务去改好、提 PR；定时的事，到点就办；要你拿主意时才来找你。它记得你说过的事，一段对话可以一直聊下去。装在一台常开的 Mac 或 Linux 上，几台设备都能连上接着聊（局域网或 Tailscale 等私有网络），iPhone 版准备上架。对话由 Pi Durable 运行，保存在本机。从 GitHub Releases 下载 Mac 版，或只装服务端。 作者：yikZero。 Built on Pi Durable durable  基于 Pi Durable",
+      "projectUrl": "https://github.com/yikZero/gooko",
+      "repoUrl": "https://github.com/yikZero/gooko",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Gooko",
+      "directoryUrl": "https://piindex.dev/?q=Gooko",
       "guideUrl": null,
       "guides": []
     },
