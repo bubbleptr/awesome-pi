@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T09:53:10.824Z",
+  "generatedAt": "2026-12-28T09:57:54.375Z",
   "github": {
     "0xZeus1111/pi-coding-harness": {
       "stars": 6
@@ -71,7 +71,7 @@
       "stars": 568
     },
     "backnotprop/plannotator": {
-      "stars": 17849
+      "stars": 17850
     },
     "baphuongna/pi-crew": {
       "stars": 60
@@ -95,7 +95,7 @@
       "stars": 313
     },
     "can1357/oh-my-pi": {
-      "stars": 42107
+      "stars": 42108
     },
     "carderne/pi-sandbox": {
       "stars": 324
@@ -350,7 +350,7 @@
       "stars": 151
     },
     "mksglu/context-mode": {
-      "stars": 44932
+      "stars": 44933
     },
     "monotykamary/pi-fabric": {
       "stars": 376
@@ -479,7 +479,7 @@
       "stars": 66
     },
     "thruwire/foreman": {
-      "stars": 870
+      "stars": 871
     },
     "tia-forge/tiaforge-plugins": {
       "stars": 2
@@ -564,9 +564,6 @@
     },
     "zirkelc/agent-journal": {
       "stars": 10
-    },
-    "ztxtech/layer-guard": {
-      "stars": 1
     }
   },
   "npm": {
@@ -576,8 +573,8 @@
       "repo": "a5c-ai/babysitter-pi"
     },
     "@accodev/hairline": {
-      "weekly": 603,
-      "trend": -65,
+      "weekly": 447,
+      "trend": -26,
       "repo": null
     },
     "@accodev/pullywog": {
@@ -641,8 +638,8 @@
       "repo": "CryptoLibertus/pi-peer"
     },
     "@dinglz/pi-worktree": {
-      "weekly": 28,
-      "trend": -28,
+      "weekly": 39,
+      "trend": 39,
       "repo": null
     },
     "@eliemessiecode/pi-code-theme": {
@@ -956,8 +953,8 @@
       "repo": null
     },
     "@spinejit/pi-spinejit": {
-      "weekly": 267,
-      "trend": 70,
+      "weekly": 157,
+      "trend": -42,
       "repo": null
     },
     "@spinejit/pi-timeout-policy": {
@@ -996,8 +993,8 @@
       "repo": null
     },
     "@vigolium/piolium": {
-      "weekly": 750,
-      "trend": -21,
+      "weekly": 955,
+      "trend": 12,
       "repo": "vigolium/piolium"
     },
     "@y0usaf/pi-jev": {
@@ -1046,8 +1043,8 @@
       "repo": "mksglu/context-mode"
     },
     "gentle-engram": {
-      "weekly": 4642,
-      "trend": -6,
+      "weekly": 4924,
+      "trend": 35,
       "repo": "Gentleman-Programming/engram"
     },
     "gentle-pi": {
@@ -1376,8 +1373,8 @@
       "repo": null
     },
     "pi-system-theme": {
-      "weekly": 45,
-      "trend": -42,
+      "weekly": 77,
+      "trend": 35,
       "repo": "ferologics/pi-system-theme"
     },
     "pi-terminal-theme": {
@@ -1411,8 +1408,8 @@
       "repo": null
     },
     "pi-tiaforge": {
-      "weekly": 105,
-      "trend": 19,
+      "weekly": 111,
+      "trend": 6,
       "repo": null
     },
     "pi-tidy": {
@@ -1441,8 +1438,8 @@
       "repo": null
     },
     "pi-venice": {
-      "weekly": 127,
-      "trend": 79,
+      "weekly": 149,
+      "trend": 17,
       "repo": null
     },
     "pi-verdict": {
