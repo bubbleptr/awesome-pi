@@ -189,6 +189,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [pi-tiaforge](https://github.com/tia-forge/tiaforge-plugins/tree/main/pi-plugin) - 检索 Siemens TIA Portal 文档、生成和渲染梯形图。云服务各需密钥，渲染计费。访问工程需 Windows 上的 TiaLink 网关，未授权时只读。 作者：[tia-forge](https://github.com/tia-forge)。 `pi install npm:pi-tiaforge`
 - [pi-coding-harness](https://github.com/0xZeus1111/pi-coding-harness) - 在 Git 项目中写入 Pi 扩展和验证脚本，按审批记录拦截部分编辑并检查交付结果。交叉评审另需 `pi-subagents`。作者 [0xZeus1111](https://github.com/0xZeus1111)。`npx -y pi-coding-harness@0.2.17 /path/to/project`
 - [rust-convert](https://github.com/TranHoaiPhu/rust-convert) - 评估哪些模块适合迁移到 Rust，检查测试是否被弱化，并比较新旧实现的输出。差分测试会执行指定命令或向指定 HTTP 服务发送用例，报告脱敏需手动开启。作者 [TranHoaiPhu](https://github.com/TranHoaiPhu)。 `pi install npm:rust-convert`
+- [pi-first-worker](https://github.com/primitivesystemsdev/pi-first-worker) - 用 /first-job 将 TypeScript 后台任务加入 SQLite 队列。重新打开 Pi 后用 /check-first-job 核对，再在终端运行工作进程。用 /first-export 试着导出十万行 CSV。请在可信项目中使用 npm 版 Pi 1.11.0 和 Node 24.24 及以上的 24.x 版本。作者为 Primitive Systems。 `pi install --local git:github.com/primitivesystemsdev/pi-first-worker@8b91faf465d4213169e595485bcd60b114555e90`
 
 > 代码审查见 [Code Review](#code-review) 的 `pi-simplify`。浏览器工具见 [Browser Automation](#browser-automation)。
 
