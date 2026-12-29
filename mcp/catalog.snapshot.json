@@ -3046,12 +3046,12 @@
       "categories": [
         "dev-tools-code-intelligence"
       ],
-      "searchText": " pi-first-worker Queue a TypeScript background job in SQLite with /first-job. Reopen Pi to check it with /check-first-job, then run the worker in a terminal. Try a 100,000-row CSV export with /first-export. Use a trusted project, the npm build of Pi 1.11.0 and Node 24.24+ on 24.x. By Primitive Systems. 用 /first-job 将 TypeScript 后台任务加入 SQLite 队列。重新打开 Pi 后用 /check-first-job 核对，再在终端运行工作进程。用 /first-export 试着导出十万行 CSV。请在可信项目中使用 npm 版 Pi 1.11.0 和 Node 24.24 及以上的 24.x 版本。作者为 Primitive Systems。 Dev Tools & Code Intelligence packages pi install --local git:github.com/primitivesystemsdev/pi-first-worker@8b91faf465d4213169e595485bcd60b114555e90 开发与代码智能",
+      "searchText": " pi-first-worker Queue a TypeScript background job in SQLite with /first-job. Reopen Pi to check it with /check-first-job, then run the worker in a terminal. Try a 100,000-row CSV export with /first-export. Use a trusted project, the npm build of Pi 1.11.0 and Node 24.24+ on 24.x. By Primitive Systems. 用 /first-job 将 TypeScript 后台任务加入 SQLite 队列。重新打开 Pi 后用 /check-first-job 核对，再在终端运行工作进程。用 /first-export 试着导出十万行 CSV。请在可信项目中使用 npm 版 Pi 1.11.0 和 Node 24.24 及以上的 24.x 版本。作者为 Primitive Systems。 Dev Tools & Code Intelligence packages pi install --local git:github.com/primitivesystemsdev/pi-first-worker@a8a884376aafa0534b9da585469bff789ad971bd 开发与代码智能",
       "projectUrl": "https://github.com/primitivesystemsdev/pi-first-worker",
       "repoUrl": "https://github.com/primitivesystemsdev/pi-first-worker",
       "npmPackage": null,
       "npmUrl": null,
-      "install": "pi install --local git:github.com/primitivesystemsdev/pi-first-worker@8b91faf465d4213169e595485bcd60b114555e90",
+      "install": "pi install --local git:github.com/primitivesystemsdev/pi-first-worker@a8a884376aafa0534b9da585469bff789ad971bd",
       "stars": null,
       "weeklyDownloads": null,
       "weeklyTrendPercent": null,
