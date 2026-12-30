@@ -126,7 +126,8 @@ jobs:
             review)
               text="${ADVICE:-请修改投稿 · 检查投稿格式和差异}"
               case "${text%% · *}" in
-                建议收录|待核验|转人工审查) state=pending; text="$text · 等待人工审核" ;;
+                建议收录|待核验|转人工审查) state=success; text="$text · 等待人工审核" ;;
+                建议补证) state=pending ;;
                 *) state=failure ;;
               esac ;;
             *) state=error; text="核验未完成" ;;
