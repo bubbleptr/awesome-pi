@@ -1,3 +1,6 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { YAML } from 'bun';
 import { describe, expect, test } from 'bun:test';
 import { queueSummary, type PullRequest } from '../scripts/review/queue';
 import { submissions } from '../scripts/review/backlog';
@@ -11,7 +14,50 @@ function pr(number: number, description: string | null, state = 'FAILURE', targe
   return { number, title: 'Pi 工具', isDraft: false, headRefOid: commit.oid, commits: { nodes: [{ commit }] } };
 }
 
+// Exercise the actual report step without a token or a network request.
+function report(advice: string, tier = 'review', checks = 'success') {
+  const file = new URL('../../.github/workflows/catalog-review.yml', import.meta.url);
+  const workflow = YAML.parse(readFileSync(file, 'utf8')) as {
+    jobs: { report: { steps: { id: string; run: string }[] } };
+  };
+  const script = workflow.jobs.report.steps.find(step => step.id === 'status')!.run;
+  const fields = execFileSync('bash', ['-ec', 'gh() { printf "%s\\n" "$@"; }\n' + script], {
+    encoding: 'utf8',
+    env: { ADVICE: advice, TIER: tier, CHECKS: checks, POINTS: '80', GITHUB_RUN_ATTEMPT: '1',
+      GITHUB_SERVER_URL: 'https://github.com', GITHUB_REPOSITORY: repo, GITHUB_RUN_ID: '42' },
+  });
+  return Object.fromEntries(fields.trim().split('\n').filter(s => s.includes('=')).map(s => s.split('=')));
+}
+
 describe('open catalog review queue', () => {
+  test('reports recommendations as awaiting a maintainer even with a high evidence score', () => {
+    const status = report('建议收录 · 90/100 · 按扩展收录');
+    expect(status.state).toBe('pending');
+    expect(status.description).toContain('等待人工审核');
+  });
+
+  test('preserves evidence and actions for pending reviews alongside older failures', () => {
+    const summary = queueSummary(repo, [
+      pr(1, '建议收录 · 90/100 · 按扩展收录 · 等待人工审核 · 查看核验明细', 'PENDING'),
+      pr(2, '建议收录 · 85/100 · 按扩展收录', 'FAILURE'),
+      pr(3, '转人工审查 · 未打分', 'PENDING'),
+      pr(4, '待核验 · 50/100', 'PENDING'),
+      pr(5, '精选推荐 · 100/100', 'PENDING'),
+    ]);
+    expect(summary).toContain('建议收录 2 · 待核验 1 · 转人工审查 1 · 核验中 1');
+    expect(summary).toContain('| 建议收录 | 90 | 按扩展收录 | [#1]');
+    expect(summary).not.toContain('精选推荐');
+  });
+
+  test('keeps failures and formal decisions distinct from manual review', () => {
+    expect(report('建议补证 · 85/100 · 提供 Pi 适配器实测').state).toBe('failure');
+    expect(report('暂缓收录 · 85/100 · 核查上游失败的检查').state).toBe('failure');
+    expect(report('请修改投稿 · 补齐双语条目和资料来源').state).toBe('failure');
+    expect(report('建议收录 · 90/100 · 按扩展收录', 'review', 'failure').state).toBe('error');
+    expect(report('', 'listed').state).toBe('success');
+    expect(report('', 'featured').state).toBe('success');
+  });
+
   test('only replays open non-draft directory changes against main', () => {
     const entry = { ...pr(1, null), baseRefName: 'main', files: { nodes: [{ path: 'README.en.md' }] } };
     expect(submissions([entry, { ...entry, isDraft: true }, { ...entry, baseRefName: 'dev' },

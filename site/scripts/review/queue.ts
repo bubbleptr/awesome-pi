@@ -25,6 +25,7 @@ export type PullRequest = {
 
 const approved = ['精选推荐', '普通收录'];
 const review = ['建议收录', '建议补证', '请修改投稿', '暂缓收录', '待核验', '转人工审查'];
+const manualReview = ['建议收录', '待核验', '转人工审查'];
 const priority = [...approved, ...review, '核验未完成', '核验中', '未核实', '提交待确认', '无状态', '草稿'];
 
 function decision(pr: PullRequest, runs: string) {
@@ -36,10 +37,13 @@ function decision(pr: PullRequest, runs: string) {
   const { state, description, targetUrl } = context;
   if (!targetUrl?.startsWith(runs) || !/^[1-9]\d*$/.test(targetUrl.slice(runs.length))) return { label: '未核实' };
   if (state === 'ERROR') return { label: '核验未完成', targetUrl };
-  if (state === 'PENDING' || state === 'EXPECTED') return { label: '核验中', targetUrl };
   const [label, second = '', third = ''] = (description ?? '').split(' · ');
+  if (state === 'EXPECTED') return { label: '核验中', targetUrl };
+  // Older runs reported all review decisions as failures, including recommendations.
   const allowed = state === 'SUCCESS' ? approved : state === 'FAILURE' ? review : [];
-  if (!allowed.includes(label)) return { label: '未核实' };
+  if (state === 'PENDING') {
+    if (!manualReview.includes(label)) return { label: '核验中', targetUrl };
+  } else if (!allowed.includes(label)) return { label: '未核实' };
   const score = /^(100|[1-9]?\d)\/100$/.test(second) ? parseInt(second, 10) : null;
   const reason = score !== null || second === '未打分' ? third : second;
   const action = reason !== '查看核验明细' && /^[\p{Unified_Ideograph}a-zA-Z0-9 ]{1,36}$/u.test(reason) ? reason : '';
