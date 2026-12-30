@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 172,
+      "count": 173,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -96,7 +96,7 @@
       "name": "Security & Permission",
       "nameZh": "安全与权限",
       "kind": "packages",
-      "count": 20,
+      "count": 21,
       "piindexUrl": "https://piindex.dev/?category=security-permission",
       "guideUrl": null
     },
@@ -2492,6 +2492,37 @@
       "weeklyTrendPercent": 97,
       "piindexUrl": "https://piindex.dev/?q=claude-bulkhead",
       "directoryUrl": "https://piindex.dev/?q=claude-bulkhead",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "layer-guard-3163f2a7",
+      "name": "Layer Guard",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Local Python 3.13+ CLI and MCP server that checks new file paths against TOML rules and issues 10-minute receipts. Pi requires a custom adapter and a version = 1 rules file. The example adapter forwards write and edit requests to a local hook. Shell writes are outside its scope. By ztxtech. MIT."
+        ],
+        "zh": [
+          "本地 Python 3.13+ CLI 和 MCP 服务，按 TOML 规则检查新文件路径，签发有效期为 10 分钟的回执。Pi 需自行配置示例适配器和 version = 1 规则文件。示例将 write 和 edit 请求交给本地钩子，不覆盖 Shell 写入。作者：ztxtech。MIT。"
+        ]
+      },
+      "categories": [
+        "security-permission"
+      ],
+      "searchText": " Layer Guard Local Python 3.13+ CLI and MCP server that checks new file paths against TOML rules and issues 10-minute receipts. Pi requires a custom adapter and a version = 1 rules file. The example adapter forwards write and edit requests to a local hook. Shell writes are outside its scope. By ztxtech. MIT. 本地 Python 3.13+ CLI 和 MCP 服务，按 TOML 规则检查新文件路径，签发有效期为 10 分钟的回执。Pi 需自行配置示例适配器和 version = 1 规则文件。示例将 write 和 edit 请求交给本地钩子，不覆盖 Shell 写入。作者：ztxtech。MIT。 Security & Permission packages  安全与权限",
+      "projectUrl": "https://github.com/ztxtech/layer-guard",
+      "repoUrl": "https://github.com/ztxtech/layer-guard",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Layer+Guard",
+      "directoryUrl": "https://piindex.dev/?q=Layer+Guard",
       "guideUrl": null,
       "guides": []
     },
