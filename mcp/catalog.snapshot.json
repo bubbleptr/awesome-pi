@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 169,
+      "count": 170,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -105,7 +105,7 @@
       "name": "Dev Tools & Code Intelligence",
       "nameZh": "开发与代码智能",
       "kind": "packages",
-      "count": 14,
+      "count": 15,
       "piindexUrl": "https://piindex.dev/?category=dev-tools-code-intelligence",
       "guideUrl": null
     },
@@ -3026,6 +3026,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=rust-convert",
       "directoryUrl": "https://piindex.dev/?q=rust-convert",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-first-worker-092a1689",
+      "name": "pi-first-worker",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Queue a TypeScript background job in SQLite with /first-job. Reopen Pi to check it with /check-first-job, then run the worker in a terminal. Try a 100,000-row CSV export with /first-export. Use a trusted project, the npm build of Pi 1.11.0 and Node 24.24+ on 24.x. Runs with your permissions, reads sample.json (up to 256 KiB) and saves work in the project. The demo runs offline after setup. Pi and your own function can use the network. By Primitive Systems."
+        ],
+        "zh": [
+          "用 /first-job 将 TypeScript 后台任务加入 SQLite 队列。重新打开 Pi 后用 /check-first-job 核对，再在终端运行工作进程。用 /first-export 试着导出十万行 CSV。请在可信项目中使用 npm 版 Pi 1.11.0 和 Node 24.24 及以上的 24.x 版本。扩展以你的权限运行，读取不超过 256 KiB 的 sample.json，并将任务保存在项目中。安装后示例可离线运行。Pi 和你自己的函数仍可访问网络。作者为 Primitive Systems。"
+        ]
+      },
+      "categories": [
+        "dev-tools-code-intelligence"
+      ],
+      "searchText": " pi-first-worker Queue a TypeScript background job in SQLite with /first-job. Reopen Pi to check it with /check-first-job, then run the worker in a terminal. Try a 100,000-row CSV export with /first-export. Use a trusted project, the npm build of Pi 1.11.0 and Node 24.24+ on 24.x. Runs with your permissions, reads sample.json (up to 256 KiB) and saves work in the project. The demo runs offline after setup. Pi and your own function can use the network. By Primitive Systems. 用 /first-job 将 TypeScript 后台任务加入 SQLite 队列。重新打开 Pi 后用 /check-first-job 核对，再在终端运行工作进程。用 /first-export 试着导出十万行 CSV。请在可信项目中使用 npm 版 Pi 1.11.0 和 Node 24.24 及以上的 24.x 版本。扩展以你的权限运行，读取不超过 256 KiB 的 sample.json，并将任务保存在项目中。安装后示例可离线运行。Pi 和你自己的函数仍可访问网络。作者为 Primitive Systems。 Dev Tools & Code Intelligence packages pi install --local git:github.com/primitivesystemsdev/pi-first-worker@694ddb114ad39604dac4d83cd4948d00fa77910c 开发与代码智能",
+      "projectUrl": "https://github.com/primitivesystemsdev/pi-first-worker",
+      "repoUrl": "https://github.com/primitivesystemsdev/pi-first-worker",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": "pi install --local git:github.com/primitivesystemsdev/pi-first-worker@694ddb114ad39604dac4d83cd4948d00fa77910c",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=pi-first-worker",
+      "directoryUrl": "https://piindex.dev/?q=pi-first-worker",
       "guideUrl": null,
       "guides": []
     },
