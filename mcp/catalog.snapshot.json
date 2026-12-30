@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 174,
+      "count": 175,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -69,7 +69,7 @@
       "name": "MCP Adapter",
       "nameZh": "MCP 适配",
       "kind": "packages",
-      "count": 2,
+      "count": 3,
       "piindexUrl": "https://piindex.dev/?category=mcp-adapter",
       "guideUrl": null
     },
@@ -935,6 +935,37 @@
       "weeklyTrendPercent": 19,
       "piindexUrl": "https://piindex.dev/?q=pi-durabletask-mcp",
       "directoryUrl": "https://piindex.dev/?q=pi-durabletask-mcp",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "toolcue-6fed8dc8",
+      "name": "toolcue",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Replaces Pi’s tool_search with local keyword matching over tool names, descriptions, parameters and servers. Activates 5 matches by default plus up to 3 tools that supply required IDs. Search needs no model, key or network and does not run the tools. Requires Pi 1.2+. By AbderrhmanAbdellatif."
+        ],
+        "zh": [
+          "替换 Pi 的 tool_search，在本地按名称、描述、参数和服务器匹配延迟加载的工具。默认启用 5 个匹配项，另可启用最多 3 个提供所需 ID 的工具。搜索本身无需模型、密钥或网络，不代为调用工具。需 Pi 1.2+。作者：AbderrhmanAbdellatif。"
+        ]
+      },
+      "categories": [
+        "mcp-adapter"
+      ],
+      "searchText": " toolcue Replaces Pi’s tool_search with local keyword matching over tool names, descriptions, parameters and servers. Activates 5 matches by default plus up to 3 tools that supply required IDs. Search needs no model, key or network and does not run the tools. Requires Pi 1.2+. By AbderrhmanAbdellatif. 替换 Pi 的 tool_search，在本地按名称、描述、参数和服务器匹配延迟加载的工具。默认启用 5 个匹配项，另可启用最多 3 个提供所需 ID 的工具。搜索本身无需模型、密钥或网络，不代为调用工具。需 Pi 1.2+。作者：AbderrhmanAbdellatif。 MCP Adapter packages pi install npm:toolcue MCP 适配",
+      "projectUrl": "https://github.com/AbderrhmanAbdellatif/toolcue",
+      "repoUrl": "https://github.com/AbderrhmanAbdellatif/toolcue",
+      "npmPackage": "toolcue",
+      "npmUrl": "https://www.npmjs.com/package/toolcue",
+      "install": "pi install npm:toolcue",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=toolcue",
+      "directoryUrl": "https://piindex.dev/?q=toolcue",
       "guideUrl": null,
       "guides": []
     },
