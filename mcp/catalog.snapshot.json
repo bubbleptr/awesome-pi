@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 169,
+      "count": 170,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -195,7 +195,7 @@
       "name": "Utilities",
       "nameZh": "实用工具",
       "kind": "packages",
-      "count": 20,
+      "count": 21,
       "piindexUrl": "https://piindex.dev/?category=utilities",
       "guideUrl": null
     },
@@ -5520,6 +5520,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=pi-plan-limits",
       "directoryUrl": "https://piindex.dev/?q=pi-plan-limits",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "linkbunny-agent-skill-3e50e1c5",
+      "name": "linkbunny-agent-skill",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Skill for building and exchanging nofollow backlinks through LinkBunny. Pi looks for a relevant place for each link on a site you control. LinkBunny receives your site URLs and placement details but never edits your site. Needs a LinkBunny account and API token. The first exchange is free for one site; after that it's paid. By hboon. MIT-0."
+        ],
+        "zh": [
+          "通过 LinkBunny 建立和交换 nofollow 反向链接的 Skill。Pi 会在你管理的网站中为每条链接寻找内容相关的位置。LinkBunny 会收到网站地址和链接放置信息，但不会修改你的网站。需要 LinkBunny 账号和 API Token。一个网站可免费完成首次交换，之后需付费。作者：hboon。MIT-0。"
+        ]
+      },
+      "categories": [
+        "utilities"
+      ],
+      "searchText": " linkbunny-agent-skill Skill for building and exchanging nofollow backlinks through LinkBunny. Pi looks for a relevant place for each link on a site you control. LinkBunny receives your site URLs and placement details but never edits your site. Needs a LinkBunny account and API token. The first exchange is free for one site; after that it's paid. By hboon. MIT-0. 通过 LinkBunny 建立和交换 nofollow 反向链接的 Skill。Pi 会在你管理的网站中为每条链接寻找内容相关的位置。LinkBunny 会收到网站地址和链接放置信息，但不会修改你的网站。需要 LinkBunny 账号和 API Token。一个网站可免费完成首次交换，之后需付费。作者：hboon。MIT-0。 Utilities packages pi install git:github.com/hboon/linkbunny-agent-skill 实用工具",
+      "projectUrl": "https://github.com/hboon/linkbunny-agent-skill",
+      "repoUrl": "https://github.com/hboon/linkbunny-agent-skill",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": "pi install git:github.com/hboon/linkbunny-agent-skill",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=linkbunny-agent-skill",
+      "directoryUrl": "https://piindex.dev/?q=linkbunny-agent-skill",
       "guideUrl": null,
       "guides": []
     },

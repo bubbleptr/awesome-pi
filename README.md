@@ -339,6 +339,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - [pi-attachments (qddfxp)](https://github.com/qddfxp/pi-attachments) - 把拖入或粘贴的文件路径变成真正的附件：图片直接内联（缩放交给 Pi 内核），其他文件列进消息末尾的 `[Attached files]` 块按需读取；支持剪贴板文件、超长粘贴自动折叠、`/attach` 选择器与 `/attachments` 队列。正文只在整条消息全是路径时才改写，粘贴日志不会被抠走路径。`pi install npm:pi-attachments`
 - [@spinejit/pi-timeout-policy](https://github.com/GhabiX/pi-timeout-policy) - Pi 前台工具（`bash`、`grep`、`find`）统一超时策略扩展：未显式指定时默认 60 秒、前台上限 2 小时，并为 `grep` 与 `find` 补齐超时控制。作者：[GhabiX](https://github.com/GhabiX)。Apache-2.0。`pi install npm:@spinejit/pi-timeout-policy`
 - [pi-plan-limits](https://github.com/bishalr0y/pi-plan-limits) - 显示订阅额度和重置时间并发出预警。额度查询会访问服务商，会话用量在本地统计。`/usage` 可能与其他扩展的同名命令冲突。 作者：[bishalr0y](https://github.com/bishalr0y)。 `pi install npm:pi-plan-limits`
+- [linkbunny-agent-skill](https://github.com/hboon/linkbunny-agent-skill) - 通过 LinkBunny 建立和交换 nofollow 反向链接的 Skill。Pi 会在你管理的网站中为每条链接寻找内容相关的位置。LinkBunny 会收到网站地址和链接放置信息，但不会修改你的网站。需要 LinkBunny 账号和 API Token。一个网站可免费完成首次交换，之后需付费。作者：[hboon](https://github.com/hboon)。MIT-0。`pi install git:github.com/hboon/linkbunny-agent-skill`
 
 ---
 
