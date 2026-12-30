@@ -128,6 +128,7 @@ jobs:
               case "${text%% · *}" in
                 建议收录|待核验|转人工审查) state=success; text="$text · 等待人工审核" ;;
                 建议补证) state=pending ;;
+                核验未完成) state=error ;;
                 *) state=failure ;;
               esac ;;
             *) state=error; text="核验未完成" ;;

@@ -25,20 +25,14 @@ function ownedComment(row: unknown, issue: string) {
   return { id: row.id, runId, attempt, body: row.body.replaceAll('\r\n', '\n') };
 }
 
-// The workflow serializes writes per PR. The marker also orders reruns and delayed jobs.
-export async function upsertComment(input: Input, request: Fetch = fetch): Promise<'created' | 'updated' | 'skipped'> {
-  const { repo, pr, head, runId, attempt, body, token } = input;
-  if (typeof repo !== 'string' || !/^[a-z\d][a-z\d-]{0,38}\/[a-z\d][\w.-]{0,99}$/i.test(repo)
-    || /^[^/]*--|-\/|\.git$|\.$/i.test(repo) || typeof head !== 'string' || !/^[a-f0-9]{40}$/.test(head)
-    || !positive(pr) || !positive(runId) || !positive(attempt) || typeof token !== 'string' || !/^[\w.+~/-]+=*$/.test(token)
-    || typeof body !== 'string' || !body.trim() || body.includes(token)
-    || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(body)) throw new CommentError('Invalid catalog comment input.');
-  const text = marker + '\n<!-- run-id:' + runId + ' attempt:' + attempt + ' -->\n\n' + body.replaceAll('\r\n', '\n');
-  if (text.length > 65536) throw new CommentError('Catalog comment exceeds the GitHub length limit.');
+function validTarget(repo: string, pr: number, token: string) {
+  return typeof repo === 'string' && /^[a-z\d][a-z\d-]{0,38}\/[a-z\d][\w.-]{0,99}$/i.test(repo)
+    && !/^[^/]*--|-\/|\.git$|\.$/i.test(repo) && positive(pr) && typeof token === 'string' && /^[\w.+~/-]+=*$/.test(token);
+}
 
+function comments(repo: string, pr: number, token: string, request: Fetch, signal: AbortSignal, text?: string) {
   const root = 'https://api.github.com/repos/' + repo;
   const issue = '/issues/' + pr;
-  const signal = AbortSignal.timeout(30000);
   async function api(path: string, method = 'GET') {
     const failure = (reason: string) => new CommentError(`GitHub ${method} ${path} failed (${reason}).`);
     let response: Response;
@@ -65,18 +59,40 @@ export async function upsertComment(input: Input, request: Fetch = fetch): Promi
     return { data, link: response.headers.get('link') };
   }
 
-  let current: ReturnType<typeof ownedComment> = null;
-  for (let page = 1; ; page++) {
-    if (page > 100) throw new CommentError('Catalog comment pagination limit exceeded.');
-    const { data, link } = await api(issue + '/comments?per_page=100&page=' + page);
-    if (!Array.isArray(data) || data.length > 100 || !data.every(object)) throw new CommentError('Invalid GitHub comment list.');
-    for (const row of data) {
-      const candidate = ownedComment(row, root + issue);
-      if (candidate && (!current || newer(candidate, current))) current = candidate;
+  async function latest(maxPages: number) {
+    let current: ReturnType<typeof ownedComment> = null;
+    for (let page = 1; page <= maxPages; page++) {
+      const { data, link } = await api(issue + '/comments?per_page=100&page=' + page);
+      if (!Array.isArray(data) || data.length > 100 || !data.every(object)) throw new CommentError('Invalid GitHub comment list.');
+      for (const row of data) {
+        const candidate = ownedComment(row, root + issue);
+        if (candidate && (!current || newer(candidate, current))) current = candidate;
+      }
+      // Never forward credentials to a URL supplied in the Link header.
+      if (link ? !/;\s*rel\s*=\s*(?:"next"|next\b)/i.test(link) : data.length < 100) return current;
     }
-    // Never forward credentials to a URL supplied in the Link header.
-    if (link ? !/;\s*rel\s*=\s*(?:"next"|next\b)/i.test(link) : data.length < 100) break;
+    throw new CommentError('Catalog comment pagination limit exceeded.');
   }
+  return { api, issue, latest };
+}
+
+export function catalogCommentReader(repo: string, pr: number, token: string, request: Fetch = fetch) {
+  if (!validTarget(repo, pr, token)) return;
+  // A cache lookup can miss, but must never select a stale comment from a partial scan.
+  return async () => (await comments(repo, pr, token, request, AbortSignal.timeout(8000)).latest(3))?.body;
+}
+
+// The workflow serializes writes per PR. The marker also orders reruns and delayed jobs.
+export async function upsertComment(input: Input, request: Fetch = fetch): Promise<'created' | 'updated' | 'skipped'> {
+  const { repo, pr, head, runId, attempt, body, token } = input;
+  if (!validTarget(repo, pr, token) || typeof head !== 'string' || !/^[a-f0-9]{40}$/.test(head)
+    || !positive(runId) || !positive(attempt) || typeof body !== 'string' || !body.trim() || body.includes(token)
+    || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(body)) throw new CommentError('Invalid catalog comment input.');
+  const text = marker + '\n<!-- run-id:' + runId + ' attempt:' + attempt + ' -->\n\n' + body.replaceAll('\r\n', '\n');
+  if (text.length > 65536) throw new CommentError('Catalog comment exceeds the GitHub length limit.');
+
+  const { api, issue, latest } = comments(repo, pr, token, request, AbortSignal.timeout(30000), text);
+  const current = await latest(100);
   if (current && (newer(current, input) || current.body === text)) return 'skipped';
 
   const { data: live } = await api('/pulls/' + pr);
