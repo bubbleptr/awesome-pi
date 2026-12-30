@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 176,
+      "count": 177,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -195,7 +195,7 @@
       "name": "Utilities",
       "nameZh": "实用工具",
       "kind": "packages",
-      "count": 21,
+      "count": 22,
       "piindexUrl": "https://piindex.dev/?category=utilities",
       "guideUrl": null
     },
@@ -5706,6 +5706,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=pi-plan-limits",
       "directoryUrl": "https://piindex.dev/?q=pi-plan-limits",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "linkbunny-agent-skill-3e50e1c5",
+      "name": "linkbunny-agent-skill",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Use /skill:linkbunny to plan nofollow link exchanges for sites you control. LinkBunny receives URLs, anchor text and placement details. Direct API use requires an account and private token. Review edits and publication yourself. The Skill does not enforce approval. The first exchange for one site is free, then paid. By hboon. MIT-0."
+        ],
+        "zh": [
+          "用 /skill:linkbunny 为自己管理的网站规划 nofollow 链接交换。网址、锚文本和放置信息会发给 LinkBunny。直接调用 API 需账号和私密令牌。请在编辑或发布前确认，Skill 不强制执行审批。单站首次交换免费，之后付费。作者：hboon。MIT-0。"
+        ]
+      },
+      "categories": [
+        "utilities"
+      ],
+      "searchText": " linkbunny-agent-skill Use /skill:linkbunny to plan nofollow link exchanges for sites you control. LinkBunny receives URLs, anchor text and placement details. Direct API use requires an account and private token. Review edits and publication yourself. The Skill does not enforce approval. The first exchange for one site is free, then paid. By hboon. MIT-0. 用 /skill:linkbunny 为自己管理的网站规划 nofollow 链接交换。网址、锚文本和放置信息会发给 LinkBunny。直接调用 API 需账号和私密令牌。请在编辑或发布前确认，Skill 不强制执行审批。单站首次交换免费，之后付费。作者：hboon。MIT-0。 Utilities packages pi install git:github.com/hboon/linkbunny-agent-skill 实用工具",
+      "projectUrl": "https://github.com/hboon/linkbunny-agent-skill",
+      "repoUrl": "https://github.com/hboon/linkbunny-agent-skill",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": "pi install git:github.com/hboon/linkbunny-agent-skill",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=linkbunny-agent-skill",
+      "directoryUrl": "https://piindex.dev/?q=linkbunny-agent-skill",
       "guideUrl": null,
       "guides": []
     },
