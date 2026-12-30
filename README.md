@@ -480,6 +480,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - [sift](https://github.com/timReynolds/sift) - GitHub Action 形式的多 Agent PR 审查：主审与各专项审查者在 Docker 工作区中检查代码，每个 PR 保存一份 SQLite 快照。仅用于受信任仓库，跳过 fork PR。
 - [pi-durable-subagents](https://github.com/anasalqoyyum/pi-durable-subagents) - Pi 扩展：后台子代理可查看、引导，重启后可恢复，可选在 git worktree 中隔离。`pi install git:github.com/anasalqoyyum/pi-durable-subagents`
 - [@usecontextlayer/pi-durable-assistant-ui](https://github.com/usecontextlayer/pi-durable-assistant-ui) - 将 Pi Durable 会话接入 React 19 的 Assistant UI。使用内置 HTTP 客户端时，应用需提供 HTTP/SSE 接口。仓库附本地示例。 作者：ContextLayer。 `npm install @usecontextlayer/pi-durable-assistant-ui`
+- [Gooko](https://github.com/yikZero/gooko) - 基于 Pi Durable 的自托管助手，支持编程和定时任务，会话保存在本机 SQLite。可从 GitHub Releases 安装 Mac 应用或在 Mac、Linux 上运行服务端。智能体没有沙箱，可用当前账号读写文件、执行命令和使用登录凭据。相关消息、文件与命令输出会发往所选模型服务商，需订阅或 API 密钥，可能产生费用。作者：[yikZero](https://github.com/yikZero)。
 
 
 ## Clients & SDKs

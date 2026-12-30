@@ -480,6 +480,7 @@ Projects whose own source code runs on [Pi Durable](https://earendil.com/posts/p
 - [sift](https://github.com/timReynolds/sift) - Multi-agent PR review as a GitHub Action: a lead reviewer and specialists inspect code in Docker workspaces, with a SQLite snapshot per PR. Trusted repositories only; fork PRs are skipped.
 - [pi-durable-subagents](https://github.com/anasalqoyyum/pi-durable-subagents) - Pi extension for background subagents you can inspect, steer and recover after a restart, optionally isolated in git worktrees. `pi install git:github.com/anasalqoyyum/pi-durable-subagents`
 - [@usecontextlayer/pi-durable-assistant-ui](https://github.com/usecontextlayer/pi-durable-assistant-ui) - Connect Pi Durable conversations to Assistant UI in React 19. The built-in HTTP client needs an HTTP/SSE endpoint from your app. Includes a local demo in the repository. By ContextLayer. `npm install @usecontextlayer/pi-durable-assistant-ui`
+- [Gooko](https://github.com/yikZero/gooko) - Self-hosted Pi Durable assistant for coding and scheduled tasks. Conversations use local SQLite. Install the Mac app from GitHub Releases or run the server on Mac or Linux. Agents run without a sandbox and can access files, commands and logins under your account. Relevant messages, files and command output go to your model provider. Requires a subscription or API key. Provider charges may apply. By [yikZero](https://github.com/yikZero).
 
 
 ## Clients & SDKs

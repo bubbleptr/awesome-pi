@@ -29,7 +29,7 @@
       "id": "durable",
       "name": "Built on Pi Durable",
       "nameZh": "基于 Pi Durable",
-      "count": 17,
+      "count": 18,
       "piindexUrl": "https://piindex.dev/?category=durable"
     },
     {
@@ -267,7 +267,7 @@
       "name": "Built on Pi Durable",
       "nameZh": "基于 Pi Durable",
       "kind": "durable",
-      "count": 17,
+      "count": 18,
       "piindexUrl": "https://piindex.dev/?category=built-on-pi-durable",
       "guideUrl": null
     },
@@ -7876,6 +7876,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=%40usecontextlayer%2Fpi-durable-assistant-ui",
       "directoryUrl": "https://piindex.dev/?q=%40usecontextlayer%2Fpi-durable-assistant-ui",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "gooko-18496cbb",
+      "name": "Gooko",
+      "kind": "durable",
+      "kindName": "Built on Pi Durable",
+      "kindNameZh": "基于 Pi Durable",
+      "descriptions": {
+        "en": [
+          "Self-hosted Pi Durable assistant for coding and scheduled tasks. Conversations use local SQLite. Install the Mac app from GitHub Releases or run the server on Mac or Linux. Agents run without a sandbox and can access files, commands and logins under your account. Relevant messages, files and command output go to your model provider. Requires a subscription or API key. Provider charges may apply. By yikZero."
+        ],
+        "zh": [
+          "基于 Pi Durable 的自托管助手，支持编程和定时任务，会话保存在本机 SQLite。可从 GitHub Releases 安装 Mac 应用或在 Mac、Linux 上运行服务端。智能体没有沙箱，可用当前账号读写文件、执行命令和使用登录凭据。相关消息、文件与命令输出会发往所选模型服务商，需订阅或 API 密钥，可能产生费用。作者：yikZero。"
+        ]
+      },
+      "categories": [
+        "built-on-pi-durable"
+      ],
+      "searchText": " Gooko Self-hosted Pi Durable assistant for coding and scheduled tasks. Conversations use local SQLite. Install the Mac app from GitHub Releases or run the server on Mac or Linux. Agents run without a sandbox and can access files, commands and logins under your account. Relevant messages, files and command output go to your model provider. Requires a subscription or API key. Provider charges may apply. By yikZero. 基于 Pi Durable 的自托管助手，支持编程和定时任务，会话保存在本机 SQLite。可从 GitHub Releases 安装 Mac 应用或在 Mac、Linux 上运行服务端。智能体没有沙箱，可用当前账号读写文件、执行命令和使用登录凭据。相关消息、文件与命令输出会发往所选模型服务商，需订阅或 API 密钥，可能产生费用。作者：yikZero。 Built on Pi Durable durable  基于 Pi Durable",
+      "projectUrl": "https://github.com/yikZero/gooko",
+      "repoUrl": "https://github.com/yikZero/gooko",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Gooko",
+      "directoryUrl": "https://piindex.dev/?q=Gooko",
       "guideUrl": null,
       "guides": []
     },
