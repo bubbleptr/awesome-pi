@@ -2534,16 +2534,16 @@
       "kindNameZh": "扩展包",
       "descriptions": {
         "en": [
-          "Local Python 3.13+ CLI and MCP server that checks new file paths against TOML rules and issues 10-minute receipts. Pi requires a custom adapter and a version = 1 rules file. The example adapter forwards write and edit requests to a local hook. Shell writes are outside its scope. By ztxtech. MIT."
+          "Local Python 3.13+ CLI and MCP server that checks new file paths against TOML rules and issues 10-minute receipts. Pi requires a custom adapter and a version = 1 rules file. The example adapter in Pi Index PR #125 forwards write and edit requests to a local hook. Shell writes are outside its scope. By ztxtech. MIT."
         ],
         "zh": [
-          "本地 Python 3.13+ CLI 和 MCP 服务，按 TOML 规则检查新文件路径，签发有效期为 10 分钟的回执。Pi 需自行配置示例适配器和 version = 1 规则文件。示例将 write 和 edit 请求交给本地钩子，不覆盖 Shell 写入。作者：ztxtech。MIT。"
+          "本地 Python 3.13+ CLI 和 MCP 服务，按 TOML 规则检查新文件路径，签发有效期为 10 分钟的回执。Pi 需自行配置本目录 PR #125 中的示例适配器和 version = 1 规则文件。示例将 write 和 edit 请求交给本地钩子，不覆盖 Shell 写入。作者：ztxtech。MIT。"
         ]
       },
       "categories": [
         "security-permission"
       ],
-      "searchText": " Layer Guard Local Python 3.13+ CLI and MCP server that checks new file paths against TOML rules and issues 10-minute receipts. Pi requires a custom adapter and a version = 1 rules file. The example adapter forwards write and edit requests to a local hook. Shell writes are outside its scope. By ztxtech. MIT. 本地 Python 3.13+ CLI 和 MCP 服务，按 TOML 规则检查新文件路径，签发有效期为 10 分钟的回执。Pi 需自行配置示例适配器和 version = 1 规则文件。示例将 write 和 edit 请求交给本地钩子，不覆盖 Shell 写入。作者：ztxtech。MIT。 Security & Permission packages  安全与权限",
+      "searchText": " Layer Guard Local Python 3.13+ CLI and MCP server that checks new file paths against TOML rules and issues 10-minute receipts. Pi requires a custom adapter and a version = 1 rules file. The example adapter in Pi Index PR #125 forwards write and edit requests to a local hook. Shell writes are outside its scope. By ztxtech. MIT. 本地 Python 3.13+ CLI 和 MCP 服务，按 TOML 规则检查新文件路径，签发有效期为 10 分钟的回执。Pi 需自行配置本目录 PR #125 中的示例适配器和 version = 1 规则文件。示例将 write 和 edit 请求交给本地钩子，不覆盖 Shell 写入。作者：ztxtech。MIT。 Security & Permission packages  安全与权限",
       "projectUrl": "https://github.com/ztxtech/layer-guard",
       "repoUrl": "https://github.com/ztxtech/layer-guard",
       "npmPackage": null,
