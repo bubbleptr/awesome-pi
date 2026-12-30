@@ -124,8 +124,11 @@ jobs:
             listed) text="普通收录 · $POINTS/100" ;;
             featured) text="精选推荐 · $POINTS/100" ;;
             review)
-              state=failure
-              text="${ADVICE:-请修改投稿 · 检查投稿格式和差异}" ;;
+              text="${ADVICE:-请修改投稿 · 检查投稿格式和差异}"
+              case "${text%% · *}" in
+                建议收录|待核验|转人工审查) state=pending; text="$text · 等待人工审核" ;;
+                *) state=failure ;;
+              esac ;;
             *) state=error; text="核验未完成" ;;
           esac
           if [ "$CHECKS" != success ]; then state=error; text="核验未完成"; fi
