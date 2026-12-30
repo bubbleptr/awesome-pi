@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 175,
+      "count": 176,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -141,7 +141,7 @@
       "name": "Code Review",
       "nameZh": "代码审查",
       "kind": "packages",
-      "count": 6,
+      "count": 7,
       "piindexUrl": "https://piindex.dev/?category=code-review",
       "guideUrl": null
     },
@@ -4087,6 +4087,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=%40accodev%2Fpullywog",
       "directoryUrl": "https://piindex.dev/?q=%40accodev%2Fpullywog",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "claudexor-e49b4935",
+      "name": "claudexor",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "With the Skill enabled, Pi may send approved diffs to another agent for a read-only second opinion during code review. Other MCP tools can edit files. Requires built-in MCP, a configured Claudexor CLI and an agent account. Reviews use provider quota and may incur charges. Pi integration by Ouroboros."
+        ],
+        "zh": [
+          "启用 Skill 后，Pi 评审代码时可将获准分享的改动发给另一智能体做只读复审。其他 MCP 工具可修改文件。需 Pi 内置 MCP、配置好的 Claudexor CLI 和智能体账号。复审消耗服务商配额，可能产生额外费用。Pi 集成由 Ouroboros 提供。"
+        ]
+      },
+      "categories": [
+        "code-review"
+      ],
+      "searchText": " claudexor With the Skill enabled, Pi may send approved diffs to another agent for a read-only second opinion during code review. Other MCP tools can edit files. Requires built-in MCP, a configured Claudexor CLI and an agent account. Reviews use provider quota and may incur charges. Pi integration by Ouroboros. 启用 Skill 后，Pi 评审代码时可将获准分享的改动发给另一智能体做只读复审。其他 MCP 工具可修改文件。需 Pi 内置 MCP、配置好的 Claudexor CLI 和智能体账号。复审消耗服务商配额，可能产生额外费用。Pi 集成由 Ouroboros 提供。 Code Review packages pi install npm:claudexor 代码审查",
+      "projectUrl": "https://github.com/razzant/claudexor",
+      "repoUrl": "https://github.com/razzant/claudexor",
+      "npmPackage": "claudexor",
+      "npmUrl": "https://www.npmjs.com/package/claudexor",
+      "install": "pi install npm:claudexor",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=claudexor",
+      "directoryUrl": "https://piindex.dev/?q=claudexor",
       "guideUrl": null,
       "guides": []
     },
