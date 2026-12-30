@@ -52,6 +52,27 @@ describe('catalog feedback sent to the PR author', () => {
     expect(failure).not.toMatch(/普通收录|\/100/);
   });
 
+  test('asks maintainers to retry an incomplete AI check even with strong evidence', () => {
+    const outcome = { ...request, advice: '核验未完成', action: '请维护者重试 AI 核验' } satisfies Outcome;
+    const body = run(outcome);
+    expect(body).toContain('核验未完成');
+    expect(body).toContain('请维护者重试 AI 核验');
+    expect(body).toContain('无需重新提交');
+    expect(body).toContain('A maintainer');
+    expect(body).not.toMatch(/建议收录|补证|Push changes|bun run added/);
+  });
+
+  test('publishes one bounded evidence marker only on successful reports', () => {
+    const cache = 'v1:123.45_abc';
+    const output = jobOutputs({ ...request, cache }).split('feedback=')[1];
+    const body = feedbackBody(output, 'success', 'example/catalog', head, 123);
+    expect(body.split('\n').at(-1)).toBe('<!-- pi-index:evidence ' + cache + ' -->');
+    expect(feedbackBody(output, 'failure', 'example/catalog', head, 123)).not.toContain(cache);
+    for (const invalid of ['a'.repeat(1025), 'hidden --> @someone', 'extra\nline', '', ['a'], true]) {
+      expect(run({ ...request, cache: invalid })).toBe(run(request));
+    }
+  });
+
   test('never reflects arbitrary prose, Markdown, mentions or unsupported outcomes', () => {
     const text = '@someone [go](https://example.net) <!-- tag -->';
     const body = run({ ...request, action: text, issues: [text, '__proto__', 'constructor'], summary: text });

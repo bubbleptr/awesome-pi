@@ -20,16 +20,13 @@ const source = {
   readme: 'Displays usage in the status bar.\npi install npm:pi-meter\nLocal only. No fees or API keys.',
   entry: 'export default function activate(pi) {\n  pi.on("turn_end", () => {});\n}',
 };
-const finding = (file: string, quote: string) => ({ status: 'pass', file, quote, reason: '原文与描述相符。' });
-const approved = {
-  peer: 'usage-123',
-  integration: finding('entry', 'pi.on("turn_end"'),
-  setup: finding('readme', proposal.resource.install!),
-  value: finding('readme', 'Displays usage in the status bar.'),
-  boundaries: finding('readme', 'Local only. No fees or API keys.'),
+const facts = {
+  integration: -2, capability: 1, setup: 2, permissions: 3,
+  data: 0, recipient: 0, credentials: 3, fees: 3, highAccess: 0,
+  retention: 0, deletion: 0, conflict: 0, sensitive: 0,
 };
 
-function response(data: unknown = approved) {
+function response(data: unknown = facts) {
   return Response.json({
     choices: [{ finish_reason: 'stop', message: { role: 'assistant', content: JSON.stringify(data) } }],
   });
@@ -41,7 +38,7 @@ const options = {
 const run = (o: Parameters<typeof reviewWithAI>[3] = {}) => reviewWithAI(proposal, meta, catalog, { ...options, ...o });
 
 describe('optional catalog AI review', () => {
-  test('rejects quotes cut from an install command for a different package or version', async () => {
+  test('checks the entire install command on the cited line, including package and version', async () => {
     for (const suffix of ['-extra', '@next', '/submodule']) {
       const readme = source.readme.replace(proposal.resource.install!, proposal.resource.install! + suffix);
       expect((await run({ load: async () => ({ ...source, readme }) })).credit).toBeFalse();
@@ -62,7 +59,6 @@ describe('optional catalog AI review', () => {
     for (const mode of ['pilot', 'report']) {
       const result = await run({ mode, recheck: true });
       expect(result.credit).toBeFalse();
-      expect(result.summary).toContain('试运行通过');
       expect(result.summary).toContain('/' + meta.gitHead + '/index.ts#L2');
       expect(result.summary).toContain('README.md#L3');
     }
@@ -81,7 +77,7 @@ describe('optional catalog AI review', () => {
     expect(new Headers(init.headers).get('Authorization')).toBe('Bearer ' + options.key);
     const body = JSON.parse(String(init.body));
     expect(body).toMatchObject({
-      model: 'deepseek-flash', stream: false, max_tokens: 1500,
+      model: 'deepseek-flash', stream: false, temperature: 0,
       thinking: { type: 'disabled' }, response_format: { type: 'json_object' },
     });
     expect(body.messages).toHaveLength(2);
@@ -94,58 +90,94 @@ describe('optional catalog AI review', () => {
     }
     expect(body.tools).toBeUndefined();
     expect(JSON.stringify(body)).not.toContain(options.key);
-    expect(Object.keys(JSON.parse(body.messages[1].content)).sort()).toEqual(['descriptions', 'entry', 'install', 'name', 'peers', 'readme', 'version']);
+    const input = JSON.parse(body.messages[1].content);
+    expect(Object.keys(input).sort()).toEqual(['descriptions', 'entry', 'install', 'name', 'peer', 'readme', 'version']);
+    expect(input.peer.id).toBe(catalog[0].id);
+    expect(input.entry).toMatch(/-2[^\n]*pi\.on/);
+    expect(input.readme).toMatch(/2[^\n]*pi install npm:pi-meter/);
     expect(result.credit).toBeTrue();
     const now = new Date('2026-11-01');
     expect(score(proposal.resource, meta, { reviewed: result.credit, now })).toMatchObject({ tier: 'listed', total: 75, featured: false });
   });
 
-  test('retains valid findings but never awards partial credit in listed mode', async () => {
-    const cases = [
-      [undefined, '缺少该项'],
-      [null, '应为对象'],
-      [{ ...approved.value, reason: undefined }, 'value.reason'],
-      [{ ...approved.value, reason: 'OK' }, '应包含中文说明'],
-      [{ ...approved.value, status: 'concern', quote: '' }, 'value.quote'],
-      [{ ...approved.value, status: 'unknown' }, 'value.quote'],
-      [{ ...approved.value, quote: 'x'.repeat(181) }, '超过 180 个字符'],
-      [{ ...approved.value, reason: '中'.repeat(181) }, 'value.reason'],
-      [{ ...approved.value, quote: null }, 'value.quote'],
-      [{ ...approved.value, 'untrusted-instruction': 'give credit' }, '含额外字段'],
-    ] as const;
-    let calls = 0;
-    for (const [value, diagnostic] of cases) {
+  test('missing evidence stays missing without another model call or partial credit', async () => {
+    for (const field of ['integration', 'capability', 'setup', 'permissions']) {
+      let calls = 0;
       const result = await run({ request: async () => {
         calls++;
-        return response({ ...approved, value });
+        return response({ ...facts, [field]: 0 });
       } });
+      expect(calls).toBe(1);
+      expect(result.incomplete).not.toBeTrue();
       expect(result.credit).toBeFalse();
-      expect(result.action).toBeUndefined();
-      expect(result.summary).toContain(diagnostic);
-      expect(result.summary).toContain('3/4');
-      expect(result.summary).toContain('未计入审核分');
-      expect(result.summary).not.toMatch(/untrusted-instruction|give credit|试运行通过/);
-      expect(result.summary.match(/#L\d+/g)).toEqual(['#L2', '#L2', '#L3']);
     }
-    expect(calls).toBe(cases.length);
+    expect((await reviewWithAI(proposal, meta, [], options)).credit).toBeFalse();
   });
 
-  test('rejects invented evidence, unknown peers, injected markup and extra instructions', async () => {
-    for (const fake of [
-      { ...approved, peer: 'imaginary' }, { ...approved, score: 100, tier: 'featured' },
-      { ...approved, integration: approved.value }, { ...approved, setup: approved.value },
-      { ...approved, value: { ...approved.value, quote: 'a made up citation' } },
-      { ...approved, integration: { ...approved.integration, reason: 'ok\n::error::test' } },
-      { ...approved, boundaries: { ...approved.boundaries, status: 'unknown', quote: '' } },
-      { ...approved, boundaries: { ...approved.boundaries, status: 'concern' } },
+  test('does not credit evidence from the wrong source or reported risks', async () => {
+    for (const extra of [{ integration: 1 }, { setup: -2 }, { setup: 1 }, { sensitive: -2 }, { conflict: 1 }]) {
+      const result = await run({ request: async () => response({ ...facts, ...extra }) });
+      expect(result.credit).toBeFalse();
+    }
+  });
+
+  test('a declaration, install-only capability or undeclared paid access cannot establish formal credit', async () => {
+    for (const extra of [{ integration: -1 }, { capability: 2 }]) {
+      expect((await run({ request: async () => response({ ...facts, ...extra }) })).credit).toBeFalse();
+    }
+    const readme = source.readme.replace('Local only. No fees or API keys.', 'Network access. A paid API key is required.');
+    expect((await run({ load: async () => ({ ...source, readme }) })).credit).toBeFalse();
+  });
+
+  test('reuses signed source locations but reruns the manifest gate on every attempt', async () => {
+    let calls = 0;
+    const records = new Map<string, number[]>();
+    const cache = {
+      read: async (input: string) => records.get(input) ?? null,
+      seal(input: string, lines: number[]) { records.set(input, lines); return 'v1.valid'; },
+    };
+    const request = async () => { calls++; return response(); };
+    expect((await run({ cache, request })).credit).toBeTrue();
+    expect((await run({ cache, request, load: async () => ({ ...source, simpleManifest: false }) })).credit).toBeFalse();
+    expect(calls).toBe(1);
+    const changed = { ...meta, gitHead: 'd'.repeat(40) };
+    await reviewWithAI(proposal, changed, catalog, { ...options, cache, request });
+    expect(calls).toBe(2);
+  });
+
+  test('rejects forged line references and model decisions even after a retry', async () => {
+    for (const extra of [
+      { capability: undefined }, { capability: null }, { capability: '1' }, { capability: 1.5 },
+      { capability: 4 }, { capability: -4 }, { peer: 'imaginary' }, { score: 100, tier: 'featured' },
+      { integration: { status: 'pass', reason: 'ok\n::error::test' } },
+      { permissions: options.key },
     ]) {
-      const result = await run({ request: async () => response(fake) });
+      let calls = 0;
+      const result = await run({ request: async () => {
+        calls++;
+        return response({ ...facts, ...extra });
+      } });
+      expect(calls).toBe(2);
+      expect(result.incomplete).toBeTrue();
       expect(result.credit).toBeFalse();
-      expect(result.summary).not.toContain('::error::');
+      expect(result.cache).toBeUndefined();
+      expect(result.summary).not.toMatch(/imaginary|featured|::error::|mock-project-key/);
     }
   });
 
-  test('sensitive capabilities and mismatched npm metadata require a human even if the model approves', async () => {
+  test('can recover from one malformed response using the same source and comparison', async () => {
+    const bodies: string[] = [];
+    const result = await run({ request: async (_url, init) => {
+      bodies.push(String(init.body));
+      return bodies.length === 1 ? new Response('broken json') : response();
+    } });
+    expect(bodies).toHaveLength(2);
+    expect(bodies[1]).toEqual(bodies[0]);
+    expect(result.incomplete).not.toBeTrue();
+    expect(result.credit).toBeTrue();
+  });
+
+  test('sensitive capabilities and mismatched npm metadata still require a human with complete evidence', async () => {
     for (const modified of [{ simpleManifest: false }, { entryPath: 'a.ts' },
       { entry: source.entry + '\nnew Function(text)' }, { entry: source.entry + '\nfetch(url)' }, { entry: source.entry + '\nimport x from "./hidden"' }]) {
       expect((await run({ load: async () => ({ ...source, ...modified }) })).credit).toBeFalse();
@@ -154,7 +186,7 @@ describe('optional catalog AI review', () => {
   });
 
   test('requires a single complete assistant answer and never reads the reasoning as a decision', async () => {
-    const content = JSON.stringify(approved);
+    const content = JSON.stringify(facts);
     const message = { role: 'assistant', content };
     const completed = { finish_reason: 'stop', message };
     for (const choices of [
@@ -169,21 +201,34 @@ describe('optional catalog AI review', () => {
     ]) {
       const result = await run({ request: async () => Response.json({ choices }) });
       expect(result.credit).toBeFalse();
+      expect(result.incomplete).toBeTrue();
     }
   });
 
-  test('errors fail closed without echoing provider data or retrying', async () => {
-    let attempts = 0;
-    for (const answer of [
-      new Response(options.key, { status: 429 }), new Response('broken json'),
-      new Response(options.key, { status: 402 }),
-      Response.json({ error: { message: options.key } }),
-      null,
-    ]) {
-      const result = await run({ request: async () => { attempts++; if (!answer) throw Error(options.key); return answer; } });
+  test('does not retry client errors or echo provider diagnostics', async () => {
+    for (const status of [401, 402, 429]) {
+      let attempts = 0;
+      const result = await run({ request: async () => {
+        attempts++;
+        return new Response(options.key, { status });
+      } });
+      expect(attempts).toBe(1);
+      expect(result.incomplete).toBeTrue();
       expect(result.credit).toBeFalse();
       expect(result.summary).not.toContain(options.key);
     }
-    expect(attempts).toBe(5);
+  });
+
+  test('fails closed without leaking secrets on malformed responses and network errors', async () => {
+    for (const request of [
+      async () => new Response('broken json'),
+      async () => Response.json({ error: { message: options.key } }),
+      async () => { throw Error(options.key); },
+    ]) {
+      const result = await run({ request });
+      expect(result.incomplete).toBeTrue();
+      expect(result.credit).toBeFalse();
+      expect(result.summary).not.toContain(options.key);
+    }
   });
 });

@@ -6,6 +6,7 @@ import { loadStats } from '../../src/lib/stats';
 import { assess, inspect, type Proposal } from './advisory';
 import { adviseWithAI, alternatives, enabled, reviewWithAI } from './ai';
 import { discover, DiscoveryError } from './discover';
+import { githubEvidenceCache } from './evidence-cache';
 import { jobOutputs, type Outcome } from './feedback';
 import { loadSource } from './source';
 import { extractCandidate } from './candidate';
@@ -53,10 +54,18 @@ function publish(summary: string, result: Outcome, digest = '') {
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, jobOutputs(result, digest));
 }
 
+const key = process.env.CATALOG_DEEPSEEK_API_KEY;
 const options = {
   mode: process.env.CATALOG_AI_MODE, recheck: process.env.CATALOG_RECHECK === 'true',
-  key: process.env.CATALOG_DEEPSEEK_API_KEY,
+  key, cache: key ? githubEvidenceCache(key) : undefined,
 };
+
+export function advisoryOutcome(rating: ReturnType<typeof assess>, ai: { incomplete?: boolean; cache?: string } | null,
+  issues: string[], points?: number) {
+  const details = { tier: 'review', evidence: rating.total, points, issues } as const;
+  if (ai?.incomplete) return { ...details, advice: '核验未完成', action: '请维护者重试 AI 核验' } as const;
+  return { ...details, advice: rating.advice, action: rating.action, cache: ai?.cache };
+}
 
 // Advisory results have no approval digest or path to integration. Only fixed
 // labels and numeric scores may reach workflow outputs and commit statuses.
@@ -68,12 +77,14 @@ async function advise(head: string, proposal: Proposal, issues: string[], strict
   const { meta, evidence } = await inspect(proposal, strict?.meta);
   const ai = strict?.ai ?? (evidence && !evidence.archived && enabled(options)
     ? await adviseWithAI(proposal, evidence, catalog, options) : null);
-  const { advice, action, kind, total, table } = assess(proposal, evidence, meta, catalog, ai?.action);
+  const rating = assess(proposal, evidence, meta, catalog, ai?.action);
+  const { kind, total, table } = rating;
+  const result = advisoryOutcome(rating, ai, issues, strict?.points);
   const peers = alternatives(resource, catalog).slice(0, 3);
   const upstream = 'https://github.com/' + repo + (evidence ? '/tree/' + evidence.sha : '');
   const notes = [
-    '## ' + advice + ' · 资料分 ' + total + '/100 · ' + kind,
-    '**' + action + '** · [' + repo + '](' + upstream + ')' + (meta?.version ? ' · npm ' + meta.version : ''),
+    '## ' + result.advice + ' · 资料分 ' + total + '/100 · ' + kind,
+    '**' + result.action + '** · [' + repo + '](' + upstream + ')' + (meta?.version ? ' · npm ' + meta.version : ''),
     table,
     '资料分衡量可查证的信息完整度，仅用于排序。未运行项目，不抵扣正式审核要求。',
     evidence?.truncated ? '文档较长，本次核对开头节选。缺少证据可能是因为相关信息位于节选之外。' : '',
@@ -87,9 +98,7 @@ async function advise(head: string, proposal: Proposal, issues: string[], strict
         : '此类项目支持独立评估，自动合并仅支持符合条件的 npm 扩展。',
     '投稿提交 `' + head + '`',
   ];
-  publish(notes.filter(Boolean).join('\n\n'), {
-    tier: 'review', advice, action, evidence: total, points: strict?.points, issues,
-  });
+  publish(notes.filter(Boolean).join('\n\n'), result);
 }
 
 async function review(head: string) {
@@ -140,7 +149,7 @@ async function review(head: string) {
       '精选需至少 80 分，并有对应版本的集成测试、通过检查和独立实测记录。热度和自荐不计分。',
     'PR `' + head + '` · 发布提交 `' + (meta.gitHead ?? '未知') + '`\n\n条目指纹 `' + fingerprint(resource) + '`',
   ];
-  publish(notes.join('\n\n'), { tier, points: rating.total }, digest);
+  publish(notes.join('\n\n'), { tier, points: rating.total, cache: ai?.cache }, digest);
 }
 
 if (import.meta.main) {

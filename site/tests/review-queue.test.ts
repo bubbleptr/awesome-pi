@@ -4,6 +4,7 @@ import { YAML } from 'bun';
 import { describe, expect, test } from 'bun:test';
 import { queueSummary, type PullRequest } from '../scripts/review/queue';
 import { submissions } from '../scripts/review/backlog';
+import { jobOutputs } from '../scripts/review/feedback';
 
 const repo = 'team/catalog';
 const root = 'https://github.com/' + repo;
@@ -30,6 +31,17 @@ function report(advice: string, tier = 'review', checks = 'success') {
 }
 
 describe('open catalog review queue', () => {
+  test('reports exhausted AI checks as errors and keeps them out of recommendations', () => {
+    const output = jobOutputs({ tier: 'review', advice: '核验未完成', action: '请维护者重试 AI 核验',
+      evidence: 90, issues: [] });
+    const status = report(output.match(/^advice=(.+)$/m)![1]);
+    expect(status.state).toBe('error');
+    expect(status.description).toContain('请维护者重试 AI 核验');
+    const summary = queueSummary(repo, [pr(1, status.description, status.state.toUpperCase(), status.target_url)]);
+    expect(summary).toContain('核验未完成 1');
+    expect(summary).not.toContain('建议收录');
+  });
+
   test('shows a green recommendation without promoting it to a formal approval', () => {
     const status = report('建议收录 · 90/100 · 按扩展收录');
     expect(status.state).toBe('success');
