@@ -30,10 +30,28 @@ function report(advice: string, tier = 'review', checks = 'success') {
 }
 
 describe('open catalog review queue', () => {
-  test('reports recommendations as awaiting a maintainer even with a high evidence score', () => {
+  test('shows a green recommendation without promoting it to a formal approval', () => {
     const status = report('建议收录 · 90/100 · 按扩展收录');
-    expect(status.state).toBe('pending');
+    expect(status.state).toBe('success');
     expect(status.description).toContain('等待人工审核');
+    const summary = queueSummary(repo, [
+      pr(1, status.description, status.state.toUpperCase(), status.target_url),
+      pr(2, '普通收录 · 65/100', 'SUCCESS'),
+    ]);
+    expect(summary).toContain('普通收录 1 · 建议收录 1');
+    expect(summary).toContain('| 建议收录 | 90 | 按扩展收录 | [#1]');
+    expect(summary.match(/#\d+/g)).toEqual(['#2', '#1']);
+  });
+
+  test('keeps the requested evidence visible while the contributor responds', () => {
+    const status = report('建议补证 · 85/100 · 提供 Pi 适配器实测');
+    expect(status.state).toBe('pending');
+    const summary = queueSummary(repo, [
+      pr(1, status.description, status.state.toUpperCase(), status.target_url),
+      pr(2, null, 'PENDING'),
+    ]);
+    expect(summary).toContain('建议补证 1 · 核验中 1');
+    expect(summary).toContain('| 建议补证 | 85 | 提供 Pi 适配器实测 | [#1]');
   });
 
   test('preserves evidence and actions for pending reviews alongside older failures', () => {
@@ -50,7 +68,8 @@ describe('open catalog review queue', () => {
   });
 
   test('keeps failures and formal decisions distinct from manual review', () => {
-    expect(report('建议补证 · 85/100 · 提供 Pi 适配器实测').state).toBe('failure');
+    expect(report('转人工审查 · 未打分').state).toBe('success');
+    expect(report('待核验 · 50/100').state).toBe('success');
     expect(report('暂缓收录 · 85/100 · 核查上游失败的检查').state).toBe('failure');
     expect(report('请修改投稿 · 补齐双语条目和资料来源').state).toBe('failure');
     expect(report('建议收录 · 90/100 · 按扩展收录', 'review', 'failure').state).toBe('error');
@@ -103,7 +122,7 @@ describe('open catalog review queue', () => {
     const summary = queueSummary(repo, [
       pr(1, '精选推荐 · 100/100', 'FAILURE'),
       pr(2, '普通收录 · 75/100', 'FAILURE'),
-      pr(3, '建议收录 · 78/100', 'SUCCESS'),
+      pr(3, '建议补证 · 78/100', 'SUCCESS'),
       pr(4, '暂缓收录 · 20/100', 'SUCCESS'),
       pr(5, '普通收录 · 75/100', 'SUCCESS', 'https://github.com/other/catalog/actions/runs/42'),
       pr(6, '精选推荐 · 100/100', 'SUCCESS', null),
