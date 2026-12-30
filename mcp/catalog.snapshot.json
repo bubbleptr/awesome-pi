@@ -15,7 +15,7 @@
       "id": "themes",
       "name": "Themes",
       "nameZh": "主题",
-      "count": 35,
+      "count": 36,
       "piindexUrl": "https://piindex.dev/?category=themes"
     },
     {
@@ -231,7 +231,7 @@
       "name": "Theme Packs",
       "nameZh": "主题合集",
       "kind": "themes",
-      "count": 7,
+      "count": 8,
       "piindexUrl": "https://piindex.dev/?category=theme-packs",
       "guideUrl": "https://piindex.dev/categories/themes/"
     },
@@ -6635,6 +6635,37 @@
       "weeklyTrendPercent": 56,
       "piindexUrl": "https://piindex.dev/?q=%40matyah00%2Fopenpi",
       "directoryUrl": "https://piindex.dev/?q=%40matyah00%2Fopenpi",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "knurl-theme-pi-dc0d258e",
+      "name": "knurl-theme/pi",
+      "kind": "themes",
+      "kindName": "Themes",
+      "kindNameZh": "主题",
+      "descriptions": {
+        "en": [
+          "Four mid-century modern themes for Pi by campfireshuffle. Poster, Brass, Enamel and Patina each have light and dark versions. Switch themes in /settings."
+        ],
+        "zh": [
+          "Knurl 的四款 20 世纪中叶现代主义风格主题，分别为 Poster、Brass、Enamel 和 Patina。每款都有明暗两版，可在 /settings 中切换。作者：campfireshuffle。"
+        ]
+      },
+      "categories": [
+        "theme-packs"
+      ],
+      "searchText": " knurl-theme/pi Four mid-century modern themes for Pi by campfireshuffle. Poster, Brass, Enamel and Patina each have light and dark versions. Switch themes in /settings. Knurl 的四款 20 世纪中叶现代主义风格主题，分别为 Poster、Brass、Enamel 和 Patina。每款都有明暗两版，可在 /settings 中切换。作者：campfireshuffle。 Theme Packs themes pi install git:github.com/knurl-theme/pi 主题合集",
+      "projectUrl": "https://github.com/knurl-theme/pi",
+      "repoUrl": "https://github.com/knurl-theme/pi",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": "pi install git:github.com/knurl-theme/pi",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=knurl-theme%2Fpi",
+      "directoryUrl": "https://piindex.dev/?q=knurl-theme%2Fpi",
       "guideUrl": null,
       "guides": []
     },
