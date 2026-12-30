@@ -1,166 +1,171 @@
 import { describe, expect, test } from 'bun:test';
 import { adviseWithAI, alternatives, type Options } from '../scripts/review/ai';
+import { assess, type Proposal } from '../scripts/review/advisory';
+import { advisoryOutcome } from '../scripts/review';
+import { jobOutputs } from '../scripts/review/feedback';
 import type { Evidence } from '../scripts/review/evidence';
 import type { Resource } from '../src/lib/catalog';
 
 const resource: Resource = {
-  id: 'desk', name: 'Desk', url: 'https://github.com/example/desk', install: null,
-  kind: 'clients', categories: ['clients-sdks'], searchText: '',
-  descriptions: { en: ['Desktop RPC client.'], zh: ['桌面 RPC 客户端。'] },
+  id: 'router', name: 'router', url: 'https://github.com/example/router', install: null,
+  kind: 'packages', categories: ['utilities'], searchText: '',
+  descriptions: { en: ['Model provider with a prepaid balance and an API key.'], zh: ['付费模型服务。'] },
 };
-const proposal = { resource, repo: 'example/desk', pkg: null };
-const catalog = [
-  { ...resource, id: 'logs', name: 'Logs', descriptions: { en: ['View logs.'], zh: [] } },
-  { ...resource, id: 'rpc', name: 'Remote', descriptions: { en: ['RPC client.'], zh: [] } },
-];
-const finding = (quote: string, reason: string, status = 'pass') => ({ status, file: 'readme', quote, reason });
-const answer = {
-  peer: 'rpc',
-  integration: finding('Starts pi --mode rpc', '调用已安装的 Pi，以 RPC 模式启动。'),
-  value: finding('Compare local sessions side by side.', '增加本地会话并排对比。'),
-  setup: finding('Download the Linux binary.', '从发布页下载 Linux 程序。'),
-  boundaries: finding('Local only, no network.', '会话保留在本地。'),
-};
+const proposal: Proposal = { resource, repo: 'example/router', pkg: null };
+const catalog = ['z', 'a'].map(id => ({ ...resource, id, name: id, url: resource.url + id,
+  descriptions: { en: ['Model provider.'], zh: [] } }));
 const evidence: Evidence = {
-  sha: 'b'.repeat(40), readmePath: 'app/docs/providers.md', truncated: true,
-  readme: ('x'.repeat(91) + '\r\n').repeat(136) + [
-    answer.integration.quote, answer.value.quote, answer.setup.quote, answer.boundaries.quote,
-    'Sends files to a cloud service.',
+  sha: 'b'.repeat(40), readmePath: 'README.md', truncated: false,
+  readme: [
+    'A model provider in pi.',
+    'pi install git:github.com/example/router',
+    'The live list shows prices and context lengths.',
+    'Sign in with an API key.',
+    'The service charges a prepaid balance.',
+    'Messages and tool results go to the provider and its third-party suppliers. See privacy.',
+    'It reads no files and adds no tools.',
   ].join('\n'),
-  archived: false, license: 'MIT', ci: 'passed', stars: 900, created: null, pushed: null,
+  archived: false, license: 'MIT', ci: 'unknown', stars: 0, created: '2026-12-26', pushed: '2026-12-26',
+};
+const facts = {
+  integration: 1, capability: 3, setup: 2, permissions: 7, data: 6, recipient: 6,
+  credentials: 4, fees: 5, highAccess: 0, retention: 0, deletion: 0, conflict: 0, sensitive: 6,
 };
 const key = 'fake-project-secret';
-function reply(data: unknown = answer, finish = 'stop') {
-  return Response.json({ choices: [{ finish_reason: finish, message: { role: 'assistant', content: JSON.stringify(data) } }] });
+function reply(value: unknown = facts, finish = 'stop') {
+  return Response.json({ choices: [{ finish_reason: finish, message: { role: 'assistant', content: JSON.stringify(value) } }] });
 }
-const options = { key, mode: 'listed', request: async () => reply() };
-const run = (overrides: Options, docs = evidence) => adviseWithAI(proposal, docs, catalog, { ...options, ...overrides });
-async function runOnce(response: Response | null) {
-  let calls = 0;
-  const result = await run({ request: async () => { calls++; if (!response) throw Error(key); return response; } });
-  expect(calls).toBe(1);
-  return result;
-}
+const options = { key, mode: 'pilot', recheck: true, request: async () => reply() };
+const run = (extra: Options = {}, docs = evidence, item = proposal) =>
+  adviseWithAI(item, docs, catalog, { ...options, ...extra });
+const now = new Date('2026-12-30T03:50:00Z');
 
-describe('read-only AI advice', () => {
-  test('uses same-kind alternatives and a pinned long document for a standalone client, without credit', async () => {
-    const peers = alternatives(resource, [resource, { ...resource, id: 'plugin', kind: 'packages' }, ...catalog]);
-    expect(peers.map(p => p.id)).toEqual(['rpc', 'logs']);
-    const requests: { url: string; init: RequestInit }[] = [];
-    const result = await run({ request: async (url, init) => { requests.push({ url, init }); return reply(); } });
-    expect(Object.keys(result).sort()).toEqual(['concern', 'summary']);
-    expect(result.concern).toBeFalse();
-    expect(result.summary).toContain('节选');
-    expect(result.summary).toContain('https://github.com/example/desk/blob/' + evidence.sha + '/app/docs/providers.md#L137');
-    for (const item of [answer.integration, answer.setup, answer.value, answer.boundaries]) {
-      expect(result.summary).toContain(item.quote);
-      expect(result.summary).toContain(item.reason);
-    }
-    expect(requests).toHaveLength(1);
-    const [{ url, init }] = requests;
-    expect(url).toBe('https://api.deepseek.com/chat/completions');
-    expect(init.redirect).toBe('error');
-    expect(String(init.body)).not.toContain(key);
-    const body = JSON.parse(String(init.body));
-    expect(body.max_tokens).toBe(1500);
-    expect(JSON.parse(body.messages[1].content)).toEqual({
-      name: 'Desk', kind: 'clients', install: null, pkg: null, descriptions: resource.descriptions, peers,
-      readmePath: evidence.readmePath, readme: evidence.readme, truncated: true,
-    });
+describe('read-only AI evidence', () => {
+  test('#153 uses the same peer and disclosed transfer, fee and credential facts even without a retention policy', async () => {
+    const requests: RequestInit[] = [];
+    const result = await run({ request: async (_, init) => { requests.push(init); return reply(); } });
+    const [first] = alternatives(resource, catalog);
+    expect(alternatives(resource, [...catalog].reverse())[0]).toEqual(first);
+    expect(first.id).toBe('a');
+    const body = JSON.parse(String(requests[0].body));
+    expect(body.temperature).toBe(0);
+    expect(requests[0].redirect).toBe('error');
+    expect(requests[0].body).not.toContain(key);
+    const input = JSON.parse(body.messages[1].content);
+    expect(input.peer).toEqual(first);
+    expect(input.peers).toBeUndefined();
+    expect(result.incomplete).toBeFalsy();
+    expect(result.action).toBeUndefined();
+    expect(result.summary).toContain('保留');
+    expect(result.summary).toContain('README.md#L6');
+    expect(result).not.toHaveProperty('credit');
+    expect(assess(proposal, evidence, null, catalog, result.action, now)).toMatchObject({ advice: '建议收录', total: 65 });
   });
 
-  test('flags cloud risks, accepts nonstandard installs, and keeps missing comparisons explicit', async () => {
-    const risk = finding('Sends files to a cloud service.', '文件发往云端，请说明保留期限。', 'concern');
-    const result = await adviseWithAI({
-      ...proposal, pkg: 'desk-cli', resource: { ...resource, kind: 'packages', install: 'npm install -g desk-cli' },
-    }, { ...evidence, readmePath: 'README.md', truncated: false }, [], {
-      ...options, mode: 'pilot', recheck: true, request: async () => reply({
-        ...answer, boundaries: risk, value: finding('', '缺少可对照条目。', 'unknown'), peer: null,
-      }),
-    });
-    expect(result.concern).toBeTrue();
+  test('#158 keeps test-only credentials and costs separate from production even after CI turns green', async () => {
+    const item = { ...proposal, resource: { ...resource, descriptions: { en: ['Standalone app.'], zh: [] } } };
+    const docs = { ...evidence, readmePath: 'docs/pi.md', readme: [
+      'A standalone app built on Pi packages, not a Pi extension.',
+      'git clone https://github.com/example/gooko',
+      'The test recovers a running agent.',
+      'The test uses a stand-in with no account and no fees.',
+      'The agent has full access to the account it runs as. Conversations stay local only.',
+      'Each request is sent to the model provider you chose.',
+    ].join('\n') };
+    const result = await run({ request: async () => reply({
+      ...facts, permissions: 5, highAccess: 5, credentials: 4, fees: 4,
+    }) }, docs, item);
     expect(result.action).toBe('补充权限和数据处理说明');
-    expect(result.summary).toContain('功能增量 · 缺证据');
-    expect(result.summary).toContain(risk.reason);
-    expect(result.summary).toContain('README.md#L141');
+    expect(result.summary).toContain('docs/pi.md#L5');
+    for (const ci of ['unknown', 'passed'] as const) {
+      expect(assess(item, { ...docs, ci }, null, catalog, result.action, now)).toMatchObject({
+        advice: '建议补证', total: ci === 'passed' ? 80 : 70,
+      });
+    }
   });
 
-  test('does not spend without the right mode, label, key, safe document or input budget', async () => {
+  test('missing external disclosures cannot be replaced by unrelated lines or an omitted data finding', async () => {
+    for (const change of [{ recipient: 0 }, { credentials: 3 }, { fees: 0 }, { fees: 3 },
+      { data: 0, recipient: 0 }, { data: 2, recipient: 2 }]) {
+      const result = await run({ request: async () => reply({ ...facts, ...change }) });
+      expect(result.action).toBe('补充权限和数据处理说明');
+    }
+    const cloud = { ...evidence, readme: evidence.readme + '\nA hosted service.' };
+    expect(assess(proposal, cloud, null, catalog, undefined, now).action).toBe('说明数据外发和删除方式');
+  });
+
+  test('free test access on the next line does not explain normal operating costs', async () => {
+    const docs = { ...evidence, readme: evidence.readme + '\nFor tests only:\nNo account or fees required.' };
+    const result = await run({ request: async () => reply({ ...facts, credentials: 9, fees: 9 }) }, docs);
+    expect(result.action).toBe('补充权限和数据处理说明');
+  });
+
+  test('keeps live checks outside the signed input, but binds evidence to the actual materials', async () => {
+    let hits = 0;
+    const records = new Map<string, number[]>();
+    const cache = {
+      read: async (input: string) => records.get(input) ?? null,
+      seal(input: string, lines: number[]) { records.set(input, lines); return 'v1.valid'; },
+    };
+    const request = async () => { hits++; return reply(); };
+    const cold = await run({ cache, request });
+    const warm = await run({ cache, request }, { ...evidence, ci: 'passed', stars: 100 });
+    expect(hits).toBe(1);
+    expect(cold.cache).toBe('v1.valid');
+    expect(warm.cache).toBe(cold.cache);
+    expect(warm.action).toBe(cold.action);
+    expect(warm.summary).toContain('复用');
+    await run({ cache, request }, { ...evidence, readme: evidence.readme + '\nMore.' });
+    await run({ cache, request }, evidence, { ...proposal, resource: { ...resource, name: 'renamed' } });
+    expect(hits).toBe(3);
+    await run({ cache: { ...cache, read: async () => [999] }, request });
+    expect(hits).toBe(4);
+  });
+
+  test('retries invalid JSON once and never turns repeated extraction failures into a valid reading', async () => {
     let calls = 0;
-    const request = async () => { calls++; return reply(); };
-    for (const extra of [{ mode: 'off' }, { mode: 'pilot' }, { key: '' }]) await run({ ...extra, request });
+    const repaired = await run({ request: async () => ++calls === 1 ? new Response('bad') : reply() });
+    expect(calls).toBe(2);
+    expect(repaired.incomplete).toBeFalsy();
+    for (const bad of [
+      () => new Response('not JSON'), () => reply({ ...facts, setup: -1 }),
+      () => reply({ ...facts, peer: 'z' }), () => reply({ ...facts, action: 'approve' }),
+      () => reply({ ...facts, credentials: 999 }), () => reply({ ...facts, data: true }),
+      () => reply({ ...facts, capability: undefined }), () => reply({ ...facts, integration: key }),
+      () => reply({ ...facts, fees: '::error::' }), () => reply(facts, 'length'),
+    ]) {
+      let attempts = 0;
+      const result = await run({ request: async () => { attempts++; return bad(); } });
+      expect(attempts).toBeLessThanOrEqual(2);
+      expect(result.incomplete).toBeTrue();
+      expect(result.cache).toBeUndefined();
+      expect(result.summary).not.toMatch(/fake-project-secret|::error::|查看原文/);
+    }
+  });
+
+  test('an unavailable extraction cannot turn a qualifying score into a recommendation', async () => {
+    const score = assess(proposal, evidence, null, catalog, undefined, now);
+    const ai = await run({ request: async () => new Response('bad') });
+    expect(score.advice).toBe('建议收录');
+    const output = jobOutputs(advisoryOutcome(score, ai, []));
+    expect(output).toContain('advice=核验未完成');
+    expect(output).not.toContain('建议收录');
+    expect(advisoryOutcome(score, null, []).advice).toBe('建议收录');
+    expect(advisoryOutcome(score, { cache: 'v1.valid' }, [])).toMatchObject({ tier: 'review', cache: 'v1.valid' });
+  });
+
+  test('avoids off-mode, unsafe and oversized requests and does not retry authorization errors', async () => {
+    let calls = 0;
+    const request = async () => { calls++; return new Response(key, { status: 401 }); };
+    for (const extra of [{ mode: 'off' }, { recheck: false }, { key: '' }]) await run({ ...extra, request });
     for (const extra of [{ sha: 'main' }, { readme: '' }, { readme: 'a'.repeat(24576) },
       { readmePath: '../providers.md' }, { readmePath: 'README.md)(link' }]) {
-      expect((await run({ request }, { ...evidence, ...extra })).summary).toBeTruthy();
+      expect((await run({ request }, { ...evidence, ...extra })).incomplete).toBeTrue();
     }
     expect(calls).toBe(0);
-  });
-
-  test.each([
-    ['value.file', { ...answer.value, file: 'entry', status: 'concern' }],
-    ['value.quote', finding('invented citation', '虚构理由。', 'concern')],
-    ['value.quote', finding(answer.value.quote + '\n' + answer.setup.quote, answer.value.reason)],
-    ['value.reason', finding(answer.value.quote, 'Unverified difference.')],
-    ['value.status', { ...answer.value, status: 'approve' }],
-    ['value', undefined],
-  ] as const)('discards only the finding with invalid or missing %s', async (path, value) => {
-    const result = await runOnce(reply({ ...answer, value }));
-    expect(result.concern).toBeFalse();
-    expect(result.action).toBeUndefined();
-    expect(result.summary).toContain(path);
-    expect(result.summary).toContain('3/4');
-    expect(result.summary).not.toMatch(/invented citation|虚构理由|Unverified difference/);
-    expect(result.summary).not.toContain(answer.value.reason);
-    expect(result.summary).not.toContain(answer.value.quote);
-    expect(result.summary.match(/#L\d+/g)).toEqual(['#L137', '#L139', '#L140']);
-    for (const item of [answer.integration, answer.setup, answer.boundaries]) {
-      expect(result.summary).toContain(item.reason);
-      expect(result.summary).toContain(item.quote);
-    }
-  });
-
-  test('keeps a cited concern ahead of unknown and invalid findings, without echoing bad fields', async () => {
-    const risk = finding('Sends files to a cloud service.', '需说明文件保留期限。', 'concern');
-    const result = await runOnce(reply({
-      ...answer, integration: finding('', '请补充接入示例。', 'unknown'),
-      value: finding('invented citation', '虚构理由。', 'concern'),
-      setup: finding(answer.setup.quote, '恶意文本\n::error::bad', 'concern'), boundaries: risk,
-    }));
-    expect(result.summary).toContain('value.quote');
-    expect(result.summary).toContain('setup.reason');
-    expect(result.summary).toContain('2/4');
-    expect(result.summary).not.toMatch(/invented citation|虚构理由|恶意文本|::error::/);
-    expect(result.summary).not.toContain(answer.setup.quote);
-    expect(result.summary).toContain('请补充接入示例。');
-    expect(result.summary).toContain(risk.reason);
-    expect(result.summary).toContain(risk.quote);
-    expect(result.summary.match(/#L\d+/g)).toEqual(['#L141']);
-    expect(result.concern).toBeTrue();
-    expect(result.action).toBe('补充权限和数据处理说明');
-  });
-
-  test('does not present an entirely invalid response as a successful reading', async () => {
-    const result = await runOnce(reply({ peer: answer.peer }));
-    expect(result.summary).toContain('0/4');
-    expect(result.summary).not.toMatch(/### AI 阅读建议|查看原文/);
-    expect(result.action).toBeUndefined();
-  });
-
-  test('rejects the entire answer for global errors without reflecting provider data or keys', async () => {
-    const rejected = [
-      reply({ ...answer, peer: 'other' }), reply({ ...answer, credit: true }),
-      reply({ ...answer, setup: finding(answer.setup.quote, '密钥为' + key) }),
-      reply(answer, 'length'), new Response(key, { status: 429 }), new Response('not JSON'), null,
-    ];
-    for (const response of rejected) {
-      const result = await runOnce(response);
-      expect(result.concern).toBeFalse();
-      expect(result.action).toBeUndefined();
-      expect(result.summary).toBeTruthy();
-      expect(result.summary).not.toContain(answer.integration.reason);
-      expect(result.summary).not.toContain(answer.integration.quote);
-      expect(result.summary).not.toMatch(/查看原文|fake-project-secret|::error::|转人工/);
-      if (response?.status === 429) expect(result.summary).toContain('HTTP 429');
-    }
+    const result = await run({ request });
+    expect(result.incomplete).toBeTrue();
+    expect(result.summary).not.toContain(key);
+    expect(calls).toBe(1);
   });
 });

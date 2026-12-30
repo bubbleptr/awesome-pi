@@ -1,10 +1,12 @@
 import type { Advice } from './advisory';
 import { CommentError, upsertComment } from './comment';
 
-export type Outcome =
+export type Outcome = { cache?: string } & (
   | { tier: 'listed' | 'featured'; points: number }
   | { tier: 'review'; advice: Advice; action: string; evidence: number; points?: number; issues: string[] }
-  | { tier: 'review'; advice: '请修改投稿'; action: string; issues: string[]; points?: never };
+  | { tier: 'review'; advice: '核验未完成'; action: '请维护者重试 AI 核验'; evidence: number; points?: number; issues: string[] }
+  | { tier: 'review'; advice: '请修改投稿'; action: string; issues: string[]; points?: never }
+);
 
 // The writer accepts only the evaluator's fixed labels and diagnostics. Never
 // post a PR title, upstream Markdown, model reply or raw Actions summary.
@@ -13,6 +15,7 @@ const reviewLabels = {
   '暂缓收录': 'On hold',
   '建议补证': 'More evidence needed',
   '请修改投稿': 'Changes needed',
+  '核验未完成': 'Verification incomplete',
 };
 
 const guidance: Record<string, string> = {
@@ -106,6 +109,10 @@ function render(result: Outcome) {
       throw Error('Invalid catalog decision.');
     }
     sections.push('**' + result.advice + ' / ' + reviewLabels[result.advice] + '**');
+    if (result.advice === '核验未完成') {
+      sections.push('请维护者重试 AI 核验。投稿人无需重新提交。  \nA maintainer should retry the AI check. No resubmission is needed.');
+      return sections.join('\n\n');
+    }
     if (result.advice !== '请修改投稿') {
       const scores = ['资料分 / Evidence ' + score(result.evidence)];
       if (result.points !== undefined) scores.push('正式审核分 / Review ' + score(result.points));
@@ -127,10 +134,15 @@ function render(result: Outcome) {
 export function feedbackBody(raw: string, checks: string, repo: string, head: string, runId: number) {
   const base = 'https://github.com/' + repo;
   const report = base + '/actions/runs/' + runId;
-  const content = checks === 'success' ? render(JSON.parse(raw)) :
+  const result: Outcome | undefined = checks === 'success' ? JSON.parse(raw) : undefined;
+  const content = result !== undefined ? render(result) :
     '本次核验未完成，请维护者检查运行记录后重试。  \nThe check did not finish. A maintainer can inspect the run and retry.';
-  return ['### Pi Index · 目录审核 / Catalog review', content,
-    '[`' + head.slice(0, 8) + '`](' + base + '/commit/' + head + ') · [完整报告 / Full report](' + report + ')'].join('\n\n');
+  const sections = ['### Pi Index · 目录审核 / Catalog review', content,
+    '[`' + head.slice(0, 8) + '`](' + base + '/commit/' + head + ') · [完整报告 / Full report](' + report + ')'];
+  if (typeof result?.cache === 'string' && /^[a-zA-Z0-9.:_]{1,1024}$/.test(result.cache)) {
+    sections.push('<!-- pi-index:evidence ' + result.cache + ' -->');
+  }
+  return sections.join('\n\n');
 }
 
 if (import.meta.main) {
