@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 171,
+      "count": 172,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -123,7 +123,7 @@
       "name": "Context Management",
       "nameZh": "上下文管理",
       "kind": "packages",
-      "count": 13,
+      "count": 14,
       "piindexUrl": "https://piindex.dev/?category=context-management",
       "guideUrl": null
     },
@@ -3715,6 +3715,37 @@
       "weeklyTrendPercent": 24,
       "piindexUrl": "https://piindex.dev/?q=pi-compaction-recall",
       "directoryUrl": "https://piindex.dev/?q=pi-compaction-recall",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-session-awareness-b5f817f5",
+      "name": "pi-session-awareness",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Adds the current session ID and JSONL path to the system prompt for lookup after compaction. It reads no transcript and adds no tools. Your model provider sees the ID and path, which may reveal user or project names. By wxofli."
+        ],
+        "zh": [
+          "将当前会话 ID 和 JSONL 文件路径加入系统提示，方便压缩后用现有工具回查。扩展不读取会话内容，也不新增工具。模型服务商能看到 ID 和路径，其中可能含用户名或项目名。作者：wxofli。"
+        ]
+      },
+      "categories": [
+        "context-management"
+      ],
+      "searchText": " pi-session-awareness Adds the current session ID and JSONL path to the system prompt for lookup after compaction. It reads no transcript and adds no tools. Your model provider sees the ID and path, which may reveal user or project names. By wxofli. 将当前会话 ID 和 JSONL 文件路径加入系统提示，方便压缩后用现有工具回查。扩展不读取会话内容，也不新增工具。模型服务商能看到 ID 和路径，其中可能含用户名或项目名。作者：wxofli。 Context Management packages pi install git:github.com/wxofli/pi-session-awareness@v0.1.0 上下文管理",
+      "projectUrl": "https://github.com/wxofli/pi-session-awareness",
+      "repoUrl": "https://github.com/wxofli/pi-session-awareness",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": "pi install git:github.com/wxofli/pi-session-awareness@v0.1.0",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=pi-session-awareness",
+      "directoryUrl": "https://piindex.dev/?q=pi-session-awareness",
       "guideUrl": null,
       "guides": []
     },

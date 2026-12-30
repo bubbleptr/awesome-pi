@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T03:55:51.165Z",
+  "generatedAt": "2026-12-30T05:31:26.035Z",
   "entries": {
     "@a5c-ai/babysitter-pi|https://pi.dev/packages/@a5c-ai/babysitter-pi": "2026-05-30",
     "@accodev/hairline|https://github.com/accodev/hairline": "2026-12-17",
@@ -198,6 +198,7 @@
     "pi-powerline-footer|https://pi.dev/packages/pi-powerline-footer": "2026-05-30",
     "pi-protokoll|https://github.com/sebion7125/pi-protokoll": "2026-11-18",
     "pi-sandbox|https://github.com/carderne/pi-sandbox": "2026-08-19",
+    "pi-session-awareness|https://github.com/wxofli/pi-session-awareness": "2026-12-28",
     "pi-simplify|https://pi.dev/packages/pi-simplify": "2026-05-30",
     "pi-slate|https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-slate": "2026-11-29",
     "pi-smart-fetch|https://github.com/Thinkscape/agent-smart-fetch": "2026-05-30",
