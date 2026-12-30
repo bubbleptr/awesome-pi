@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 170,
+      "count": 171,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -195,7 +195,7 @@
       "name": "Utilities",
       "nameZh": "实用工具",
       "kind": "packages",
-      "count": 20,
+      "count": 21,
       "piindexUrl": "https://piindex.dev/?category=utilities",
       "guideUrl": null
     },
@@ -5551,6 +5551,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=pi-plan-limits",
       "directoryUrl": "https://piindex.dev/?q=pi-plan-limits",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "pi-droprouter-274f5694",
+      "name": "pi-droprouter",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Provider for DropRouter, a paid API with a prepaid balance. /model shows its live list of tool-capable models with context limits, thinking levels and prices. Needs a DropRouter key. DropRouter forwards messages, tool definitions, tool results and images to third-party model providers. By JaredStivala."
+        ],
+        "zh": [
+          "通过 DropRouter 的预付费 API 接入模型。/model 实时列出支持工具调用的模型及其上下文上限、思考级别和价格。需要 DropRouter 密钥。消息、工具定义和结果、图片会经 DropRouter 转发给第三方模型供应商。作者：JaredStivala。"
+        ]
+      },
+      "categories": [
+        "utilities"
+      ],
+      "searchText": " pi-droprouter Provider for DropRouter, a paid API with a prepaid balance. /model shows its live list of tool-capable models with context limits, thinking levels and prices. Needs a DropRouter key. DropRouter forwards messages, tool definitions, tool results and images to third-party model providers. By JaredStivala. 通过 DropRouter 的预付费 API 接入模型。/model 实时列出支持工具调用的模型及其上下文上限、思考级别和价格。需要 DropRouter 密钥。消息、工具定义和结果、图片会经 DropRouter 转发给第三方模型供应商。作者：JaredStivala。 Utilities packages pi install git:github.com/JaredStivala/pi-droprouter 实用工具",
+      "projectUrl": "https://github.com/JaredStivala/pi-droprouter",
+      "repoUrl": "https://github.com/JaredStivala/pi-droprouter",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": "pi install git:github.com/JaredStivala/pi-droprouter",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=pi-droprouter",
+      "directoryUrl": "https://piindex.dev/?q=pi-droprouter",
       "guideUrl": null,
       "guides": []
     },
