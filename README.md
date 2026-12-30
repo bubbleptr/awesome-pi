@@ -230,6 +230,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [pi-compaction-recall](https://github.com/shttty/compaction-recall) - 不替换宿主压缩逻辑，让模型在压缩后按当前分支原话检索（`history_recall`、`history_grep`、`history_expand`）并补全细节。基于 Node worker 内的内存 SQLite FTS5，支持英文词干、中日文双字索引、点号串精确匹配及 jieba 中文边界自动提示，每条用户消息只查一次、原地回放不破坏提示词缓存，支持 Pi 与 OMP。作者：[shttty](https://github.com/shttty)。MIT。`pi install npm:pi-compaction-recall`
 - [pi-session-awareness](https://github.com/wxofli/pi-session-awareness) - 将当前会话 ID 和 JSONL 文件路径加入系统提示，方便压缩后用现有工具回查。扩展不读取会话内容，也不新增工具。模型服务商能看到 ID 和路径，其中可能含用户名或项目名。作者：[wxofli](https://github.com/wxofli)。 `pi install git:github.com/wxofli/pi-session-awareness@v0.1.0`
 - [cachescope](https://github.com/TranHoaiPhu/cachescope) - 离线分析 Pi 会话日志，推测提示词缓存未命中的原因并估算成本。对支持分档计费的 Anthropic 模型，可模拟比较 5 分钟和 1 小时的缓存成本。 作者：[TranHoaiPhu](https://github.com/TranHoaiPhu)。 `pi install npm:cachescope`
+- [context-loom](https://github.com/yanhuojiyusheng/context-loom) - 通过本地代理查看 Pi 的请求、Token 用量、缓存命中率和预估费用，编辑后续请求的上下文。代理只监听 `127.0.0.1`，请求发往所配模型服务商。不保存鉴权头，但本地保存的请求和响应正文可能含密钥。需 Node.js 24+。源码采用 MITNC-1.0 许可。作者：[yanhuojiyusheng](https://github.com/yanhuojiyusheng)。 `pi install npm:context-loom`
 
 ### Loop Engineering
 

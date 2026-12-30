@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 173,
+      "count": 174,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -123,7 +123,7 @@
       "name": "Context Management",
       "nameZh": "上下文管理",
       "kind": "packages",
-      "count": 14,
+      "count": 15,
       "piindexUrl": "https://piindex.dev/?category=context-management",
       "guideUrl": null
     },
@@ -3808,6 +3808,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=cachescope",
       "directoryUrl": "https://piindex.dev/?q=cachescope",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "context-loom-4bfa065a",
+      "name": "context-loom",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Inspect Pi requests, token usage, cache hits and estimated costs, and edit context for later requests. The proxy listens only on 127.0.0.1 and forwards requests to your model provider. It discards auth headers but stores request and response bodies locally, which may include secrets. Requires Node.js 24+. Source-available under MITNC-1.0. By yanhuojiyusheng."
+        ],
+        "zh": [
+          "通过本地代理查看 Pi 的请求、Token 用量、缓存命中率和预估费用，编辑后续请求的上下文。代理只监听 127.0.0.1，请求发往所配模型服务商。不保存鉴权头，但本地保存的请求和响应正文可能含密钥。需 Node.js 24+。源码采用 MITNC-1.0 许可。作者：yanhuojiyusheng。"
+        ]
+      },
+      "categories": [
+        "context-management"
+      ],
+      "searchText": " context-loom Inspect Pi requests, token usage, cache hits and estimated costs, and edit context for later requests. The proxy listens only on 127.0.0.1 and forwards requests to your model provider. It discards auth headers but stores request and response bodies locally, which may include secrets. Requires Node.js 24+. Source-available under MITNC-1.0. By yanhuojiyusheng. 通过本地代理查看 Pi 的请求、Token 用量、缓存命中率和预估费用，编辑后续请求的上下文。代理只监听 127.0.0.1，请求发往所配模型服务商。不保存鉴权头，但本地保存的请求和响应正文可能含密钥。需 Node.js 24+。源码采用 MITNC-1.0 许可。作者：yanhuojiyusheng。 Context Management packages pi install npm:context-loom 上下文管理",
+      "projectUrl": "https://github.com/yanhuojiyusheng/context-loom",
+      "repoUrl": "https://github.com/yanhuojiyusheng/context-loom",
+      "npmPackage": "context-loom",
+      "npmUrl": "https://www.npmjs.com/package/context-loom",
+      "install": "pi install npm:context-loom",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=context-loom",
+      "directoryUrl": "https://piindex.dev/?q=context-loom",
       "guideUrl": null,
       "guides": []
     },
