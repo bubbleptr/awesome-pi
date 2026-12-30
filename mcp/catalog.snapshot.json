@@ -8,14 +8,14 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 171,
+      "count": 177,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
       "id": "themes",
       "name": "Themes",
       "nameZh": "主题",
-      "count": 35,
+      "count": 36,
       "piindexUrl": "https://piindex.dev/?category=themes"
     },
     {
@@ -29,14 +29,14 @@
       "id": "durable",
       "name": "Built on Pi Durable",
       "nameZh": "基于 Pi Durable",
-      "count": 17,
+      "count": 18,
       "piindexUrl": "https://piindex.dev/?category=durable"
     },
     {
       "id": "clients",
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
-      "count": 9,
+      "count": 10,
       "piindexUrl": "https://piindex.dev/?category=clients"
     },
     {
@@ -69,7 +69,7 @@
       "name": "MCP Adapter",
       "nameZh": "MCP 适配",
       "kind": "packages",
-      "count": 2,
+      "count": 3,
       "piindexUrl": "https://piindex.dev/?category=mcp-adapter",
       "guideUrl": null
     },
@@ -96,7 +96,7 @@
       "name": "Security & Permission",
       "nameZh": "安全与权限",
       "kind": "packages",
-      "count": 20,
+      "count": 21,
       "piindexUrl": "https://piindex.dev/?category=security-permission",
       "guideUrl": null
     },
@@ -123,7 +123,7 @@
       "name": "Context Management",
       "nameZh": "上下文管理",
       "kind": "packages",
-      "count": 13,
+      "count": 15,
       "piindexUrl": "https://piindex.dev/?category=context-management",
       "guideUrl": null
     },
@@ -141,7 +141,7 @@
       "name": "Code Review",
       "nameZh": "代码审查",
       "kind": "packages",
-      "count": 6,
+      "count": 7,
       "piindexUrl": "https://piindex.dev/?category=code-review",
       "guideUrl": null
     },
@@ -195,7 +195,7 @@
       "name": "Utilities",
       "nameZh": "实用工具",
       "kind": "packages",
-      "count": 21,
+      "count": 22,
       "piindexUrl": "https://piindex.dev/?category=utilities",
       "guideUrl": null
     },
@@ -231,7 +231,7 @@
       "name": "Theme Packs",
       "nameZh": "主题合集",
       "kind": "themes",
-      "count": 7,
+      "count": 8,
       "piindexUrl": "https://piindex.dev/?category=theme-packs",
       "guideUrl": "https://piindex.dev/categories/themes/"
     },
@@ -267,7 +267,7 @@
       "name": "Built on Pi Durable",
       "nameZh": "基于 Pi Durable",
       "kind": "durable",
-      "count": 17,
+      "count": 18,
       "piindexUrl": "https://piindex.dev/?category=built-on-pi-durable",
       "guideUrl": null
     },
@@ -276,7 +276,7 @@
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
       "kind": "clients",
-      "count": 9,
+      "count": 10,
       "piindexUrl": "https://piindex.dev/?category=clients-sdks",
       "guideUrl": null
     },
@@ -935,6 +935,37 @@
       "weeklyTrendPercent": 19,
       "piindexUrl": "https://piindex.dev/?q=pi-durabletask-mcp",
       "directoryUrl": "https://piindex.dev/?q=pi-durabletask-mcp",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "toolcue-6fed8dc8",
+      "name": "toolcue",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Replaces Pi’s tool_search with local keyword matching over tool names, descriptions, parameters and servers. Activates 5 matches by default plus up to 3 tools that supply required IDs. Search needs no model, key or network and does not run the tools. Requires Pi 1.2+. By AbderrhmanAbdellatif."
+        ],
+        "zh": [
+          "替换 Pi 的 tool_search，在本地按名称、描述、参数和服务器匹配延迟加载的工具。默认启用 5 个匹配项，另可启用最多 3 个提供所需 ID 的工具。搜索本身无需模型、密钥或网络，不代为调用工具。需 Pi 1.2+。作者：AbderrhmanAbdellatif。"
+        ]
+      },
+      "categories": [
+        "mcp-adapter"
+      ],
+      "searchText": " toolcue Replaces Pi’s tool_search with local keyword matching over tool names, descriptions, parameters and servers. Activates 5 matches by default plus up to 3 tools that supply required IDs. Search needs no model, key or network and does not run the tools. Requires Pi 1.2+. By AbderrhmanAbdellatif. 替换 Pi 的 tool_search，在本地按名称、描述、参数和服务器匹配延迟加载的工具。默认启用 5 个匹配项，另可启用最多 3 个提供所需 ID 的工具。搜索本身无需模型、密钥或网络，不代为调用工具。需 Pi 1.2+。作者：AbderrhmanAbdellatif。 MCP Adapter packages pi install npm:toolcue MCP 适配",
+      "projectUrl": "https://github.com/AbderrhmanAbdellatif/toolcue",
+      "repoUrl": "https://github.com/AbderrhmanAbdellatif/toolcue",
+      "npmPackage": "toolcue",
+      "npmUrl": "https://www.npmjs.com/package/toolcue",
+      "install": "pi install npm:toolcue",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=toolcue",
+      "directoryUrl": "https://piindex.dev/?q=toolcue",
       "guideUrl": null,
       "guides": []
     },
@@ -2496,6 +2527,37 @@
       "guides": []
     },
     {
+      "id": "layer-guard-3163f2a7",
+      "name": "Layer Guard",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Local Python 3.13+ CLI and MCP server that checks new file paths against TOML rules and issues 10-minute receipts. Pi requires a custom adapter and a version = 1 rules file. The example adapter in Pi Index PR #125 forwards write and edit requests to a local hook. Shell writes are outside its scope. By ztxtech. MIT."
+        ],
+        "zh": [
+          "本地 Python 3.13+ CLI 和 MCP 服务，按 TOML 规则检查新文件路径，签发有效期为 10 分钟的回执。Pi 需自行配置本目录 PR #125 中的示例适配器和 version = 1 规则文件。示例将 write 和 edit 请求交给本地钩子，不覆盖 Shell 写入。作者：ztxtech。MIT。"
+        ]
+      },
+      "categories": [
+        "security-permission"
+      ],
+      "searchText": " Layer Guard Local Python 3.13+ CLI and MCP server that checks new file paths against TOML rules and issues 10-minute receipts. Pi requires a custom adapter and a version = 1 rules file. The example adapter in Pi Index PR #125 forwards write and edit requests to a local hook. Shell writes are outside its scope. By ztxtech. MIT. 本地 Python 3.13+ CLI 和 MCP 服务，按 TOML 规则检查新文件路径，签发有效期为 10 分钟的回执。Pi 需自行配置本目录 PR #125 中的示例适配器和 version = 1 规则文件。示例将 write 和 edit 请求交给本地钩子，不覆盖 Shell 写入。作者：ztxtech。MIT。 Security & Permission packages  安全与权限",
+      "projectUrl": "https://github.com/ztxtech/layer-guard",
+      "repoUrl": "https://github.com/ztxtech/layer-guard",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Layer+Guard",
+      "directoryUrl": "https://piindex.dev/?q=Layer+Guard",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
       "id": "hardenship-33732967",
       "name": "hardenship",
       "kind": "packages",
@@ -3719,6 +3781,37 @@
       "guides": []
     },
     {
+      "id": "pi-session-awareness-b5f817f5",
+      "name": "pi-session-awareness",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Adds the current session ID and JSONL path to the system prompt for lookup after compaction. It reads no transcript and adds no tools. Your model provider sees the ID and path, which may reveal user or project names. By wxofli."
+        ],
+        "zh": [
+          "将当前会话 ID 和 JSONL 文件路径加入系统提示，方便压缩后用现有工具回查。扩展不读取会话内容，也不新增工具。模型服务商能看到 ID 和路径，其中可能含用户名或项目名。作者：wxofli。"
+        ]
+      },
+      "categories": [
+        "context-management"
+      ],
+      "searchText": " pi-session-awareness Adds the current session ID and JSONL path to the system prompt for lookup after compaction. It reads no transcript and adds no tools. Your model provider sees the ID and path, which may reveal user or project names. By wxofli. 将当前会话 ID 和 JSONL 文件路径加入系统提示，方便压缩后用现有工具回查。扩展不读取会话内容，也不新增工具。模型服务商能看到 ID 和路径，其中可能含用户名或项目名。作者：wxofli。 Context Management packages pi install git:github.com/wxofli/pi-session-awareness@v0.1.0 上下文管理",
+      "projectUrl": "https://github.com/wxofli/pi-session-awareness",
+      "repoUrl": "https://github.com/wxofli/pi-session-awareness",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": "pi install git:github.com/wxofli/pi-session-awareness@v0.1.0",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=pi-session-awareness",
+      "directoryUrl": "https://piindex.dev/?q=pi-session-awareness",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
       "id": "cachescope-b9b84bc5",
       "name": "cachescope",
       "kind": "packages",
@@ -3746,6 +3839,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=cachescope",
       "directoryUrl": "https://piindex.dev/?q=cachescope",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "context-loom-4bfa065a",
+      "name": "context-loom",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Inspect Pi requests, token usage, cache hits and estimated costs, and edit context for later requests. The proxy listens only on 127.0.0.1 and forwards requests to your model provider. It discards auth headers but stores request and response bodies locally, which may include secrets. Requires Node.js 24+. Source-available under MITNC-1.0. By yanhuojiyusheng."
+        ],
+        "zh": [
+          "通过本地代理查看 Pi 的请求、Token 用量、缓存命中率和预估费用，编辑后续请求的上下文。代理只监听 127.0.0.1，请求发往所配模型服务商。不保存鉴权头，但本地保存的请求和响应正文可能含密钥。需 Node.js 24+。源码采用 MITNC-1.0 许可。作者：yanhuojiyusheng。"
+        ]
+      },
+      "categories": [
+        "context-management"
+      ],
+      "searchText": " context-loom Inspect Pi requests, token usage, cache hits and estimated costs, and edit context for later requests. The proxy listens only on 127.0.0.1 and forwards requests to your model provider. It discards auth headers but stores request and response bodies locally, which may include secrets. Requires Node.js 24+. Source-available under MITNC-1.0. By yanhuojiyusheng. 通过本地代理查看 Pi 的请求、Token 用量、缓存命中率和预估费用，编辑后续请求的上下文。代理只监听 127.0.0.1，请求发往所配模型服务商。不保存鉴权头，但本地保存的请求和响应正文可能含密钥。需 Node.js 24+。源码采用 MITNC-1.0 许可。作者：yanhuojiyusheng。 Context Management packages pi install npm:context-loom 上下文管理",
+      "projectUrl": "https://github.com/yanhuojiyusheng/context-loom",
+      "repoUrl": "https://github.com/yanhuojiyusheng/context-loom",
+      "npmPackage": "context-loom",
+      "npmUrl": "https://www.npmjs.com/package/context-loom",
+      "install": "pi install npm:context-loom",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=context-loom",
+      "directoryUrl": "https://piindex.dev/?q=context-loom",
       "guideUrl": null,
       "guides": []
     },
@@ -3963,6 +4087,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=%40accodev%2Fpullywog",
       "directoryUrl": "https://piindex.dev/?q=%40accodev%2Fpullywog",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "claudexor-e49b4935",
+      "name": "claudexor",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "With the Skill enabled, Pi may send approved diffs to another agent for a read-only second opinion during code review. Other MCP tools can edit files. Requires built-in MCP, a configured Claudexor CLI and an agent account. Reviews use provider quota and may incur charges. Pi integration by Ouroboros."
+        ],
+        "zh": [
+          "启用 Skill 后，Pi 评审代码时可将获准分享的改动发给另一智能体做只读复审。其他 MCP 工具可修改文件。需 Pi 内置 MCP、配置好的 Claudexor CLI 和智能体账号。复审消耗服务商配额，可能产生额外费用。Pi 集成由 Ouroboros 提供。"
+        ]
+      },
+      "categories": [
+        "code-review"
+      ],
+      "searchText": " claudexor With the Skill enabled, Pi may send approved diffs to another agent for a read-only second opinion during code review. Other MCP tools can edit files. Requires built-in MCP, a configured Claudexor CLI and an agent account. Reviews use provider quota and may incur charges. Pi integration by Ouroboros. 启用 Skill 后，Pi 评审代码时可将获准分享的改动发给另一智能体做只读复审。其他 MCP 工具可修改文件。需 Pi 内置 MCP、配置好的 Claudexor CLI 和智能体账号。复审消耗服务商配额，可能产生额外费用。Pi 集成由 Ouroboros 提供。 Code Review packages pi install npm:claudexor 代码审查",
+      "projectUrl": "https://github.com/razzant/claudexor",
+      "repoUrl": "https://github.com/razzant/claudexor",
+      "npmPackage": "claudexor",
+      "npmUrl": "https://www.npmjs.com/package/claudexor",
+      "install": "pi install npm:claudexor",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=claudexor",
+      "directoryUrl": "https://piindex.dev/?q=claudexor",
       "guideUrl": null,
       "guides": []
     },
@@ -5555,6 +5710,37 @@
       "guides": []
     },
     {
+      "id": "linkbunny-agent-skill-3e50e1c5",
+      "name": "linkbunny-agent-skill",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Use /skill:linkbunny to plan nofollow link exchanges for sites you control. LinkBunny receives URLs, anchor text and placement details. Direct API use requires an account and private token. Review edits and publication yourself. The Skill does not enforce approval. The first exchange for one site is free, then paid. By hboon. MIT-0."
+        ],
+        "zh": [
+          "用 /skill:linkbunny 为自己管理的网站规划 nofollow 链接交换。网址、锚文本和放置信息会发给 LinkBunny。直接调用 API 需账号和私密令牌。请在编辑或发布前确认，Skill 不强制执行审批。单站首次交换免费，之后付费。作者：hboon。MIT-0。"
+        ]
+      },
+      "categories": [
+        "utilities"
+      ],
+      "searchText": " linkbunny-agent-skill Use /skill:linkbunny to plan nofollow link exchanges for sites you control. LinkBunny receives URLs, anchor text and placement details. Direct API use requires an account and private token. Review edits and publication yourself. The Skill does not enforce approval. The first exchange for one site is free, then paid. By hboon. MIT-0. 用 /skill:linkbunny 为自己管理的网站规划 nofollow 链接交换。网址、锚文本和放置信息会发给 LinkBunny。直接调用 API 需账号和私密令牌。请在编辑或发布前确认，Skill 不强制执行审批。单站首次交换免费，之后付费。作者：hboon。MIT-0。 Utilities packages pi install git:github.com/hboon/linkbunny-agent-skill 实用工具",
+      "projectUrl": "https://github.com/hboon/linkbunny-agent-skill",
+      "repoUrl": "https://github.com/hboon/linkbunny-agent-skill",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": "pi install git:github.com/hboon/linkbunny-agent-skill",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=linkbunny-agent-skill",
+      "directoryUrl": "https://piindex.dev/?q=linkbunny-agent-skill",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
       "id": "pi-droprouter-274f5694",
       "name": "pi-droprouter",
       "kind": "packages",
@@ -6542,6 +6728,37 @@
       "weeklyTrendPercent": 56,
       "piindexUrl": "https://piindex.dev/?q=%40matyah00%2Fopenpi",
       "directoryUrl": "https://piindex.dev/?q=%40matyah00%2Fopenpi",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "knurl-theme-pi-dc0d258e",
+      "name": "knurl-theme/pi",
+      "kind": "themes",
+      "kindName": "Themes",
+      "kindNameZh": "主题",
+      "descriptions": {
+        "en": [
+          "Four mid-century modern themes for Pi by campfireshuffle. Poster, Brass, Enamel and Patina each have light and dark versions. Switch themes in /settings."
+        ],
+        "zh": [
+          "Knurl 的四款 20 世纪中叶现代主义风格主题，分别为 Poster、Brass、Enamel 和 Patina。每款都有明暗两版，可在 /settings 中切换。作者：campfireshuffle。"
+        ]
+      },
+      "categories": [
+        "theme-packs"
+      ],
+      "searchText": " knurl-theme/pi Four mid-century modern themes for Pi by campfireshuffle. Poster, Brass, Enamel and Patina each have light and dark versions. Switch themes in /settings. Knurl 的四款 20 世纪中叶现代主义风格主题，分别为 Poster、Brass、Enamel 和 Patina。每款都有明暗两版，可在 /settings 中切换。作者：campfireshuffle。 Theme Packs themes pi install git:github.com/knurl-theme/pi 主题合集",
+      "projectUrl": "https://github.com/knurl-theme/pi",
+      "repoUrl": "https://github.com/knurl-theme/pi",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": "pi install git:github.com/knurl-theme/pi",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=knurl-theme%2Fpi",
+      "directoryUrl": "https://piindex.dev/?q=knurl-theme%2Fpi",
       "guideUrl": null,
       "guides": []
     },
@@ -7694,6 +7911,37 @@
       "guides": []
     },
     {
+      "id": "gooko-18496cbb",
+      "name": "Gooko",
+      "kind": "durable",
+      "kindName": "Built on Pi Durable",
+      "kindNameZh": "基于 Pi Durable",
+      "descriptions": {
+        "en": [
+          "Self-hosted Pi Durable assistant for coding and scheduled tasks. Conversations use local SQLite. Install the Mac app from GitHub Releases or run the server on Mac or Linux. Agents run without a sandbox and can access files, commands and logins under your account. Relevant messages, files and command output go to your model provider. Requires a subscription or API key. Provider charges may apply. By yikZero."
+        ],
+        "zh": [
+          "基于 Pi Durable 的自托管助手，支持编程和定时任务，会话保存在本机 SQLite。可从 GitHub Releases 安装 Mac 应用或在 Mac、Linux 上运行服务端。智能体没有沙箱，可用当前账号读写文件、执行命令和使用登录凭据。相关消息、文件与命令输出会发往所选模型服务商，需订阅或 API 密钥，可能产生费用。作者：yikZero。"
+        ]
+      },
+      "categories": [
+        "built-on-pi-durable"
+      ],
+      "searchText": " Gooko Self-hosted Pi Durable assistant for coding and scheduled tasks. Conversations use local SQLite. Install the Mac app from GitHub Releases or run the server on Mac or Linux. Agents run without a sandbox and can access files, commands and logins under your account. Relevant messages, files and command output go to your model provider. Requires a subscription or API key. Provider charges may apply. By yikZero. 基于 Pi Durable 的自托管助手，支持编程和定时任务，会话保存在本机 SQLite。可从 GitHub Releases 安装 Mac 应用或在 Mac、Linux 上运行服务端。智能体没有沙箱，可用当前账号读写文件、执行命令和使用登录凭据。相关消息、文件与命令输出会发往所选模型服务商，需订阅或 API 密钥，可能产生费用。作者：yikZero。 Built on Pi Durable durable  基于 Pi Durable",
+      "projectUrl": "https://github.com/yikZero/gooko",
+      "repoUrl": "https://github.com/yikZero/gooko",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Gooko",
+      "directoryUrl": "https://piindex.dev/?q=Gooko",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
       "id": "jmfederico-pi-web-52b9c8bc",
       "name": "@jmfederico/pi-web",
       "kind": "clients",
@@ -7969,6 +8217,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=Amble",
       "directoryUrl": "https://piindex.dev/?q=Amble",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "uncrooked-f02f6608",
+      "name": "Uncrooked",
+      "kind": "clients",
+      "kindName": "Clients & SDKs",
+      "kindNameZh": "客户端与 SDK",
+      "descriptions": {
+        "en": [
+          "Web feedback app by Meridian 15 Ltd. for Apple silicon Macs running macOS 15+ and Pi 1.0+. Joining Pi installs an extension. Uses the microphone, screen recording and browser automation, and can read chats and project files. Transcription runs locally. Pi sends text, screenshots, URLs and relevant code to your model provider. Ten free recordings, then US$15/month or US$99/year. brew install --cask uncrooked/tap/uncrooked"
+        ],
+        "zh": [
+          "Meridian 15 Ltd. 的网页反馈应用，需 Apple 芯片、macOS 15+ 和 Pi 1.0+。接入 Pi 会安装一个扩展。需麦克风、录屏和浏览器自动化权限，可读取会话和项目文件。语音在本机转写，文字、截图、网址和相关代码经 Pi 发往模型服务商。前 10 次录制免费，之后每月 15 美元或每年 99 美元。 brew install --cask uncrooked/tap/uncrooked"
+        ]
+      },
+      "categories": [
+        "clients-sdks"
+      ],
+      "searchText": " Uncrooked Web feedback app by Meridian 15 Ltd. for Apple silicon Macs running macOS 15+ and Pi 1.0+. Joining Pi installs an extension. Uses the microphone, screen recording and browser automation, and can read chats and project files. Transcription runs locally. Pi sends text, screenshots, URLs and relevant code to your model provider. Ten free recordings, then US$15/month or US$99/year. brew install --cask uncrooked/tap/uncrooked Meridian 15 Ltd. 的网页反馈应用，需 Apple 芯片、macOS 15+ 和 Pi 1.0+。接入 Pi 会安装一个扩展。需麦克风、录屏和浏览器自动化权限，可读取会话和项目文件。语音在本机转写，文字、截图、网址和相关代码经 Pi 发往模型服务商。前 10 次录制免费，之后每月 15 美元或每年 99 美元。 brew install --cask uncrooked/tap/uncrooked Clients & SDKs clients  客户端与 SDK",
+      "projectUrl": "https://github.com/uncrooked/homebrew-tap",
+      "repoUrl": "https://github.com/uncrooked/homebrew-tap",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Uncrooked",
+      "directoryUrl": "https://piindex.dev/?q=Uncrooked",
       "guideUrl": null,
       "guides": []
     },

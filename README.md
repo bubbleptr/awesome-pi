@@ -94,6 +94,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 
 - 🔥 [pi-mcp-adapter](https://github.com/nicobailon/pi-mcp-adapter) - 按需发现与调用 MCP 工具，支持惰性启动、元数据缓存和可选直接工具。作者估计代理定义约 200 Token，不含发现结果及调用内容。`pi install npm:pi-mcp-adapter`
 - [pi-durabletask-mcp](https://github.com/Nyarlathoteppppp/pi-durabletask-mcp) - Nyarlathoteppppp 维护的外部 MCP 桥接，让 Claude/Codex 委派 Pi，支持 steer、同会话 follow_up 和可选 SQLite 重启恢复；需已配置的全局 Pi，非 Pi 扩展。`npm install -g pi-durabletask-mcp`
+- [toolcue](https://github.com/AbderrhmanAbdellatif/toolcue) - 替换 Pi 的 `tool_search`，在本地按名称、描述、参数和服务器匹配延迟加载的工具。默认启用 5 个匹配项，另可启用最多 3 个提供所需 ID 的工具。搜索本身无需模型、密钥或网络，不代为调用工具。需 Pi 1.2+。作者：[AbderrhmanAbdellatif](https://github.com/AbderrhmanAbdellatif)。 `pi install npm:toolcue`
 
 > MCP 生态对接：[Bright Data Web MCP](https://github.com/earendil-works/pi/discussions/76), [Scrapeless MCP](https://github.com/earendil-works/pi/discussions/74)，以及任何兼容 MCP 的服务器。
 
@@ -165,6 +166,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [cc-safety-net](https://github.com/kenryu42/cc-safety-net) - 在工具调用执行前拦截破坏性 Git 与文件系统命令，例如 `git reset --hard` 和 `rm -rf`，并阻止访问 SSH 密钥、`.env` 文件等机密。按命令的实际行为判断，`bash -c` 中的命令同样会被检查；本身不是沙箱。`pi install npm:cc-safety-net`
 - [pi-github-app-auth](https://github.com/tonyputi/pi-github-app-auth) - 为 Pi Agent 的 `bash` 工具中的 `git` 和 `gh` 命令提供独立的 GitHub App 身份与短期安装令牌，不更改个人终端凭据。作者：[tonyputi](https://github.com/tonyputi)。`pi install npm:pi-github-app-auth`
 - [claude-bulkhead](https://github.com/dooly6276/claude-bulkhead) - Pi 扩展（`pi/extension.js`，同一套检查也作为 Claude Code、Codex 插件提供），在 Pi 执行 bash 命令前读取命令文本，拦截无法撤销的命令并给出原因和安全写法，例如变量可能为空的 `rm -rf $D/`、`rsync --delete`，以及 `pkill -f node` 误伤其他会话。无依赖，只检查命令文本，不检查脚本内部的删除，也不是沙箱。作者：[dooly6276](https://github.com/dooly6276)。`pi install npm:claude-bulkhead`
+- [Layer Guard](https://github.com/ztxtech/layer-guard) - 本地 Python 3.13+ CLI 和 MCP 服务，按 TOML 规则检查新文件路径，签发有效期为 10 分钟的回执。Pi 需自行配置[本目录 PR #125 中的示例适配器](https://github.com/bubbleptr/awesome-pi/pull/125#issuecomment-8023925444)和 `version = 1` 规则文件。示例将 `write` 和 `edit` 请求交给本地钩子，不覆盖 Shell 写入。作者：[ztxtech](https://github.com/ztxtech)。MIT。
 - [hardenship](https://github.com/TranHoaiPhu/hardenship) - 在 Pi 中静态检查源码和发布目录，提示可能泄露的密钥和误打包的文件。检查结果需人工复核。 作者：[TranHoaiPhu](https://github.com/TranHoaiPhu)。 `pi install npm:hardenship`
 - [pi-undohaven](https://github.com/Antipas/undohaven) - 为 Pi 的 agent 目录和受信项目的 `.pi` 目录保存加密快照，可回滚或迁移。需要 Node.js 22.19+ 和口令。本地备份免费，云端历史需要 UndoHaven Pro。 `pi install npm:pi-undohaven`
 - [@pushary/pi](https://github.com/Pushary/pushary-pi) - 可在手机或终端批准 Pi 和 oh-my-pi 的工具调用。手机推送需要 API 密钥和付费方案。服务端可收到命令、路径、文件改动与回复片段，自动脱敏可能遗漏敏感信息。 `pi install npm:@pushary/pi`
@@ -227,7 +229,9 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [@hypabolic/pi-hypa](https://github.com/Hypabolic/Hypa) - 本地确定性压缩嘈杂命令输出（git / docker / kubectl 等），再进上下文。`pi install npm:@hypabolic/pi-hypa`
 - [@spinejit/pi-spinejit](https://github.com/GhabiX/spine-plugin) - 面向长会话的子任务树上下文管理扩展：通过 `spine_open`、`spine_close`、`spine_next` 与 `spine_spawn` 维护持久化 SpineTree，在保持活跃工作与前缀缓存不变的同时将已闭合子任务折叠为提交结论，并提供交互式 `/spine-tree` 浏览器。作者：[GhabiX](https://github.com/GhabiX)。Apache-2.0。`pi install npm:@spinejit/pi-spinejit`
 - [pi-compaction-recall](https://github.com/shttty/compaction-recall) - 不替换宿主压缩逻辑，让模型在压缩后按当前分支原话检索（`history_recall`、`history_grep`、`history_expand`）并补全细节。基于 Node worker 内的内存 SQLite FTS5，支持英文词干、中日文双字索引、点号串精确匹配及 jieba 中文边界自动提示，每条用户消息只查一次、原地回放不破坏提示词缓存，支持 Pi 与 OMP。作者：[shttty](https://github.com/shttty)。MIT。`pi install npm:pi-compaction-recall`
+- [pi-session-awareness](https://github.com/wxofli/pi-session-awareness) - 将当前会话 ID 和 JSONL 文件路径加入系统提示，方便压缩后用现有工具回查。扩展不读取会话内容，也不新增工具。模型服务商能看到 ID 和路径，其中可能含用户名或项目名。作者：[wxofli](https://github.com/wxofli)。 `pi install git:github.com/wxofli/pi-session-awareness@v0.1.0`
 - [cachescope](https://github.com/TranHoaiPhu/cachescope) - 离线分析 Pi 会话日志，推测提示词缓存未命中的原因并估算成本。对支持分档计费的 Anthropic 模型，可模拟比较 5 分钟和 1 小时的缓存成本。 作者：[TranHoaiPhu](https://github.com/TranHoaiPhu)。 `pi install npm:cachescope`
+- [context-loom](https://github.com/yanhuojiyusheng/context-loom) - 通过本地代理查看 Pi 的请求、Token 用量、缓存命中率和预估费用，编辑后续请求的上下文。代理只监听 `127.0.0.1`，请求发往所配模型服务商。不保存鉴权头，但本地保存的请求和响应正文可能含密钥。需 Node.js 24+。源码采用 MITNC-1.0 许可。作者：[yanhuojiyusheng](https://github.com/yanhuojiyusheng)。 `pi install npm:context-loom`
 
 ### Loop Engineering
 
@@ -247,6 +251,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [@juicesharp/rpiv-advisor](https://github.com/juicesharp/rpiv-mono) - 模型可在行动前向更强的审查模型请求第二意见。`pi install npm:@juicesharp/rpiv-advisor`
 - [pi-ext/review](https://github.com/tomsej/pi-ext) - 多模式代码审查（GitHub PR、分支 diff、未提交更改）。`pi install git:github.com/tomsej/pi-ext`
 - [@accodev/pullywog](https://github.com/accodev/pullywog) - 在 Pi 中跟踪 GitHub PR 和 Issue，手动批准 PR 或重跑失败的检查。需登录 GitHub CLI，悬浮卡片需全屏模式。 作者：[accodev](https://github.com/accodev)。 `pi install npm:@accodev/pullywog`
+- [claudexor](https://github.com/razzant/claudexor) - 启用 Skill 后，Pi 评审代码时可将获准分享的改动发给另一智能体做只读复审。其他 MCP 工具可修改文件。需 Pi 内置 MCP、配置好的 Claudexor CLI 和智能体账号。复审消耗服务商配额，可能产生额外费用。Pi 集成由 Ouroboros 提供。 `pi install npm:claudexor`
 
 ---
 
@@ -340,6 +345,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - [pi-attachments (qddfxp)](https://github.com/qddfxp/pi-attachments) - 把拖入或粘贴的文件路径变成真正的附件：图片直接内联（缩放交给 Pi 内核），其他文件列进消息末尾的 `[Attached files]` 块按需读取；支持剪贴板文件、超长粘贴自动折叠、`/attach` 选择器与 `/attachments` 队列。正文只在整条消息全是路径时才改写，粘贴日志不会被抠走路径。`pi install npm:pi-attachments`
 - [@spinejit/pi-timeout-policy](https://github.com/GhabiX/pi-timeout-policy) - Pi 前台工具（`bash`、`grep`、`find`）统一超时策略扩展：未显式指定时默认 60 秒、前台上限 2 小时，并为 `grep` 与 `find` 补齐超时控制。作者：[GhabiX](https://github.com/GhabiX)。Apache-2.0。`pi install npm:@spinejit/pi-timeout-policy`
 - [pi-plan-limits](https://github.com/bishalr0y/pi-plan-limits) - 显示订阅额度和重置时间并发出预警。额度查询会访问服务商，会话用量在本地统计。`/usage` 可能与其他扩展的同名命令冲突。 作者：[bishalr0y](https://github.com/bishalr0y)。 `pi install npm:pi-plan-limits`
+- [linkbunny-agent-skill](https://github.com/hboon/linkbunny-agent-skill) - 用 `/skill:linkbunny` 为自己管理的网站规划 nofollow 链接交换。网址、锚文本和放置信息会发给 LinkBunny。直接调用 API 需账号和私密令牌。请在编辑或发布前确认，Skill 不强制执行审批。单站首次交换免费，之后付费。作者：[hboon](https://github.com/hboon)。MIT-0。 `pi install git:github.com/hboon/linkbunny-agent-skill`
 - [pi-droprouter](https://github.com/JaredStivala/pi-droprouter) - 通过 DropRouter 的预付费 API 接入模型。`/model` 实时列出支持工具调用的模型及其上下文上限、思考级别和价格。需要 DropRouter 密钥。消息、工具定义和结果、图片会经 DropRouter 转发给第三方模型供应商。作者：[JaredStivala](https://github.com/JaredStivala)。 `pi install git:github.com/JaredStivala/pi-droprouter`
 
 ---
@@ -404,6 +410,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - [@smoose/pi-themes](https://github.com/smoosex/pi-themes) - 支持亮暗配对切换：Everforest、Tundra、Rosé Pine、OneDark、Gruvbox 等。`pi install npm:@smoose/pi-themes`
 - [my-pi-themes](https://pi.dev/packages/my-pi-themes) - 14 个主题：monokai-pro、onedark-pro、tokyo-dark、e-ink/e-ink-dark、gruvbox-light 等。`pi install npm:my-pi-themes`
 - [@matyah00/openpi](https://github.com/heyhuynhgiabuu/openpi) - 11 个捆绑主题 + 多智能体编排。`pi install npm:@matyah00/openpi`
+- [knurl-theme/pi](https://github.com/knurl-theme/pi) - Knurl 的四款 20 世纪中叶现代主义风格主题，分别为 Poster、Brass、Enamel 和 Patina。每款都有明暗两版，可在 `/settings` 中切换。作者：[campfireshuffle](https://github.com/campfireshuffle)。 `pi install git:github.com/knurl-theme/pi`
 
 > 亦见 [Package Collections](#package-collections) 中的 [pi-toolbox](https://www.npmjs.com/package/pi-toolbox)。
 
@@ -474,6 +481,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - [sift](https://github.com/timReynolds/sift) - GitHub Action 形式的多 Agent PR 审查：主审与各专项审查者在 Docker 工作区中检查代码，每个 PR 保存一份 SQLite 快照。仅用于受信任仓库，跳过 fork PR。
 - [pi-durable-subagents](https://github.com/anasalqoyyum/pi-durable-subagents) - Pi 扩展：后台子代理可查看、引导，重启后可恢复，可选在 git worktree 中隔离。`pi install git:github.com/anasalqoyyum/pi-durable-subagents`
 - [@usecontextlayer/pi-durable-assistant-ui](https://github.com/usecontextlayer/pi-durable-assistant-ui) - 将 Pi Durable 会话接入 React 19 的 Assistant UI。使用内置 HTTP 客户端时，应用需提供 HTTP/SSE 接口。仓库附本地示例。 作者：ContextLayer。 `npm install @usecontextlayer/pi-durable-assistant-ui`
+- [Gooko](https://github.com/yikZero/gooko) - 基于 Pi Durable 的自托管助手，支持编程和定时任务，会话保存在本机 SQLite。可从 GitHub Releases 安装 Mac 应用或在 Mac、Linux 上运行服务端。智能体没有沙箱，可用当前账号读写文件、执行命令和使用登录凭据。相关消息、文件与命令输出会发往所选模型服务商，需订阅或 API 密钥，可能产生费用。作者：[yikZero](https://github.com/yikZero)。
 
 
 ## Clients & SDKs
@@ -489,6 +497,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - [Ordewell](https://github.com/ordewell/ordewell) - 开源工具（维护者 [ac-ciano](https://github.com/ac-ciano)）：把一个目标拆成可编辑的任务计划并行执行（Git 仓库中每个任务使用独立分支和 worktree），由你审查后合并。通过 RPC 模式运行你已安装的 Pi（1.5.2 或更高版本），Pi 既可做规划器，也可执行任务。独立应用（终端、桌面、VS Code），非 Pi Package。`npm install -g ordewell`
 - [pi-n](https://github.com/zhexusun10/pi-n) - [zhexusun10](https://github.com/zhexusun10) 开发的编程工作台，内置 Pi。可在对话旁审阅差异，也可让多个 Pi 并行工作，按任务依赖交接文件改动。需自行授权模型服务。[下载](https://github.com/zhexusun10/pi-n/releases/latest) macOS、Windows 桌面版或 Linux 本地浏览器版。
 - [Amble](https://github.com/AmbleCode/Amble) - 通过 `pi --mode rpc` 运行本机已安装的 Pi，可用手机预览正在开发的网页应用。主机需保持在线。局域网免费，外网可用付费中继或自配 Tailscale。
+- [Uncrooked](https://github.com/uncrooked/homebrew-tap) - Meridian 15 Ltd. 的网页反馈应用，需 Apple 芯片、macOS 15+ 和 Pi 1.0+。接入 Pi 会安装一个扩展。需麦克风、录屏和浏览器自动化权限，可读取会话和项目文件。语音在本机转写，文字、截图、网址和相关代码经 Pi 发往模型服务商。前 10 次录制免费，之后每月 15 美元或每年 99 美元。 `brew install --cask uncrooked/tap/uncrooked`
 
 
 ## Alternative Distributions
