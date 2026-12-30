@@ -36,7 +36,7 @@
       "id": "clients",
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
-      "count": 9,
+      "count": 10,
       "piindexUrl": "https://piindex.dev/?category=clients"
     },
     {
@@ -276,7 +276,7 @@
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
       "kind": "clients",
-      "count": 9,
+      "count": 10,
       "piindexUrl": "https://piindex.dev/?category=clients-sdks",
       "guideUrl": null
     },
@@ -8155,6 +8155,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=Amble",
       "directoryUrl": "https://piindex.dev/?q=Amble",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "uncrooked-f02f6608",
+      "name": "Uncrooked",
+      "kind": "clients",
+      "kindName": "Clients & SDKs",
+      "kindNameZh": "客户端与 SDK",
+      "descriptions": {
+        "en": [
+          "Web feedback app by Meridian 15 Ltd. for Apple silicon Macs running macOS 15+ and Pi 1.0+. Joining Pi installs an extension. Uses the microphone, screen recording and browser automation, and can read chats and project files. Transcription runs locally. Pi sends text, screenshots, URLs and relevant code to your model provider. Ten free recordings, then US$15/month or US$99/year. brew install --cask uncrooked/tap/uncrooked"
+        ],
+        "zh": [
+          "Meridian 15 Ltd. 的网页反馈应用，需 Apple 芯片、macOS 15+ 和 Pi 1.0+。接入 Pi 会安装一个扩展。需麦克风、录屏和浏览器自动化权限，可读取会话和项目文件。语音在本机转写，文字、截图、网址和相关代码经 Pi 发往模型服务商。前 10 次录制免费，之后每月 15 美元或每年 99 美元。 brew install --cask uncrooked/tap/uncrooked"
+        ]
+      },
+      "categories": [
+        "clients-sdks"
+      ],
+      "searchText": " Uncrooked Web feedback app by Meridian 15 Ltd. for Apple silicon Macs running macOS 15+ and Pi 1.0+. Joining Pi installs an extension. Uses the microphone, screen recording and browser automation, and can read chats and project files. Transcription runs locally. Pi sends text, screenshots, URLs and relevant code to your model provider. Ten free recordings, then US$15/month or US$99/year. brew install --cask uncrooked/tap/uncrooked Meridian 15 Ltd. 的网页反馈应用，需 Apple 芯片、macOS 15+ 和 Pi 1.0+。接入 Pi 会安装一个扩展。需麦克风、录屏和浏览器自动化权限，可读取会话和项目文件。语音在本机转写，文字、截图、网址和相关代码经 Pi 发往模型服务商。前 10 次录制免费，之后每月 15 美元或每年 99 美元。 brew install --cask uncrooked/tap/uncrooked Clients & SDKs clients  客户端与 SDK",
+      "projectUrl": "https://github.com/uncrooked/homebrew-tap",
+      "repoUrl": "https://github.com/uncrooked/homebrew-tap",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Uncrooked",
+      "directoryUrl": "https://piindex.dev/?q=Uncrooked",
       "guideUrl": null,
       "guides": []
     },
