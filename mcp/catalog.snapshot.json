@@ -36,7 +36,7 @@
       "id": "clients",
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
-      "count": 10,
+      "count": 11,
       "piindexUrl": "https://piindex.dev/?category=clients"
     },
     {
@@ -276,7 +276,7 @@
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
       "kind": "clients",
-      "count": 10,
+      "count": 11,
       "piindexUrl": "https://piindex.dev/?category=clients-sdks",
       "guideUrl": null
     },
@@ -8155,6 +8155,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=Ordewell",
       "directoryUrl": "https://piindex.dev/?q=Ordewell",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "orbi-0baf4268",
+      "name": "Orbi",
+      "kind": "clients",
+      "kindName": "Clients & SDKs",
+      "kindNameZh": "客户端与 SDK",
+      "descriptions": {
+        "en": [
+          "Self-hostable GitHub Issue automation by xqliu. Label an issue ai-ready and Orbi runs the Pi CLI in a separate Git worktree. Another session reviews the changes against the acceptance criteria. Orbi can merge the PR after review and CI pass. Releases require a separate trigger. Pi inherits the runner’s GitHub credentials with repository write access. Remote model providers may receive task and code context and charge for usage."
+        ],
+        "zh": [
+          "xqliu 开发的 GitHub Issue 自动化工具，支持自托管部署。给 Issue 加上 ai-ready 标签后，Orbi 调用 Pi CLI 在独立的 Git 工作树中实现任务，另开会话对照验收条件复审。复审和 CI 通过后可自动合并 PR，发版需单独触发。需仓库写权限，Pi 进程继承运行器的 GitHub 凭据。远程模型服务商可收到任务和代码上下文，可能产生费用。"
+        ]
+      },
+      "categories": [
+        "clients-sdks"
+      ],
+      "searchText": " Orbi Self-hostable GitHub Issue automation by xqliu. Label an issue ai-ready and Orbi runs the Pi CLI in a separate Git worktree. Another session reviews the changes against the acceptance criteria. Orbi can merge the PR after review and CI pass. Releases require a separate trigger. Pi inherits the runner’s GitHub credentials with repository write access. Remote model providers may receive task and code context and charge for usage. xqliu 开发的 GitHub Issue 自动化工具，支持自托管部署。给 Issue 加上 ai-ready 标签后，Orbi 调用 Pi CLI 在独立的 Git 工作树中实现任务，另开会话对照验收条件复审。复审和 CI 通过后可自动合并 PR，发版需单独触发。需仓库写权限，Pi 进程继承运行器的 GitHub 凭据。远程模型服务商可收到任务和代码上下文，可能产生费用。 Clients & SDKs clients  客户端与 SDK",
+      "projectUrl": "https://github.com/orbi-build/orbi",
+      "repoUrl": "https://github.com/orbi-build/orbi",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=Orbi",
+      "directoryUrl": "https://piindex.dev/?q=Orbi",
       "guideUrl": null,
       "guides": []
     },
