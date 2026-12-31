@@ -36,7 +36,7 @@
       "id": "clients",
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
-      "count": 11,
+      "count": 12,
       "piindexUrl": "https://piindex.dev/?category=clients"
     },
     {
@@ -276,7 +276,7 @@
       "name": "Clients & SDKs",
       "nameZh": "客户端与 SDK",
       "kind": "clients",
-      "count": 11,
+      "count": 12,
       "piindexUrl": "https://piindex.dev/?category=clients-sdks",
       "guideUrl": null
     },
@@ -8279,6 +8279,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=Uncrooked",
       "directoryUrl": "https://piindex.dev/?q=Uncrooked",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "agent-manager-1aa7c564",
+      "name": "agent-manager",
+      "kind": "clients",
+      "kindName": "Clients & SDKs",
+      "kindNameZh": "客户端与 SDK",
+      "descriptions": {
+        "en": [
+          "Terminal app that runs your installed Pi next to 13 other coding agent CLIs, each in its own persistent tmux session. Shows live status, revives and forks Pi sessions, and reviews their changes as diffs. Uses your existing Pi login and config. Standalone Go app for macOS, Linux and Windows, not a Pi package. brew install agent-manager"
+        ],
+        "zh": [
+          "终端应用：让已安装的 Pi 与另外 13 种编程 Agent CLI 并排运行，每个会话都在独立的持久 tmux 会话中。可查看实时状态、恢复和分叉 Pi 会话，并以 diff 审阅改动。沿用现有的 Pi 登录与配置。独立 Go 应用，支持 macOS、Linux 和 Windows，非 Pi Package。brew install agent-manager"
+        ]
+      },
+      "categories": [
+        "clients-sdks"
+      ],
+      "searchText": " agent-manager Terminal app that runs your installed Pi next to 13 other coding agent CLIs, each in its own persistent tmux session. Shows live status, revives and forks Pi sessions, and reviews their changes as diffs. Uses your existing Pi login and config. Standalone Go app for macOS, Linux and Windows, not a Pi package. brew install agent-manager 终端应用：让已安装的 Pi 与另外 13 种编程 Agent CLI 并排运行，每个会话都在独立的持久 tmux 会话中。可查看实时状态、恢复和分叉 Pi 会话，并以 diff 审阅改动。沿用现有的 Pi 登录与配置。独立 Go 应用，支持 macOS、Linux 和 Windows，非 Pi Package。brew install agent-manager Clients & SDKs clients  客户端与 SDK",
+      "projectUrl": "https://github.com/wainmann/agent-manager",
+      "repoUrl": "https://github.com/wainmann/agent-manager",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=agent-manager",
+      "directoryUrl": "https://piindex.dev/?q=agent-manager",
       "guideUrl": null,
       "guides": []
     },
