@@ -232,6 +232,8 @@ Context management packages for optimizing token usage.
 - [pi-session-awareness](https://github.com/wxofli/pi-session-awareness) - Adds the current session ID and JSONL path to the system prompt for lookup after compaction. It reads no transcript and adds no tools. Your model provider sees the ID and path, which may reveal user or project names. By [wxofli](https://github.com/wxofli). `pi install git:github.com/wxofli/pi-session-awareness@v0.1.0`
 - [cachescope](https://github.com/TranHoaiPhu/cachescope) - Inspect Pi session logs offline to estimate the causes and costs of prompt cache misses. Compare simulated costs of 5-minute and 1-hour caching for Anthropic models with tiered pricing. By [TranHoaiPhu](https://github.com/TranHoaiPhu). `pi install npm:cachescope`
 - [context-loom](https://github.com/yanhuojiyusheng/context-loom) - Inspect Pi requests, token usage, cache hits and estimated costs, and edit context for later requests. The proxy listens only on `127.0.0.1` and forwards requests to your model provider. It discards auth headers but stores request and response bodies locally, which may include secrets. Requires Node.js 24+. Source-available under MITNC-1.0. By [yanhuojiyusheng](https://github.com/yanhuojiyusheng). `pi install npm:context-loom`
+- [unbloat](https://github.com/GaryChen21/unbloat) - Zero-dependency local context firewall and Agent Skill that folds large logs, diffs, JSON, and test outputs into line-indexed digests while keeping every original UTF-8 byte in a local vault for verbatim unfold, with a 5-minute prompt-cache TTL break-even scheduler. By [GaryChen21](https://github.com/GaryChen21). MIT. `pi install git:github.com/GaryChen21/unbloat`
+
 
 ### Loop Engineering
 
