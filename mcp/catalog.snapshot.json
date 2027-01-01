@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 177,
+      "count": 178,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -168,7 +168,7 @@
       "name": "Background Tasks",
       "nameZh": "后台任务",
       "kind": "packages",
-      "count": 3,
+      "count": 4,
       "piindexUrl": "https://piindex.dev/?category=background-tasks",
       "guideUrl": null
     },
@@ -4738,6 +4738,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=pi-async-shell",
       "directoryUrl": "https://piindex.dev/?q=pi-async-shell",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "edgeforager-10887d90",
+      "name": "edgeforager",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Ask Pi to check market data on a schedule and receive alerts in the same private session. Requires the local EdgeForager CLI and OpenShell for live data. By weijianzhg. Apache-2.0."
+        ],
+        "zh": [
+          "在 Pi 中定时检查市场数据，在同一个私密会话中接收提醒。需要本地 EdgeForager CLI，获取实时数据还需要 OpenShell。作者：weijianzhg。Apache-2.0。"
+        ]
+      },
+      "categories": [
+        "background-tasks"
+      ],
+      "searchText": " edgeforager Ask Pi to check market data on a schedule and receive alerts in the same private session. Requires the local EdgeForager CLI and OpenShell for live data. By weijianzhg. Apache-2.0. 在 Pi 中定时检查市场数据，在同一个私密会话中接收提醒。需要本地 EdgeForager CLI，获取实时数据还需要 OpenShell。作者：weijianzhg。Apache-2.0。 Background Tasks packages pi install npm:edgeforager 后台任务",
+      "projectUrl": "https://github.com/weijianzhg/edgeforager",
+      "repoUrl": "https://github.com/weijianzhg/edgeforager",
+      "npmPackage": "edgeforager",
+      "npmUrl": "https://www.npmjs.com/package/edgeforager",
+      "install": "pi install npm:edgeforager",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=edgeforager",
+      "directoryUrl": "https://piindex.dev/?q=edgeforager",
       "guideUrl": null,
       "guides": []
     },
