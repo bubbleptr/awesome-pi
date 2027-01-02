@@ -142,6 +142,7 @@ Terminal UI enhancement packages for better interactive experience.
 - [pi-slate](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-slate) - Customizable terminal workbench for Pi with a session sidebar, inline syntax-highlighted diffs, and image previews in compatible terminals. By [GaganSD](https://github.com/GaganSD). MIT. `pi install npm:pi-slate`
 - [@accodev/hairline](https://github.com/accodev/hairline) - View context usage in the footer and click to change models or thinking levels in full-screen mode. The 5-hour and 7-day limits are shown only for Anthropic subscriptions. By [accodev](https://github.com/accodev). `pi install npm:@accodev/hairline`
 - [pi-claude-code-ui](https://github.com/FammasMaz/pi-claude-code-ui) - Groups consecutive tool calls and highlights file changes in Pi’s terminal. Patches the UI at runtime. By default the model adds a brief label to each Bash call. Disable labels with `/cc-tools intent off`. By [FammasMaz](https://github.com/FammasMaz). `pi install npm:pi-claude-code-ui`
+- [chyron](https://github.com/claydugo/chyron) - Fast Rust status line and tmux pane tracker for Pi and seven other coding agent CLIs: shows context before auto-compact, prompt cache expiry, rate-limit pace, and git/jj state with 9 built-in themes and 16 color schemes. By [claydugo](https://github.com/claydugo). MIT. `brew install claydugo/tap/chyron && chyron install --target pi`
 
 ---
 

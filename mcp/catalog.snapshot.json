@@ -87,7 +87,7 @@
       "name": "UI Enhancement",
       "nameZh": "界面增强",
       "kind": "packages",
-      "count": 21,
+      "count": 22,
       "piindexUrl": "https://piindex.dev/?category=ui-enhancement",
       "guideUrl": "https://piindex.dev/categories/ui-enhancement/"
     },
@@ -1982,6 +1982,37 @@
       "weeklyTrendPercent": -28,
       "piindexUrl": "https://piindex.dev/?q=pi-claude-code-ui",
       "directoryUrl": "https://piindex.dev/?q=pi-claude-code-ui",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "chyron-5919b197",
+      "name": "chyron",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Fast Rust status line and tmux pane tracker for Pi and seven other coding agent CLIs: shows context before auto-compact, prompt cache expiry, rate-limit pace, and git/jj state with 9 built-in themes and 16 color schemes. By claydugo. MIT. brew install claydugo/tap/chyron && chyron install --target pi"
+        ],
+        "zh": [
+          "用 Rust 编写的轻量状态栏与 tmux 窗格状态追踪工具，支持 Pi 及其他 7 款编程代理 CLI：显示自动压缩剩余上下文、提示词缓存过期倒计时、速率限制进度与 git/jj 状态，内置 9 套主题和 16 套配色。作者：claydugo。MIT。brew install claydugo/tap/chyron && chyron install --target pi"
+        ]
+      },
+      "categories": [
+        "ui-enhancement"
+      ],
+      "searchText": " chyron Fast Rust status line and tmux pane tracker for Pi and seven other coding agent CLIs: shows context before auto-compact, prompt cache expiry, rate-limit pace, and git/jj state with 9 built-in themes and 16 color schemes. By claydugo. MIT. brew install claydugo/tap/chyron && chyron install --target pi 用 Rust 编写的轻量状态栏与 tmux 窗格状态追踪工具，支持 Pi 及其他 7 款编程代理 CLI：显示自动压缩剩余上下文、提示词缓存过期倒计时、速率限制进度与 git/jj 状态，内置 9 套主题和 16 套配色。作者：claydugo。MIT。brew install claydugo/tap/chyron && chyron install --target pi UI Enhancement packages  界面增强",
+      "projectUrl": "https://github.com/claydugo/chyron",
+      "repoUrl": "https://github.com/claydugo/chyron",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": null,
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=chyron",
+      "directoryUrl": "https://piindex.dev/?q=chyron",
       "guideUrl": null,
       "guides": []
     },

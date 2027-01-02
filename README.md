@@ -142,6 +142,7 @@ MCP (Model Context Protocol) 适配 Package，连接外部工具生态。
 - [pi-slate](https://github.com/GaganSD/coding-agent-toolkit/tree/main/pi-slate) - 可自定义的 Pi 终端工作台，提供会话侧栏、内联语法高亮差异，并支持在兼容终端中预览图片。作者：[GaganSD](https://github.com/GaganSD)。MIT。`pi install npm:pi-slate`
 - [@accodev/hairline](https://github.com/accodev/hairline) - 在页脚显示上下文用量，全屏模式下可点击切换模型和思考级别。5 小时和 7 天的额度显示仅适用于 Anthropic 订阅。 作者：[accodev](https://github.com/accodev)。 `pi install npm:@accodev/hairline`
 - [pi-claude-code-ui](https://github.com/FammasMaz/pi-claude-code-ui) - 在 Pi 终端中折叠连续工具调用，高亮显示文件改动。扩展会在运行时修改界面，默认让模型为 Bash 命令补写简短标签，可用 `/cc-tools intent off` 关闭。作者 [FammasMaz](https://github.com/FammasMaz)。 `pi install npm:pi-claude-code-ui`
+- [chyron](https://github.com/claydugo/chyron) - 用 Rust 编写的轻量状态栏与 tmux 窗格状态追踪工具，支持 Pi 及其他 7 款编程代理 CLI：显示自动压缩剩余上下文、提示词缓存过期倒计时、速率限制进度与 git/jj 状态，内置 9 套主题和 16 套配色。作者：[claydugo](https://github.com/claydugo)。MIT。`brew install claydugo/tap/chyron && chyron install --target pi`
 
 ---
 
