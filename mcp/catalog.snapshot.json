@@ -8,7 +8,7 @@
       "id": "packages",
       "name": "Packages",
       "nameZh": "扩展包",
-      "count": 178,
+      "count": 179,
       "piindexUrl": "https://piindex.dev/?category=packages"
     },
     {
@@ -195,7 +195,7 @@
       "name": "Utilities",
       "nameZh": "实用工具",
       "kind": "packages",
-      "count": 22,
+      "count": 23,
       "piindexUrl": "https://piindex.dev/?category=utilities",
       "guideUrl": null
     },
@@ -5799,6 +5799,37 @@
       "weeklyTrendPercent": null,
       "piindexUrl": "https://piindex.dev/?q=pi-droprouter",
       "directoryUrl": "https://piindex.dev/?q=pi-droprouter",
+      "guideUrl": null,
+      "guides": []
+    },
+    {
+      "id": "hospitality-lighting-spec-289cbbed",
+      "name": "hospitality-lighting-spec",
+      "kind": "packages",
+      "kindName": "Packages",
+      "kindNameZh": "扩展包",
+      "descriptions": {
+        "en": [
+          "Use /skill:hospitality-lighting-spec to estimate fixture counts, lumen budgets and crate volume for hotel lighting. Calculations run locally with Python 3.9+. External catalog lookups are optional. By Xiangpai Lighting (shijie617)."
+        ],
+        "zh": [
+          "用 /skill:hospitality-lighting-spec 估算酒店灯具数量、光通量和装箱体积。计算脚本在本地运行，需 Python 3.9+。仅在明确要求查产品时才用外部目录。作者为象派照明（shijie617）。"
+        ]
+      },
+      "categories": [
+        "utilities"
+      ],
+      "searchText": " hospitality-lighting-spec Use /skill:hospitality-lighting-spec to estimate fixture counts, lumen budgets and crate volume for hotel lighting. Calculations run locally with Python 3.9+. External catalog lookups are optional. By Xiangpai Lighting (shijie617). 用 /skill:hospitality-lighting-spec 估算酒店灯具数量、光通量和装箱体积。计算脚本在本地运行，需 Python 3.9+。仅在明确要求查产品时才用外部目录。作者为象派照明（shijie617）。 Utilities packages pi install git:github.com/shijie617/hospitality-lighting-spec-skill@v1.2.0 实用工具",
+      "projectUrl": "https://github.com/shijie617/hospitality-lighting-spec-skill",
+      "repoUrl": "https://github.com/shijie617/hospitality-lighting-spec-skill",
+      "npmPackage": null,
+      "npmUrl": null,
+      "install": "pi install git:github.com/shijie617/hospitality-lighting-spec-skill@v1.2.0",
+      "stars": null,
+      "weeklyDownloads": null,
+      "weeklyTrendPercent": null,
+      "piindexUrl": "https://piindex.dev/?q=hospitality-lighting-spec",
+      "directoryUrl": "https://piindex.dev/?q=hospitality-lighting-spec",
       "guideUrl": null,
       "guides": []
     },
