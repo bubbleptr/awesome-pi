@@ -348,6 +348,7 @@ Pi 核心不内置 plan mode，用扩展补只读规划。
 - [pi-plan-limits](https://github.com/bishalr0y/pi-plan-limits) - 显示订阅额度和重置时间并发出预警。额度查询会访问服务商，会话用量在本地统计。`/usage` 可能与其他扩展的同名命令冲突。 作者：[bishalr0y](https://github.com/bishalr0y)。 `pi install npm:pi-plan-limits`
 - [linkbunny-agent-skill](https://github.com/hboon/linkbunny-agent-skill) - 用 `/skill:linkbunny` 为自己管理的网站规划 nofollow 链接交换。网址、锚文本和放置信息会发给 LinkBunny。直接调用 API 需账号和私密令牌。请在编辑或发布前确认，Skill 不强制执行审批。单站首次交换免费，之后付费。作者：[hboon](https://github.com/hboon)。MIT-0。 `pi install git:github.com/hboon/linkbunny-agent-skill`
 - [pi-droprouter](https://github.com/JaredStivala/pi-droprouter) - 通过 DropRouter 的预付费 API 接入模型。`/model` 实时列出支持工具调用的模型及其上下文上限、思考级别和价格。需要 DropRouter 密钥。消息、工具定义和结果、图片会经 DropRouter 转发给第三方模型供应商。作者：[JaredStivala](https://github.com/JaredStivala)。 `pi install git:github.com/JaredStivala/pi-droprouter`
+- [hospitality-lighting-spec](https://github.com/shijie617/hospitality-lighting-spec-skill) - 用 `/skill:hospitality-lighting-spec` 估算酒店灯具数量、光通量和装箱体积。计算脚本在本地运行，需 Python 3.9+。仅在明确要求查产品时才用外部目录。作者为象派照明（shijie617）。 `pi install git:github.com/shijie617/hospitality-lighting-spec-skill@v1.2.0`
 
 ---
 
